@@ -1,0 +1,17 @@
+# Secrets
+.env
+.env.local
+
+# Yelp data and everything derived from it: the database, photos, embeddings.
+data/
+
+# Raw benchmark runs, the judge's cached reasons and saved request traces.
+# These name places and quote reviews. The shareable summary is in results/.
+bench/runs/
+
+# Local tooling
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.claude/settings.local.json

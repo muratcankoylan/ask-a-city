@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask a city</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="idle">
+<canvas id="cloud" aria-hidden="true"></canvas>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header id="ident"><b>ask a city</b><span id="metro"></span></header>
+
+<div id="totals">
+  <div><b id="tot-p">0</b><span>places</span></div>
+  <div><b id="tot-r">0</b><span>reviews</span></div>
+  <p>Each point of light is one review. Its height is the year it was written, from <span id="yr0">2005</span> at street level to <span id="yr1">2022</span> at the top.</p>
+</div>
+
+<div id="stack">
+  <form id="ask" autocomplete="off">
+    <label for="q">Q</label>
+    <textarea id="q" rows="1" maxlength="400" spellcheck="false" aria-label="Ask the city" placeholder="what are you looking for?"></textarea>
+    <button id="go" type="submit">enter</button>
+  </form>
+  <p id="heard"></p>
+  <div id="intro">
+    <p>Ask for a place in plain words. A decision model finds it by reading, the way you would use a guidebook: the table of contents, then the pages worth opening, then the reviews of the best candidates. At each step it only answers yes or no, so nothing is written until a language model adds a short answer at the end. No embeddings, no vector index, no reranker.</p>
+    <ol id="examples"></ol>
+    <table id="bench"></table>
+  </div>
+  <section id="funnel" aria-label="How the city was filtered down to the answer" hidden></section>
+</div>
+
+<aside id="col" hidden>
+  <div id="clock"><span id="ms">0</span><small>ms</small></div>
+  <div id="clock-label">elapsed</div>
+  <dl id="stats">
+    <div><dt>model calls</dt><dd id="st-calls">0</dd></div>
+    <div><dt>yes-or-no answers</dt><dd id="st-q">0</dd></div>
+    <div><dt>tokens read</dt><dd id="st-in">0</dd></div>
+    <div><dt>tokens generated</dt><dd id="st-out">0</dd></div>
+    <div><dt>cost</dt><dd id="st-usd">$0</dd></div>
+  </dl>
+  <div id="sheet"></div>
+</aside>
+
+<p id="caption" aria-live="polite"></p>
+
+<nav id="tools">
+  <span id="modes" role="group" aria-label="How much of the city to read">
+    <button type="button" data-mode="pruned" class="on">contents first</button>
+    <button type="button" data-mode="full">whole city</button>
+  </span>
+  <span id="mode-note"></span>
+  <button id="replay" type="button" hidden>replay step by step</button>
+</nav>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4234 @@
+{
+ "run": "bench-20261211-020828.json",
+ "date": "2026-12-11",
+ "k": 5,
+ "queries": 40,
+ "systems": [
+  "bm25",
+  "dense",
+  "hybrid",
+  "hybrid+rerank",
+  "ours-pruned",
+  "ours-full"
+ ],
+ "decision_model": "gemini-decision-1",
+ "judge": "gemini-4-hydrogen",
+ "pool_size_mean": 16.9,
+ "overall": {
+  "bm25": {
+   "ndcg": 0.60501,
+   "p_at_k": 0.675,
+   "top1_grade": 1.975,
+   "top1_is_3": 0.475,
+   "ms_p50": 102,
+   "ms_p95": 187,
+   "ms_min": 65,
+   "ms_max": 297,
+   "cents_mean": 0.0,
+   "cents_min": 0.0,
+   "cents_max": 0.0,
+   "grade_share": {
+    "3": 0.47,
+    "2": 0.205,
+    "1": 0.185,
+    "0": 0.14
+   }
+  },
+  "dense": {
+   "ndcg": 0.631518,
+   "p_at_k": 0.735,
+   "top1_grade": 2.25,
+   "top1_is_3": 0.5,
+   "ms_p50": 243,
+   "ms_p95": 350,
+   "ms_min": 212,
+   "ms_max": 413,
+   "cents_mean": 0.000384,
+   "cents_min": 0.00022,
+   "cents_max": 0.000585,
+   "grade_share": {
+    "3": 0.44,
+    "2": 0.295,
+    "1": 0.19,
+    "0": 0.075
+   }
+  },
+  "hybrid": {
+   "ndcg": 0.634029,
+   "p_at_k": 0.695,
+   "top1_grade": 2.125,
+   "top1_is_3": 0.525,
+   "ms_p50": 241,
+   "ms_p95": 372,
+   "ms_min": 201,
+   "ms_max": 486,
+   "cents_mean": 0.000384,
+   "cents_min": 0.00022,
+   "cents_max": 0.000585,
+   "grade_share": {
+    "3": 0.495,
+    "2": 0.2,
+    "1": 0.175,
+    "0": 0.13
+   }
+  },
+  "hybrid+rerank": {
+   "ndcg": 0.792071,
+   "p_at_k": 0.875,
+   "top1_grade": 2.65,
+   "top1_is_3": 0.725,
+   "ms_p50": 525,
+   "ms_p95": 710,
+   "ms_min": 395,
+   "ms_max": 818,
+   "cents_mean": 0.062085,
+   "cents_min": 0.057255,
+   "cents_max": 0.06588,
+   "grade_share": {
+    "3": 0.615,
+    "2": 0.26,
+    "1": 0.115,
+    "0": 0.01
+   }
+  },
+  "ours-pruned": {
+   "ndcg": 0.895453,
+   "p_at_k": 0.96,
+   "top1_grade": 2.825,
+   "top1_is_3": 0.825,
+   "ms_p50": 1185,
+   "ms_p95": 1724,
+   "ms_min": 942,
+   "ms_max": 1904,
+   "cents_mean": 1.636,
+   "cents_min": 0.84,
+   "cents_max": 2.54,
+   "grade_share": {
+    "3": 0.76,
+    "2": 0.2,
+    "1": 0.04,
+    "0": 0.0
+   }
+  },
+  "ours-full": {
+   "ndcg": 0.873452,
+   "p_at_k": 0.925,
+   "top1_grade": 2.825,
+   "top1_is_3": 0.85,
+   "ms_p50": 1114,
+   "ms_p95": 1873,
+   "ms_min": 902,
+   "ms_max": 2354,
+   "cents_mean": 4.85985,
+   "cents_min": 4.568,
+   "cents_max": 5.057,
+   "grade_share": {
+    "3": 0.73,
+    "2": 0.195,
+    "1": 0.075,
+    "0": 0.0
+   }
+  }
+ },
+ "by_class": {
+  "single": {
+   "bm25": {
+    "ndcg": 0.888062,
+    "p_at_k": 0.96,
+    "top1_grade": 2.8,
+    "top1_is_3": 0.8,
+    "ms_p50": 86,
+    "ms_p95": 146,
+    "ms_min": 65,
+    "ms_max": 146,
+    "cents_mean": 0.0,
+    "cents_min": 0.0,
+    "cents_max": 0.0,
+    "grade_share": {
+     "3": 0.84,
+     "2": 0.12,
+     "1": 0.04,
+     "0": 0.0
+    }
+   },
+   "dense": {
+    "ndcg": 0.836494,
+    "p_at_k": 0.92,
+    "top1_grade": 2.6,
+    "top1_is_3": 0.6,
+    "ms_p50": 243,
+    "ms_p95": 343,
+    "ms_min": 212,
+    "ms_max": 343,
+    "cents_mean": 0.00026,
+    "cents_min": 0.00022,
+    "cents_max": 0.000345,
+    "grade_share": {
+     "3": 0.78,
+     "2": 0.14,
+     "1": 0.08,
+     "0": 0.0
+    }
+   },
+   "hybrid": {
+    "ndcg": 0.91715,
+    "p_at_k": 0.96,
+    "top1_grade": 2.9,
+    "top1_is_3": 0.9,
+    "ms_p50": 236,
+    "ms_p95": 309,
+    "ms_min": 211,
+    "ms_max": 309,
+    "cents_mean": 0.00026,
+    "cents_min": 0.00022,
+    "cents_max": 0.000345,
+    "grade_share": {
+     "3": 0.86,
+     "2": 0.1,
+     "1": 0.04,
+     "0": 0.0
+    }
+   },
+   "hybrid+rerank": {
+    "ndcg": 0.929528,
+    "p_at_k": 0.96,
+    "top1_grade": 3,
+    "top1_is_3": 1.0,
+    "ms_p50": 552,
+    "ms_p95": 710,
+    "ms_min": 405,
+    "ms_max": 710,
+    "cents_mean": 0.06111,
+    "cents_min": 0.057255,
+    "cents_max": 0.065575,
+    "grade_share": {
+     "3": 0.86,
+     "2": 0.1,
+     "1": 0.04,
+     "0": 0.0
+    }
+   },
+   "ours-pruned": {
+    "ndcg": 0.966119,
+    "p_at_k": 1.0,
+    "top1_grade": 3,
+    "top1_is_3": 1.0,
+    "ms_p50": 1178,
+    "ms_p95": 1904,
+    "ms_min": 942,
+    "ms_max": 1904,
+    "cents_mean": 1.56,
+    "cents_min": 0.84,
+    "cents_max": 2.258,
+    "grade_share": {
+     "3": 0.92,
+     "2": 0.08,
+     "1": 0.0,
+     "0": 0.0
+    }
+   },
+   "ours-full": {
+    "ndcg": 0.954626,
+    "p_at_k": 0.98,
+    "top1_grade": 3,
+    "top1_is_3": 1.0,
+    "ms_p50": 1153,
+    "ms_p95": 2354,
+    "ms_min": 915,
+    "ms_max": 2354,
+    "cents_mean": 4.8134,
+    "cents_min": 4.568,
+    "cents_max": 5.025,
+    "grade_share": {
+     "3": 0.9,
+     "2": 0.08,
+     "1": 0.02,
+     "0": 0.0
+    }
+   }
+  },
+  "multi": {
+   "bm25": {
+    "ndcg": 0.515462,
+    "p_at_k": 0.54,
+    "top1_grade": 1.9,
+    "top1_is_3": 0.4,
+    "ms_p50": 112,
+    "ms_p95": 297,
+    "ms_min": 79,
+    "ms_max": 297,
+    "cents_mean": 0.0,
+    "cents_min": 0.0,
+    "cents_max": 0.0,
+    "grade_share": {
+     "3": 0.24,
+     "2": 0.3,
+     "1": 0.44,
+     "0": 0.02
+    }
+   },
+   "dense": {
+    "ndcg": 0.625385,
+    "p_at_k": 0.7,
+    "top1_grade": 2.2,
+    "top1_is_3": 0.4,
+    "ms_p50": 233,
+    "ms_p95": 284,
+    "ms_min": 214,
+    "ms_max": 284,
+    "cents_mean": 0.00046,
+    "cents_min": 0.000385,
+    "cents_max": 0.000585,
+    "grade_share": {
+     "3": 0.28,
+     "2": 0.42,
+     "1": 0.3,
+     "0": 0.0
+    }
+   },
+   "hybrid": {
+    "ndcg": 0.591385,
+    "p_at_k": 0.62,
+    "top1_grade": 1.9,
+    "top1_is_3": 0.3,
+    "ms_p50": 227,
+    "ms_p95": 288,
+    "ms_min": 201,
+    "ms_max": 288,
+    "cents_mean": 0.00046,
+    "cents_min": 0.000385,
+    "cents_max": 0.000585,
+    "grade_share": {
+     "3": 0.34,
+     "2": 0.28,
+     "1": 0.38,
+     "0": 0.0
+    }
+   },
+   "hybrid+rerank": {
+    "ndcg": 0.709759,
+    "p_at_k": 0.82,
+    "top1_grade": 1.9,
+    "top1_is_3": 0.2,
+    "ms_p50": 500,
+    "ms_p95": 628,
+    "ms_min": 395,
+    "ms_max": 628,
+    "cents_mean": 0.063361,
+    "cents_min": 0.05879,
+    "cents_max": 0.06588,
+    "grade_share": {
+     "3": 0.42,
+     "2": 0.4,
+     "1": 0.18,
+     "0": 0.0
+    }
+   },
+   "ours-pruned": {
+    "ndcg": 0.847296,
+    "p_at_k": 0.86,
+    "top1_grade": 2.6,
+    "top1_is_3": 0.6,
+    "ms_p50": 1166,
+    "ms_p95": 1302,
+    "ms_min": 1028,
+    "ms_max": 1302,
+    "cents_mean": 1.5055,
+    "cents_min": 1.053,
+    "cents_max": 2.06,
+    "grade_share": {
+     "3": 0.6,
+     "2": 0.26,
+     "1": 0.14,
+     "0": 0.0
+    }
+   },
+   "ours-full": {
+    "ndcg": 0.834208,
+    "p_at_k": 0.82,
+    "top1_grade": 2.8,
+    "top1_is_3": 0.9,
+    "ms_p50": 1104,
+    "ms_p95": 1873,
+    "ms_min": 902,
+    "ms_max": 1873,
+    "cents_mean": 4.9781,
+    "cents_min": 4.859,
+    "cents_max": 5.057,
+    "grade_share": {
+     "3": 0.54,
+     "2": 0.28,
+     "1": 0.18,
+     "0": 0.0
+    }
+   }
+  },
+  "negation": {
+   "bm25": {
+    "ndcg": 0.266495,
+    "p_at_k": 0.36,
+    "top1_grade": 0.6,
+    "top1_is_3": 0.1,
+    "ms_p50": 103,
+    "ms_p95": 187,
+    "ms_min": 67,
+    "ms_max": 187,
+    "cents_mean": 0.0,
+    "cents_min": 0.0,
+    "cents_max": 0.0,
+    "grade_share": {
+     "3": 0.2,
+     "2": 0.16,
+     "1": 0.12,
+     "0": 0.52
+    }
+   },
+   "dense": {
+    "ndcg": 0.446428,
+    "p_at_k": 0.52,
+    "top1_grade": 1.9,
+    "top1_is_3": 0.5,
+    "ms_p50": 247,
+    "ms_p95": 413,
+    "ms_min": 213,
+    "ms_max": 413,
+    "cents_mean": 0.000396,
+    "cents_min": 0.00031,
+    "cents_max": 0.00047,
+    "grade_share": {
+     "3": 0.28,
+     "2": 0.24,
+     "1": 0.22,
+     "0": 0.26
+    }
+   },
+   "hybrid": {
+    "ndcg": 0.336154,
+    "p_at_k": 0.36,
+    "top1_grade": 1.3,
+    "top1_is_3": 0.3,
+    "ms_p50": 253,
+    "ms_p95": 486,
+    "ms_min": 241,
+    "ms_max": 486,
+    "cents_mean": 0.000396,
+    "cents_min": 0.00031,
+    "cents_max": 0.00047,
+    "grade_share": {
+     "3": 0.28,
+     "2": 0.08,
+     "1": 0.12,
+     "0": 0.52
+    }
+   },
+   "hybrid+rerank": {
+    "ndcg": 0.754393,
+    "p_at_k": 0.8,
+    "top1_grade": 2.9,
+    "top1_is_3": 0.9,
+    "ms_p50": 558,
+    "ms_p95": 818,
+    "ms_min": 458,
+    "ms_max": 818,
+    "cents_mean": 0.061746,
+    "cents_min": 0.05771,
+    "cents_max": 0.06387,
+    "grade_share": {
+     "3": 0.6,
+     "2": 0.2,
+     "1": 0.16,
+     "0": 0.04
+    }
+   },
+   "ours-pruned": {
+    "ndcg": 0.885502,
+    "p_at_k": 0.98,
+    "top1_grade": 2.9,
+    "top1_is_3": 0.9,
+    "ms_p50": 1196,
+    "ms_p95": 1724,
+    "ms_min": 1054,
+    "ms_max": 1724,
+    "cents_mean": 1.6962,
+    "cents_min": 0.991,
+    "cents_max": 2.479,
+    "grade_share": {
+     "3": 0.78,
+     "2": 0.2,
+     "1": 0.02,
+     "0": 0.0
+    }
+   },
+   "ours-full": {
+    "ndcg": 0.878039,
+    "p_at_k": 0.96,
+    "top1_grade": 2.9,
+    "top1_is_3": 0.9,
+    "ms_p50": 1121,
+    "ms_p95": 1395,
+    "ms_min": 957,
+    "ms_max": 1395,
+    "cents_mean": 4.8547,
+    "cents_min": 4.577,
+    "cents_max": 4.986,
+    "grade_share": {
+     "3": 0.78,
+     "2": 0.18,
+     "1": 0.04,
+     "0": 0.0
+    }
+   }
+  },
+  "evidence": {
+   "bm25": {
+    "ndcg": 0.750022,
+    "p_at_k": 0.84,
+    "top1_grade": 2.6,
+    "top1_is_3": 0.6,
+    "ms_p50": 113,
+    "ms_p95": 151,
+    "ms_min": 94,
+    "ms_max": 151,
+    "cents_mean": 0.0,
+    "cents_min": 0.0,
+    "cents_max": 0.0,
+    "grade_share": {
+     "3": 0.6,
+     "2": 0.24,
+     "1": 0.14,
+     "0": 0.02
+    }
+   },
+   "dense": {
+    "ndcg": 0.617766,
+    "p_at_k": 0.8,
+    "top1_grade": 2.3,
+    "top1_is_3": 0.5,
+    "ms_p50": 245,
+    "ms_p95": 350,
+    "ms_min": 222,
+    "ms_max": 350,
+    "cents_mean": 0.000421,
+    "cents_min": 0.00037,
+    "cents_max": 0.0005,
+    "grade_share": {
+     "3": 0.42,
+     "2": 0.38,
+     "1": 0.16,
+     "0": 0.04
+    }
+   },
+   "hybrid": {
+    "ndcg": 0.691429,
+    "p_at_k": 0.84,
+    "top1_grade": 2.4,
+    "top1_is_3": 0.6,
+    "ms_p50": 236,
+    "ms_p95": 372,
+    "ms_min": 207,
+    "ms_max": 372,
+    "cents_mean": 0.000421,
+    "cents_min": 0.00037,
+    "cents_max": 0.0005,
+    "grade_share": {
+     "3": 0.5,
+     "2": 0.34,
+     "1": 0.16,
+     "0": 0.0
+    }
+   },
+   "hybrid+rerank": {
+    "ndcg": 0.774605,
+    "p_at_k": 0.92,
+    "top1_grade": 2.8,
+    "top1_is_3": 0.8,
+    "ms_p50": 535,
+    "ms_p95": 658,
+    "ms_min": 469,
+    "ms_max": 658,
+    "cents_mean": 0.062124,
+    "cents_min": 0.0599,
+    "cents_max": 0.064425,
+    "grade_share": {
+     "3": 0.58,
+     "2": 0.34,
+     "1": 0.08,
+     "0": 0.0
+    }
+   },
+   "ours-pruned": {
+    "ndcg": 0.882895,
+    "p_at_k": 1.0,
+    "top1_grade": 2.8,
+    "top1_is_3": 0.8,
+    "ms_p50": 1154,
+    "ms_p95": 1325,
+    "ms_min": 1050,
+    "ms_max": 1325,
+    "cents_mean": 1.7823,
+    "cents_min": 1.257,
+    "cents_max": 2.54,
+    "grade_share": {
+     "3": 0.74,
+     "2": 0.26,
+     "1": 0.0,
+     "0": 0.0
+    }
+   },
+   "ours-full": {
+    "ndcg": 0.826936,
+    "p_at_k": 0.94,
+    "top1_grade": 2.6,
+    "top1_is_3": 0.6,
+    "ms_p50": 1070,
+    "ms_p95": 1460,
+    "ms_min": 960,
+    "ms_max": 1460,
+    "cents_mean": 4.7932,
+    "cents_min": 4.631,
+    "cents_max": 5.017,
+    "grade_share": {
+     "3": 0.7,
+     "2": 0.24,
+     "1": 0.06,
+     "0": 0.0
+    }
+   }
+  }
+ },
+ "paired": [
+  {
+   "a": "ours-pruned",
+   "b": "bm25",
+   "mean_diff": 0.290443,
+   "ci95": [
+    0.202561,
+    0.382251
+   ],
+   "wins": 31,
+   "level": 5,
+   "losses": 4,
+   "sign_test_p": 3.5e-06
+  },
+  {
+   "a": "ours-pruned",
+   "b": "dense",
+   "mean_diff": 0.263935,
+   "ci95": [
+    0.195234,
+    0.3315
+   ],
+   "wins": 36,
+   "level": 3,
+   "losses": 1,
+   "sign_test_p": 5.5e-10
+  },
+  {
+   "a": "ours-pruned",
+   "b": "hybrid",
+   "mean_diff": 0.261423,
+   "ci95": [
+    0.185577,
+    0.339795
+   ],
+   "wins": 31,
+   "level": 5,
+   "losses": 4,
+   "sign_test_p": 3.5e-06
+  },
+  {
+   "a": "ours-pruned",
+   "b": "hybrid+rerank",
+   "mean_diff": 0.103382,
+   "ci95": [
+    0.049033,
+    0.159501
+   ],
+   "wins": 26,
+   "level": 9,
+   "losses": 5,
+   "sign_test_p": 0.00019
+  },
+  {
+   "a": "ours-full",
+   "b": "bm25",
+   "mean_diff": 0.268442,
+   "ci95": [
+    0.180592,
+    0.358991
+   ],
+   "wins": 30,
+   "level": 5,
+   "losses": 5,
+   "sign_test_p": 2.2e-05
+  },
+  {
+   "a": "ours-full",
+   "b": "dense",
+   "mean_diff": 0.241934,
+   "ci95": [
+    0.178304,
+    0.304529
+   ],
+   "wins": 35,
+   "level": 1,
+   "losses": 4,
+   "sign_test_p": 3.4e-07
+  },
+  {
+   "a": "ours-full",
+   "b": "hybrid",
+   "mean_diff": 0.239423,
+   "ci95": [
+    0.159396,
+    0.32392
+   ],
+   "wins": 28,
+   "level": 5,
+   "losses": 7,
+   "sign_test_p": 0.00051
+  },
+  {
+   "a": "ours-full",
+   "b": "hybrid+rerank",
+   "mean_diff": 0.081381,
+   "ci95": [
+    0.029173,
+    0.132415
+   ],
+   "wins": 23,
+   "level": 7,
+   "losses": 10,
+   "sign_test_p": 0.035
+  },
+  {
+   "a": "ours-pruned",
+   "b": "ours-full",
+   "mean_diff": 0.022,
+   "ci95": [
+    -0.012803,
+    0.05716
+   ],
+   "wins": 13,
+   "level": 19,
+   "losses": 8,
+   "sign_test_p": 0.38
+  }
+ ],
+ "paired_by_class": {
+  "single": [
+   {
+    "a": "ours-pruned",
+    "b": "hybrid+rerank",
+    "mean_diff": 0.036591,
+    "ci95": [
+     -0.008134,
+     0.082872
+    ],
+    "wins": 4,
+    "level": 5,
+    "losses": 1,
+    "sign_test_p": 0.38
+   },
+   {
+    "a": "ours-full",
+    "b": "hybrid+rerank",
+    "mean_diff": 0.025098,
+    "ci95": [
+     -0.018176,
+     0.075869
+    ],
+    "wins": 3,
+    "level": 5,
+    "losses": 2,
+    "sign_test_p": 1.0
+   }
+  ],
+  "multi": [
+   {
+    "a": "ours-pruned",
+    "b": "hybrid+rerank",
+    "mean_diff": 0.137537,
+    "ci95": [
+     -0.00508,
+     0.260395
+    ],
+    "wins": 7,
+    "level": 2,
+    "losses": 1,
+    "sign_test_p": 0.07
+   },
+   {
+    "a": "ours-full",
+    "b": "hybrid+rerank",
+    "mean_diff": 0.124449,
+    "ci95": [
+     -0.001393,
+     0.243271
+    ],
+    "wins": 7,
+    "level": 1,
+    "losses": 2,
+    "sign_test_p": 0.18
+   }
+  ],
+  "negation": [
+   {
+    "a": "ours-pruned",
+    "b": "hybrid+rerank",
+    "mean_diff": 0.131109,
+    "ci95": [
+     0.007491,
+     0.259412
+    ],
+    "wins": 8,
+    "level": 1,
+    "losses": 1,
+    "sign_test_p": 0.039
+   },
+   {
+    "a": "ours-full",
+    "b": "hybrid+rerank",
+    "mean_diff": 0.123646,
+    "ci95": [
+     -0.010092,
+     0.238713
+    ],
+    "wins": 7,
+    "level": 1,
+    "losses": 2,
+    "sign_test_p": 0.18
+   }
+  ],
+  "evidence": [
+   {
+    "a": "ours-pruned",
+    "b": "hybrid+rerank",
+    "mean_diff": 0.108289,
+    "ci95": [
+     0.000554,
+     0.220455
+    ],
+    "wins": 7,
+    "level": 1,
+    "losses": 2,
+    "sign_test_p": 0.18
+   },
+   {
+    "a": "ours-full",
+    "b": "hybrid+rerank",
+    "mean_diff": 0.052331,
+    "ci95": [
+     -0.034452,
+     0.135382
+    ],
+    "wins": 6,
+    "level": 0,
+    "losses": 4,
+    "sign_test_p": 0.75
+   }
+  ]
+ },
+ "per_query": [
+  {
+   "class": "single",
+   "query": "live jazz club",
+   "pool": 13,
+   "systems": {
+    "bm25": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 77.2,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.722727,
+     "p_at_k": 1.0,
+     "grades": [
+      2,
+      3,
+      3,
+      2,
+      3
+     ],
+     "ms": 342.6,
+     "cents": 0.00023
+    },
+    "hybrid": {
+     "ndcg": 0.903097,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      2,
+      3,
+      3
+     ],
+     "ms": 305.8,
+     "cents": 0.00023
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.916532,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      3
+     ],
+     "ms": 695.4,
+     "cents": 0.06406
+    },
+    "ours-pruned": {
+     "ndcg": 0.916532,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      3
+     ],
+     "ms": 1372.7,
+     "cents": 1.372
+    },
+    "ours-full": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 1163.8,
+     "cents": 4.962
+    }
+   }
+  },
+  {
+   "class": "single",
+   "query": "craft cocktail bar",
+   "pool": 14,
+   "systems": {
+    "bm25": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 94.9,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.874799,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      3,
+      3,
+      1,
+      3
+     ],
+     "ms": 288.6,
+     "cents": 0.00025
+    },
+    "hybrid": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 227.3,
+     "cents": 0.00025
+    },
+    "hybrid+rerank": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 495.2,
+     "cents": 0.06132
+    },
+    "ours-pruned": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1222.9,
+     "cents": 1.589
+    },
+    "ours-full": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1142.1,
+     "cents": 4.966
+    }
+   }
+  },
+  {
+   "class": "single",
+   "query": "best po-boys",
+   "pool": 17,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.683916,
+     "p_at_k": 1.0,
+     "grades": [
+      2,
+      2,
+      3,
+      3,
+      3
+     ],
+     "ms": 71.7,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.73122,
+     "p_at_k": 1.0,
+     "grades": [
+      2,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 241.5,
+     "cents": 0.00022
+    },
+    "hybrid": {
+     "ndcg": 0.722727,
+     "p_at_k": 1.0,
+     "grades": [
+      2,
+      3,
+      3,
+      2,
+      3
+     ],
+     "ms": 225.3,
+     "cents": 0.00022
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.916532,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      3
+     ],
+     "ms": 451.7,
+     "cents": 0.06069
+    },
+    "ours-pruned": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1542.9,
+     "cents": 1.76
+    },
+    "ours-full": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 2353.7,
+     "cents": 4.635
+    }
+   }
+  },
+  {
+   "class": "single",
+   "query": "vegan restaurant",
+   "pool": 16,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.794255,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      2,
+      3,
+      2,
+      3
+     ],
+     "ms": 85.0,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.903097,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      2,
+      3,
+      3
+     ],
+     "ms": 245.2,
+     "cents": 0.00024
+    },
+    "hybrid": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 211.4,
+     "cents": 0.00024
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.916532,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      3
+     ],
+     "ms": 572.7,
+     "cents": 0.05979
+    },
+    "ours-pruned": {
+     "ndcg": 0.903097,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      2,
+      3,
+      3
+     ],
+     "ms": 941.9,
+     "cents": 0.84
+    },
+    "ours-full": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 964.2,
+     "cents": 4.568
+    }
+   }
+  },
+  {
+   "class": "single",
+   "query": "rooftop bar with a view",
+   "pool": 12,
+   "systems": {
+    "bm25": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 81.7,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.816583,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      1,
+      3,
+      3,
+      3
+     ],
+     "ms": 322.5,
+     "cents": 0.000275
+    },
+    "hybrid": {
+     "ndcg": 0.887539,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      1
+     ],
+     "ms": 308.7,
+     "cents": 0.000275
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 405.1,
+     "cents": 0.061055
+    },
+    "ours-pruned": {
+     "ndcg": 0.841558,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      2
+     ],
+     "ms": 1049.5,
+     "cents": 1.698
+    },
+    "ours-full": {
+     "ndcg": 0.841558,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      2
+     ],
+     "ms": 997.1,
+     "cents": 4.842
+    }
+   }
+  },
+  {
+   "class": "single",
+   "query": "oyster happy hour",
+   "pool": 13,
+   "systems": {
+    "bm25": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 116.2,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.806194,
+     "p_at_k": 1.0,
+     "grades": [
+      2,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 211.7,
+     "cents": 0.000245
+    },
+    "hybrid": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 214.3,
+     "cents": 0.000245
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.887539,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      1
+     ],
+     "ms": 677.7,
+     "cents": 0.065575
+    },
+    "ours-pruned": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1903.8,
+     "cents": 2.166
+    },
+    "ours-full": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1170.5,
+     "cents": 5.025
+    }
+   }
+  },
+  {
+   "class": "single",
+   "query": "late night food after midnight",
+   "pool": 16,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 130.0,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.806194,
+     "p_at_k": 1.0,
+     "grades": [
+      2,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 256.6,
+     "cents": 0.00031
+    },
+    "hybrid": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 228.6,
+     "cents": 0.00031
+    },
+    "hybrid+rerank": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 710.2,
+     "cents": 0.05912
+    },
+    "ours-pruned": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1021.1,
+     "cents": 1.085
+    },
+    "ours-full": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1506.5,
+     "cents": 4.578
+    }
+   }
+  },
+  {
+   "class": "single",
+   "query": "kid friendly brunch",
+   "pool": 19,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.816583,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      1,
+      3,
+      3,
+      3
+     ],
+     "ms": 87.3,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.887539,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      1
+     ],
+     "ms": 217.2,
+     "cents": 0.000255
+    },
+    "hybrid": {
+     "ndcg": 0.816583,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      1,
+      3,
+      3,
+      3
+     ],
+     "ms": 274.8,
+     "cents": 0.000255
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.816583,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      1,
+      3,
+      3,
+      3
+     ],
+     "ms": 658.5,
+     "cents": 0.062945
+    },
+    "ours-pruned": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1136.4,
+     "cents": 2.258
+    },
+    "ours-full": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1610.3,
+     "cents": 4.972
+    }
+   }
+  },
+  {
+   "class": "single",
+   "query": "coffee shop that is good to work from",
+   "pool": 14,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.66084,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      3,
+      1,
+      3,
+      3
+     ],
+     "ms": 146.5,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 232.3,
+     "cents": 0.000345
+    },
+    "hybrid": {
+     "ndcg": 0.916532,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      3
+     ],
+     "ms": 243.1,
+     "cents": 0.000345
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.916532,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      3
+     ],
+     "ms": 530.8,
+     "cents": 0.057255
+    },
+    "ours-pruned": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1171.0,
+     "cents": 0.948
+    },
+    "ours-full": {
+     "ndcg": 0.854646,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      3,
+      1,
+      3,
+      3
+     ],
+     "ms": 1121.3,
+     "cents": 4.694
+    }
+   }
+  },
+  {
+   "class": "single",
+   "query": "crawfish boil",
+   "pool": 22,
+   "systems": {
+    "bm25": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 65.0,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.816583,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      1,
+      3,
+      3,
+      3
+     ],
+     "ms": 228.4,
+     "cents": 0.000225
+    },
+    "hybrid": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 283.8,
+     "cents": 0.000225
+    },
+    "hybrid+rerank": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 503.7,
+     "cents": 0.059285
+    },
+    "ours-pruned": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1185.0,
+     "cents": 1.884
+    },
+    "ours-full": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 914.9,
+     "cents": 4.892
+    }
+   }
+  },
+  {
+   "class": "multi",
+   "query": "date night, she loves jazz, we want great cocktails",
+   "pool": 16,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 142.9,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.4261,
+     "p_at_k": 0.6,
+     "grades": [
+      2,
+      2,
+      1,
+      3,
+      1
+     ],
+     "ms": 229.7,
+     "cents": 0.000415
+    },
+    "hybrid": {
+     "ndcg": 0.799824,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      3,
+      3,
+      1,
+      2
+     ],
+     "ms": 221.5,
+     "cents": 0.000415
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.680993,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      3,
+      3,
+      1,
+      3
+     ],
+     "ms": 627.8,
+     "cents": 0.063855
+    },
+    "ours-pruned": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1207.0,
+     "cents": 1.542
+    },
+    "ours-full": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1739.7,
+     "cents": 5.009
+    }
+   }
+  },
+  {
+   "class": "multi",
+   "query": "quiet courtyard brunch for eight with vegan options",
+   "pool": 15,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.857342,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      1,
+      2,
+      2,
+      2
+     ],
+     "ms": 78.7,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.857342,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      1,
+      2,
+      2,
+      2
+     ],
+     "ms": 231.7,
+     "cents": 0.000415
+    },
+    "hybrid": {
+     "ndcg": 0.702098,
+     "p_at_k": 0.4,
+     "grades": [
+      2,
+      2,
+      1,
+      1,
+      1
+     ],
+     "ms": 259.5,
+     "cents": 0.000415
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.91253,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      2,
+      2,
+      2,
+      1
+     ],
+     "ms": 520.6,
+     "cents": 0.062315
+    },
+    "ours-pruned": {
+     "ndcg": 0.902621,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      2,
+      2,
+      1,
+      2
+     ],
+     "ms": 1222.7,
+     "cents": 2.06
+    },
+    "ours-full": {
+     "ndcg": 0.66084,
+     "p_at_k": 0.6,
+     "grades": [
+      1,
+      2,
+      1,
+      2,
+      2
+     ],
+     "ms": 1162.6,
+     "cents": 4.962
+    }
+   }
+  },
+  {
+   "class": "multi",
+   "query": "dive bar with live brass bands and cheap beer",
+   "pool": 12,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.594479,
+     "p_at_k": 0.6,
+     "grades": [
+      3,
+      1,
+      2,
+      1,
+      3
+     ],
+     "ms": 97.0,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.752521,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      2,
+      3,
+      1,
+      3
+     ],
+     "ms": 250.8,
+     "cents": 0.000385
+    },
+    "hybrid": {
+     "ndcg": 0.771178,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      3,
+      1,
+      2,
+      3
+     ],
+     "ms": 287.8,
+     "cents": 0.000385
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 522.6,
+     "cents": 0.062545
+    },
+    "ours-pruned": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1041.4,
+     "cents": 1.435
+    },
+    "ours-full": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1873.3,
+     "cents": 4.946
+    }
+   }
+  },
+  {
+   "class": "multi",
+   "query": "upscale Creole dinner for an anniversary with excellent service and a great wine list",
+   "pool": 15,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.546027,
+     "p_at_k": 0.4,
+     "grades": [
+      3,
+      1,
+      1,
+      1,
+      3
+     ],
+     "ms": 167.7,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.802748,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      2,
+      3,
+      3,
+      2
+     ],
+     "ms": 217.8,
+     "cents": 0.000585
+    },
+    "hybrid": {
+     "ndcg": 0.709291,
+     "p_at_k": 0.8,
+     "grades": [
+      1,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 201.3,
+     "cents": 0.000585
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 468.4,
+     "cents": 0.065315
+    },
+    "ours-pruned": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1064.9,
+     "cents": 1.651
+    },
+    "ours-full": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 1037.3,
+     "cents": 5.057
+    }
+   }
+  },
+  {
+   "class": "multi",
+   "query": "family friendly seafood restaurant with outdoor seating in Metairie",
+   "pool": 14,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.418535,
+     "p_at_k": 0.4,
+     "grades": [
+      2,
+      1,
+      1,
+      1,
+      3
+     ],
+     "ms": 297.3,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.402095,
+     "p_at_k": 0.6,
+     "grades": [
+      2,
+      2,
+      1,
+      1,
+      2
+     ],
+     "ms": 250.1,
+     "cents": 0.000495
+    },
+    "hybrid": {
+     "ndcg": 0.785258,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      3,
+      1,
+      3,
+      3
+     ],
+     "ms": 245.0,
+     "cents": 0.000495
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.598349,
+     "p_at_k": 0.8,
+     "grades": [
+      1,
+      2,
+      3,
+      2,
+      3
+     ],
+     "ms": 395.4,
+     "cents": 0.063195
+    },
+    "ours-pruned": {
+     "ndcg": 0.871141,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      1,
+      3,
+      2,
+      3
+     ],
+     "ms": 1200.5,
+     "cents": 1.272
+    },
+    "ours-full": {
+     "ndcg": 0.737506,
+     "p_at_k": 0.6,
+     "grades": [
+      3,
+      1,
+      3,
+      2,
+      1
+     ],
+     "ms": 1135.0,
+     "cents": 5.008
+    }
+   }
+  },
+  {
+   "class": "multi",
+   "query": "brunch with bottomless mimosas and a patio where a big group can be loud",
+   "pool": 14,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.828123,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      2,
+      3,
+      2
+     ],
+     "ms": 91.5,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.841558,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      2
+     ],
+     "ms": 269.9,
+     "cents": 0.00052
+    },
+    "hybrid": {
+     "ndcg": 0.828123,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      2,
+      3,
+      2
+     ],
+     "ms": 214.9,
+     "cents": 0.00052
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.634317,
+     "p_at_k": 1.0,
+     "grades": [
+      2,
+      3,
+      2,
+      3,
+      2
+     ],
+     "ms": 506.1,
+     "cents": 0.06588
+    },
+    "ours-pruned": {
+     "ndcg": 0.903097,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      2,
+      3,
+      3
+     ],
+     "ms": 1302.3,
+     "cents": 2.014
+    },
+    "ours-full": {
+     "ndcg": 0.916532,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      3
+     ],
+     "ms": 901.5,
+     "cents": 5.049
+    }
+   }
+  },
+  {
+   "class": "multi",
+   "query": "coffee shop with great pastries, quiet enough to read, in Uptown",
+   "pool": 17,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.219344,
+     "p_at_k": 0.2,
+     "grades": [
+      1,
+      1,
+      1,
+      2,
+      1
+     ],
+     "ms": 126.3,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.55244,
+     "p_at_k": 0.6,
+     "grades": [
+      2,
+      3,
+      1,
+      2,
+      1
+     ],
+     "ms": 233.6,
+     "cents": 0.00048
+    },
+    "hybrid": {
+     "ndcg": 0.276918,
+     "p_at_k": 0.4,
+     "grades": [
+      1,
+      1,
+      2,
+      2,
+      1
+     ],
+     "ms": 225.2,
+     "cents": 0.00048
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.548758,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      2,
+      2,
+      1,
+      3
+     ],
+     "ms": 512.1,
+     "cents": 0.05879
+    },
+    "ours-pruned": {
+     "ndcg": 0.842831,
+     "p_at_k": 1.0,
+     "grades": [
+      2,
+      3,
+      2,
+      3,
+      3
+     ],
+     "ms": 1084.9,
+     "cents": 1.157
+    },
+    "ours-full": {
+     "ndcg": 0.884853,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      2,
+      2,
+      2
+     ],
+     "ms": 1043.1,
+     "cents": 4.897
+    }
+   }
+  },
+  {
+   "class": "multi",
+   "query": "happy hour with cheap oysters and good cocktails in the Warehouse District",
+   "pool": 14,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.191843,
+     "p_at_k": 0.0,
+     "grades": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "ms": 154.1,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.909879,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      2,
+      3,
+      1,
+      2
+     ],
+     "ms": 284.2,
+     "cents": 0.00053
+    },
+    "hybrid": {
+     "ndcg": 0.247888,
+     "p_at_k": 0.2,
+     "grades": [
+      1,
+      1,
+      1,
+      2,
+      1
+     ],
+     "ms": 236.2,
+     "cents": 0.00053
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.813824,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      3,
+      3,
+      1,
+      2
+     ],
+     "ms": 485.7,
+     "cents": 0.06489
+    },
+    "ours-pruned": {
+     "ndcg": 0.473,
+     "p_at_k": 0.4,
+     "grades": [
+      2,
+      1,
+      1,
+      1,
+      3
+     ],
+     "ms": 1028.1,
+     "cents": 1.487
+    },
+    "ours-full": {
+     "ndcg": 0.714683,
+     "p_at_k": 0.6,
+     "grades": [
+      3,
+      2,
+      1,
+      1,
+      2
+     ],
+     "ms": 1019.7,
+     "cents": 5.024
+    }
+   }
+  },
+  {
+   "class": "multi",
+   "query": "romantic dinner in a courtyard with live piano",
+   "pool": 17,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.286948,
+     "p_at_k": 0.4,
+     "grades": [
+      1,
+      2,
+      1,
+      1,
+      2
+     ],
+     "ms": 84.7,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.321463,
+     "p_at_k": 0.6,
+     "grades": [
+      1,
+      1,
+      2,
+      2,
+      2
+     ],
+     "ms": 213.8,
+     "cents": 0.00039
+    },
+    "hybrid": {
+     "ndcg": 0.435721,
+     "p_at_k": 0.6,
+     "grades": [
+      1,
+      2,
+      1,
+      3,
+      2
+     ],
+     "ms": 228.8,
+     "cents": 0.00039
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.349568,
+     "p_at_k": 0.6,
+     "grades": [
+      1,
+      2,
+      2,
+      2,
+      1
+     ],
+     "ms": 443.2,
+     "cents": 0.06458
+    },
+    "ours-pruned": {
+     "ndcg": 0.77107,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      2,
+      1,
+      2,
+      3
+     ],
+     "ms": 1140.9,
+     "cents": 1.384
+    },
+    "ours-full": {
+     "ndcg": 0.721479,
+     "p_at_k": 0.6,
+     "grades": [
+      3,
+      2,
+      1,
+      1,
+      3
+     ],
+     "ms": 1073.8,
+     "cents": 4.97
+    }
+   }
+  },
+  {
+   "class": "multi",
+   "query": "gluten-free friendly Italian for a quiet date",
+   "pool": 15,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.286948,
+     "p_at_k": 0.6,
+     "grades": [
+      0,
+      2,
+      2,
+      1,
+      2
+     ],
+     "ms": 95.0,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.387702,
+     "p_at_k": 0.2,
+     "grades": [
+      1,
+      3,
+      1,
+      1,
+      1
+     ],
+     "ms": 226.3,
+     "cents": 0.000385
+    },
+    "hybrid": {
+     "ndcg": 0.35755,
+     "p_at_k": 0.4,
+     "grades": [
+      2,
+      2,
+      1,
+      1,
+      1
+     ],
+     "ms": 223.9,
+     "cents": 0.000385
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.709196,
+     "p_at_k": 0.6,
+     "grades": [
+      1,
+      3,
+      3,
+      3,
+      1
+     ],
+     "ms": 493.0,
+     "cents": 0.062245
+    },
+    "ours-pruned": {
+     "ndcg": 0.709196,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      3,
+      2,
+      3,
+      1
+     ],
+     "ms": 1190.7,
+     "cents": 1.053
+    },
+    "ours-full": {
+     "ndcg": 0.781162,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      2,
+      1,
+      3,
+      2
+     ],
+     "ms": 1180.9,
+     "cents": 4.859
+    }
+   }
+  },
+  {
+   "class": "negation",
+   "query": "best beignets that are not Cafe du Monde",
+   "pool": 14,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.634751,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      2,
+      2,
+      0,
+      3
+     ],
+     "ms": 67.1,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.625824,
+     "p_at_k": 0.6,
+     "grades": [
+      3,
+      3,
+      2,
+      0,
+      0
+     ],
+     "ms": 224.9,
+     "cents": 0.00036
+    },
+    "hybrid": {
+     "ndcg": 0.649614,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      2,
+      2,
+      3,
+      0
+     ],
+     "ms": 243.5,
+     "cents": 0.00036
+    },
+    "hybrid+rerank": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 483.7,
+     "cents": 0.06075
+    },
+    "ours-pruned": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1197.0,
+     "cents": 2.479
+    },
+    "ours-full": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1116.5,
+     "cents": 4.892
+    }
+   }
+  },
+  {
+   "class": "negation",
+   "query": "live music bar that is not loud or crowded",
+   "pool": 20,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.020867,
+     "p_at_k": 0.0,
+     "grades": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "ms": 93.9,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.532966,
+     "p_at_k": 0.6,
+     "grades": [
+      3,
+      0,
+      0,
+      2,
+      3
+     ],
+     "ms": 228.4,
+     "cents": 0.00037
+    },
+    "hybrid": {
+     "ndcg": 0.0,
+     "p_at_k": 0.0,
+     "grades": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ms": 250.5,
+     "cents": 0.00037
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.71928,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      2,
+      3,
+      2,
+      2
+     ],
+     "ms": 598.5,
+     "cents": 0.06387
+    },
+    "ours-pruned": {
+     "ndcg": 0.916532,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      3
+     ],
+     "ms": 1141.3,
+     "cents": 1.204
+    },
+    "ours-full": {
+     "ndcg": 0.916532,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      3
+     ],
+     "ms": 1186.5,
+     "cents": 4.888
+    }
+   }
+  },
+  {
+   "class": "negation",
+   "query": "seafood restaurant where the wait is not long",
+   "pool": 26,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.231581,
+     "p_at_k": 0.4,
+     "grades": [
+      1,
+      2,
+      2,
+      0,
+      1
+     ],
+     "ms": 124.5,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.281494,
+     "p_at_k": 0.4,
+     "grades": [
+      2,
+      1,
+      1,
+      2,
+      1
+     ],
+     "ms": 236.6,
+     "cents": 0.000385
+    },
+    "hybrid": {
+     "ndcg": 0.091421,
+     "p_at_k": 0.0,
+     "grades": [
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     "ms": 248.4,
+     "cents": 0.000385
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.494705,
+     "p_at_k": 0.4,
+     "grades": [
+      3,
+      2,
+      1,
+      1,
+      1
+     ],
+     "ms": 474.8,
+     "cents": 0.060495
+    },
+    "ours-pruned": {
+     "ndcg": 0.622377,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      2,
+      2,
+      2,
+      2
+     ],
+     "ms": 1060.3,
+     "cents": 0.991
+    },
+    "ours-full": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 957.4,
+     "cents": 4.7
+    }
+   }
+  },
+  {
+   "class": "negation",
+   "query": "French Quarter restaurant that does not feel touristy",
+   "pool": 19,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.072677,
+     "p_at_k": 0.2,
+     "grades": [
+      0,
+      0,
+      2,
+      0,
+      0
+     ],
+     "ms": 113.7,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.26275,
+     "p_at_k": 0.4,
+     "grades": [
+      0,
+      1,
+      3,
+      2,
+      0
+     ],
+     "ms": 213.2,
+     "cents": 0.000425
+    },
+    "hybrid": {
+     "ndcg": 0.0,
+     "p_at_k": 0.0,
+     "grades": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ms": 256.3,
+     "cents": 0.000425
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.874799,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      3,
+      3,
+      1,
+      3
+     ],
+     "ms": 458.5,
+     "cents": 0.063355
+    },
+    "ours-pruned": {
+     "ndcg": 0.59683,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      3,
+      2,
+      3,
+      1
+     ],
+     "ms": 1219.0,
+     "cents": 1.667
+    },
+    "ours-full": {
+     "ndcg": 0.538562,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      2,
+      1,
+      3,
+      3
+     ],
+     "ms": 1065.8,
+     "cents": 4.909
+    }
+   }
+  },
+  {
+   "class": "negation",
+   "query": "cocktail bar without a pretentious attitude",
+   "pool": 14,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.563937,
+     "p_at_k": 0.8,
+     "grades": [
+      0,
+      3,
+      2,
+      3,
+      3
+     ],
+     "ms": 97.0,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.757029,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      3,
+      2,
+      0,
+      3
+     ],
+     "ms": 286.4,
+     "cents": 0.000375
+    },
+    "hybrid": {
+     "ndcg": 0.786014,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      0,
+      3,
+      3,
+      3
+     ],
+     "ms": 242.2,
+     "cents": 0.000375
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.854646,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      3,
+      1,
+      3,
+      3
+     ],
+     "ms": 592.9,
+     "cents": 0.061035
+    },
+    "ours-pruned": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1724.0,
+     "cents": 1.739
+    },
+    "ours-full": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1154.6,
+     "cents": 4.967
+    }
+   }
+  },
+  {
+   "class": "negation",
+   "query": "brunch spot with no reservation needed and no long line",
+   "pool": 27,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.020867,
+     "p_at_k": 0.0,
+     "grades": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "ms": 130.2,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.152072,
+     "p_at_k": 0.2,
+     "grades": [
+      0,
+      0,
+      0,
+      1,
+      3
+     ],
+     "ms": 276.9,
+     "cents": 0.000435
+    },
+    "hybrid": {
+     "ndcg": 0.111052,
+     "p_at_k": 0.2,
+     "grades": [
+      1,
+      0,
+      0,
+      2,
+      0
+     ],
+     "ms": 339.7,
+     "cents": 0.000435
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.340736,
+     "p_at_k": 0.4,
+     "grades": [
+      2,
+      1,
+      0,
+      3,
+      1
+     ],
+     "ms": 530.9,
+     "cents": 0.063365
+    },
+    "ours-pruned": {
+     "ndcg": 0.916532,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      3
+     ],
+     "ms": 1521.8,
+     "cents": 1.953
+    },
+    "ours-full": {
+     "ndcg": 0.580643,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      2,
+      2,
+      1,
+      2
+     ],
+     "ms": 1394.7,
+     "cents": 4.779
+    }
+   }
+  },
+  {
+   "class": "negation",
+   "query": "jazz club with no cover charge",
+   "pool": 19,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.514771,
+     "p_at_k": 0.6,
+     "grades": [
+      0,
+      3,
+      3,
+      0,
+      3
+     ],
+     "ms": 79.8,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.493182,
+     "p_at_k": 0.6,
+     "grades": [
+      3,
+      0,
+      2,
+      2,
+      1
+     ],
+     "ms": 257.7,
+     "cents": 0.00031
+    },
+    "hybrid": {
+     "ndcg": 0.66084,
+     "p_at_k": 0.8,
+     "grades": [
+      0,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 328.6,
+     "cents": 0.00031
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.673552,
+     "p_at_k": 0.6,
+     "grades": [
+      3,
+      0,
+      3,
+      3,
+      1
+     ],
+     "ms": 551.4,
+     "cents": 0.06377
+    },
+    "ours-pruned": {
+     "ndcg": 0.877722,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      2,
+      3,
+      3,
+      3
+     ],
+     "ms": 1184.8,
+     "cents": 1.322
+    },
+    "ours-full": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1025.6,
+     "cents": 4.904
+    }
+   }
+  },
+  {
+   "class": "negation",
+   "query": "late night food that is not fast food or pizza",
+   "pool": 18,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.018744,
+     "p_at_k": 0.0,
+     "grades": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ms": 186.8,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.291084,
+     "p_at_k": 0.4,
+     "grades": [
+      0,
+      3,
+      0,
+      1,
+      2
+     ],
+     "ms": 262.4,
+     "cents": 0.00039
+    },
+    "hybrid": {
+     "ndcg": 0.16958,
+     "p_at_k": 0.2,
+     "grades": [
+      0,
+      0,
+      3,
+      0,
+      0
+     ],
+     "ms": 297.9,
+     "cents": 0.00039
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 564.8,
+     "cents": 0.05771
+    },
+    "ours-pruned": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1054.5,
+     "cents": 2.115
+    },
+    "ours-full": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1193.4,
+     "cents": 4.577
+    }
+   }
+  },
+  {
+   "class": "negation",
+   "query": "cheap late-night po-boys near the French Quarter, not touristy",
+   "pool": 15,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.440685,
+     "p_at_k": 0.6,
+     "grades": [
+      2,
+      3,
+      0,
+      2,
+      1
+     ],
+     "ms": 109.7,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.585865,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      3,
+      1,
+      3,
+      2
+     ],
+     "ms": 412.8,
+     "cents": 0.00047
+    },
+    "hybrid": {
+     "ndcg": 0.529635,
+     "p_at_k": 0.6,
+     "grades": [
+      2,
+      3,
+      1,
+      3,
+      0
+     ],
+     "ms": 486.2,
+     "cents": 0.00047
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.819629,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      2,
+      2,
+      3
+     ],
+     "ms": 817.7,
+     "cents": 0.06189
+    },
+    "ours-pruned": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1279.3,
+     "cents": 1.792
+    },
+    "ours-full": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1081.5,
+     "cents": 4.945
+    }
+   }
+  },
+  {
+   "class": "negation",
+   "query": "late night cocktails and dancing, not on Bourbon Street",
+   "pool": 19,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.146068,
+     "p_at_k": 0.2,
+     "grades": [
+      0,
+      0,
+      0,
+      3,
+      0
+     ],
+     "ms": 96.3,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.482017,
+     "p_at_k": 0.4,
+     "grades": [
+      3,
+      1,
+      2,
+      1,
+      1
+     ],
+     "ms": 219.9,
+     "cents": 0.000435
+    },
+    "hybrid": {
+     "ndcg": 0.363386,
+     "p_at_k": 0.2,
+     "grades": [
+      3,
+      0,
+      1,
+      0,
+      0
+     ],
+     "ms": 240.6,
+     "cents": 0.000435
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.841558,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      2
+     ],
+     "ms": 700.1,
+     "cents": 0.061225
+    },
+    "ours-pruned": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 1194.9,
+     "cents": 1.7
+    },
+    "ours-full": {
+     "ndcg": 0.819629,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      2,
+      2,
+      3
+     ],
+     "ms": 1126.0,
+     "cents": 4.986
+    }
+   }
+  },
+  {
+   "class": "evidence",
+   "query": "the place locals most consistently recommend for gumbo",
+   "pool": 15,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 151.2,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.729444,
+     "p_at_k": 0.6,
+     "grades": [
+      3,
+      3,
+      1,
+      1,
+      3
+     ],
+     "ms": 230.8,
+     "cents": 0.00043
+    },
+    "hybrid": {
+     "ndcg": 0.744655,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      2,
+      2,
+      2
+     ],
+     "ms": 300.4,
+     "cents": 0.00043
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.874799,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      3,
+      3,
+      1,
+      3
+     ],
+     "ms": 498.1,
+     "cents": 0.06059
+    },
+    "ours-pruned": {
+     "ndcg": 0.916532,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      3
+     ],
+     "ms": 1258.8,
+     "cents": 1.532
+    },
+    "ours-full": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1027.4,
+     "cents": 4.708
+    }
+   }
+  },
+  {
+   "class": "evidence",
+   "query": "bar where reviewers keep praising the bartenders",
+   "pool": 22,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.23976,
+     "p_at_k": 0.2,
+     "grades": [
+      2,
+      1,
+      1,
+      1,
+      1
+     ],
+     "ms": 105.0,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.744655,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      2,
+      2,
+      2
+     ],
+     "ms": 246.4,
+     "cents": 0.0004
+    },
+    "hybrid": {
+     "ndcg": 0.402449,
+     "p_at_k": 0.6,
+     "grades": [
+      2,
+      1,
+      1,
+      3,
+      2
+     ],
+     "ms": 214.7,
+     "cents": 0.0004
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.503546,
+     "p_at_k": 1.0,
+     "grades": [
+      2,
+      2,
+      2,
+      2,
+      3
+     ],
+     "ms": 468.6,
+     "cents": 0.0599
+    },
+    "ours-pruned": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 1071.6,
+     "cents": 1.383
+    },
+    "ours-full": {
+     "ndcg": 0.709291,
+     "p_at_k": 1.0,
+     "grades": [
+      2,
+      3,
+      2,
+      3,
+      3
+     ],
+     "ms": 1180.7,
+     "cents": 4.746
+    }
+   }
+  },
+  {
+   "class": "evidence",
+   "query": "restaurant most praised for its bread pudding",
+   "pool": 15,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.410929,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      2,
+      1,
+      2,
+      2
+     ],
+     "ms": 104.1,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.556024,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      2,
+      0,
+      3,
+      3
+     ],
+     "ms": 222.2,
+     "cents": 0.000385
+    },
+    "hybrid": {
+     "ndcg": 0.595496,
+     "p_at_k": 0.8,
+     "grades": [
+      1,
+      3,
+      3,
+      2,
+      2
+     ],
+     "ms": 238.1,
+     "cents": 0.000385
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.69696,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      1,
+      2,
+      3,
+      2
+     ],
+     "ms": 494.5,
+     "cents": 0.064425
+    },
+    "ours-pruned": {
+     "ndcg": 0.544359,
+     "p_at_k": 1.0,
+     "grades": [
+      2,
+      2,
+      2,
+      2,
+      3
+     ],
+     "ms": 1131.5,
+     "cents": 1.411
+    },
+    "ours-full": {
+     "ndcg": 0.554971,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      3,
+      2,
+      2,
+      1
+     ],
+     "ms": 1102.5,
+     "cents": 4.708
+    }
+   }
+  },
+  {
+   "class": "evidence",
+   "query": "where people celebrate birthdays with large groups",
+   "pool": 21,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.73122,
+     "p_at_k": 1.0,
+     "grades": [
+      2,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 100.5,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.442407,
+     "p_at_k": 0.6,
+     "grades": [
+      1,
+      1,
+      3,
+      2,
+      3
+     ],
+     "ms": 271.7,
+     "cents": 0.00041
+    },
+    "hybrid": {
+     "ndcg": 0.655618,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      2,
+      2,
+      1,
+      3
+     ],
+     "ms": 245.8,
+     "cents": 0.00041
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.903097,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      2,
+      3,
+      3
+     ],
+     "ms": 657.6,
+     "cents": 0.06064
+    },
+    "ours-pruned": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 1078.1,
+     "cents": 2.54
+    },
+    "ours-full": {
+     "ndcg": 0.806194,
+     "p_at_k": 1.0,
+     "grades": [
+      2,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1460.4,
+     "cents": 5.017
+    }
+   }
+  },
+  {
+   "class": "evidence",
+   "query": "hidden gem for live music according to reviewers",
+   "pool": 22,
+   "systems": {
+    "bm25": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 93.6,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.585865,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      3,
+      1,
+      3,
+      2
+     ],
+     "ms": 350.5,
+     "cents": 0.0004
+    },
+    "hybrid": {
+     "ndcg": 0.874799,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      3,
+      3,
+      1,
+      3
+     ],
+     "ms": 234.9,
+     "cents": 0.0004
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.483741,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      2,
+      3,
+      1,
+      2
+     ],
+     "ms": 576.4,
+     "cents": 0.06255
+    },
+    "ours-pruned": {
+     "ndcg": 0.806194,
+     "p_at_k": 1.0,
+     "grades": [
+      2,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1267.8,
+     "cents": 1.257
+    },
+    "ours-full": {
+     "ndcg": 0.722727,
+     "p_at_k": 1.0,
+     "grades": [
+      2,
+      3,
+      3,
+      2,
+      3
+     ],
+     "ms": 1042.7,
+     "cents": 4.8
+    }
+   }
+  },
+  {
+   "class": "evidence",
+   "query": "restaurant with consistently excellent service even when it is busy",
+   "pool": 22,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.887539,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      1
+     ],
+     "ms": 131.8,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.415136,
+     "p_at_k": 0.8,
+     "grades": [
+      1,
+      2,
+      2,
+      3,
+      2
+     ],
+     "ms": 244.1,
+     "cents": 0.000495
+    },
+    "hybrid": {
+     "ndcg": 0.442407,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      1,
+      2,
+      2,
+      3
+     ],
+     "ms": 371.9,
+     "cents": 0.000495
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 486.0,
+     "cents": 0.062895
+    },
+    "ours-pruned": {
+     "ndcg": 0.802748,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      2,
+      3,
+      3,
+      2
+     ],
+     "ms": 1325.2,
+     "cents": 2.273
+    },
+    "ours-full": {
+     "ndcg": 0.854646,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      3,
+      1,
+      3,
+      3
+     ],
+     "ms": 1111.3,
+     "cents": 4.676
+    }
+   }
+  },
+  {
+   "class": "evidence",
+   "query": "place reviewers say has the best courtyard",
+   "pool": 16,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.838736,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      2,
+      2,
+      3,
+      2
+     ],
+     "ms": 120.9,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.43661,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      1,
+      2,
+      2,
+      2
+     ],
+     "ms": 280.6,
+     "cents": 0.00037
+    },
+    "hybrid": {
+     "ndcg": 0.483202,
+     "p_at_k": 0.8,
+     "grades": [
+      1,
+      2,
+      2,
+      2,
+      3
+     ],
+     "ms": 211.8,
+     "cents": 0.00037
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.739554,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      2,
+      2,
+      2,
+      2
+     ],
+     "ms": 586.8,
+     "cents": 0.06236
+    },
+    "ours-pruned": {
+     "ndcg": 0.984035,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      2,
+      3,
+      2
+     ],
+     "ms": 1250.4,
+     "cents": 1.637
+    },
+    "ours-full": {
+     "ndcg": 0.827279,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      3,
+      1,
+      2,
+      2
+     ],
+     "ms": 960.0,
+     "cents": 4.631
+    }
+   }
+  },
+  {
+   "class": "evidence",
+   "query": "music venue people say is worth the cover charge",
+   "pool": 10,
+   "systems": {
+    "bm25": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 98.1,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.877722,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      2,
+      3,
+      3,
+      3
+     ],
+     "ms": 229.9,
+     "cents": 0.0004
+    },
+    "hybrid": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 213.6,
+     "cents": 0.0004
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.816583,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      1,
+      3,
+      3,
+      3
+     ],
+     "ms": 619.6,
+     "cents": 0.06357
+    },
+    "ours-pruned": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1072.1,
+     "cents": 1.396
+    },
+    "ours-full": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1094.0,
+     "cents": 4.977
+    }
+   }
+  },
+  {
+   "class": "evidence",
+   "query": "where reviewers complain about the wait but say the food is worth it",
+   "pool": 19,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.874799,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      3,
+      3,
+      1,
+      3
+     ],
+     "ms": 150.2,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.731654,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      2,
+      3,
+      0,
+      3
+     ],
+     "ms": 246.8,
+     "cents": 0.0005
+    },
+    "hybrid": {
+     "ndcg": 0.887539,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      1
+     ],
+     "ms": 236.9,
+     "cents": 0.0005
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.877722,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      2,
+      3,
+      3,
+      3
+     ],
+     "ms": 527.0,
+     "cents": 0.06197
+    },
+    "ours-pruned": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1177.0,
+     "cents": 2.397
+    },
+    "ours-full": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 992.8,
+     "cents": 4.839
+    }
+   }
+  },
+  {
+   "class": "evidence",
+   "query": "most recommended first meal for a first-time visitor",
+   "pool": 18,
+   "systems": {
+    "bm25": {
+     "ndcg": 0.592208,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      0,
+      3,
+      3,
+      3
+     ],
+     "ms": 150.1,
+     "cents": 0.0
+    },
+    "dense": {
+     "ndcg": 0.658141,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      1,
+      3,
+      2,
+      2
+     ],
+     "ms": 232.4,
+     "cents": 0.00042
+    },
+    "hybrid": {
+     "ndcg": 0.903097,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      2,
+      3,
+      3
+     ],
+     "ms": 206.7,
+     "cents": 0.00042
+    },
+    "hybrid+rerank": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 543.2,
+     "cents": 0.06234
+    },
+    "ours-pruned": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 1049.9,
+     "cents": 1.997
+    },
+    "ours-full": {
+     "ndcg": 0.794255,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      2,
+      3,
+      2,
+      3
+     ],
+     "ms": 1046.0,
+     "cents": 4.83
+    }
+   }
+  }
+ ]
+}

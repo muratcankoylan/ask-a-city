@@ -1,0 +1,50 @@
+{
+  "single": [
+    "live jazz club",
+    "craft cocktail bar",
+    "best po-boys",
+    "vegan restaurant",
+    "rooftop bar with a view",
+    "oyster happy hour",
+    "late night food after midnight",
+    "kid friendly brunch",
+    "coffee shop that is good to work from",
+    "crawfish boil"
+  ],
+  "multi": [
+    "date night, she loves jazz, we want great cocktails",
+    "quiet courtyard brunch for eight with vegan options",
+    "dive bar with live brass bands and cheap beer",
+    "upscale Creole dinner for an anniversary with excellent service and a great wine list",
+    "family friendly seafood restaurant with outdoor seating in Metairie",
+    "brunch with bottomless mimosas and a patio where a big group can be loud",
+    "coffee shop with great pastries, quiet enough to read, in Uptown",
+    "happy hour with cheap oysters and good cocktails in the Warehouse District",
+    "romantic dinner in a courtyard with live piano",
+    "gluten-free friendly Italian for a quiet date"
+  ],
+  "negation": [
+    "best beignets that are not Cafe du Monde",
+    "live music bar that is not loud or crowded",
+    "seafood restaurant where the wait is not long",
+    "French Quarter restaurant that does not feel touristy",
+    "cocktail bar without a pretentious attitude",
+    "brunch spot with no reservation needed and no long line",
+    "jazz club with no cover charge",
+    "late night food that is not fast food or pizza",
+    "cheap late-night po-boys near the French Quarter, not touristy",
+    "late night cocktails and dancing, not on Bourbon Street"
+  ],
+  "evidence": [
+    "the place locals most consistently recommend for gumbo",
+    "bar where reviewers keep praising the bartenders",
+    "restaurant most praised for its bread pudding",
+    "where people celebrate birthdays with large groups",
+    "hidden gem for live music according to reviewers",
+    "restaurant with consistently excellent service even when it is busy",
+    "place reviewers say has the best courtyard",
+    "music venue people say is worth the cover charge",
+    "where reviewers complain about the wait but say the food is worth it",
+    "most recommended first meal for a first-time visitor"
+  ]
+}
