@@ -192,3 +192,7 @@ The Yelp Open Dataset comes with its own
 [terms of use](https://s3-media0.fl.yelpcdn.com/assets/srv0/engineering_pages/f64cb2d3efcc/assets/vendor/Dataset_User_Agreement.pdf).
 Read them before using it. In particular, do not host the demo publicly with Yelp content unless
 Yelp has agreed to it.
+
+## Author
+
+Muratcan Koylan. [@muratcan](https://x.com/muratcan) on X, [muratcankoylan.com](https://muratcankoylan.com).

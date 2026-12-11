@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Vector-free retrieval over a compiled city corpus, driven by decision models"
 readme = "README.md"
 license = "MIT"
+authors = [{ name = "Muratcan Koylan" }]
 requires-python = ">=3.11"
 dependencies = [
   "duckdb>=1.1",
