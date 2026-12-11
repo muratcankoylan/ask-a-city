@@ -1,41 +1,41 @@
-class,query,ndcg bm25,ndcg dense,ndcg hybrid,ndcg hybrid+rerank,ndcg ours-pruned,ndcg ours-full,ms bm25,ms dense,ms hybrid,ms hybrid+rerank,ms ours-pruned,ms ours-full,cents bm25,cents dense,cents hybrid,cents hybrid+rerank,cents ours-pruned,cents ours-full
-single,live jazz club,1.000,0.723,0.903,0.917,0.917,0.925,77,343,306,695,1373,1164,0.000,0.000,0.000,0.064,1.372,4.962
-single,craft cocktail bar,1.000,0.875,1.000,1.000,1.000,1.000,95,289,227,495,1223,1142,0.000,0.000,0.000,0.061,1.589,4.966
-single,best po-boys,0.684,0.731,0.723,0.917,1.000,1.000,72,242,225,452,1543,2354,0.000,0.000,0.000,0.061,1.760,4.635
-single,vegan restaurant,0.794,0.903,0.925,0.917,0.903,0.925,85,245,211,573,942,964,0.000,0.000,0.000,0.060,0.840,4.568
-single,rooftop bar with a view,1.000,0.817,0.888,0.925,0.842,0.842,82,322,309,405,1050,997,0.000,0.000,0.000,0.061,1.698,4.842
-single,oyster happy hour,1.000,0.806,1.000,0.888,1.000,1.000,116,212,214,678,1904,1170,0.000,0.000,0.000,0.066,2.166,5.025
-single,late night food after midnight,0.925,0.806,1.000,1.000,1.000,1.000,130,257,229,710,1021,1506,0.000,0.000,0.000,0.059,1.085,4.578
-single,kid friendly brunch,0.817,0.888,0.817,0.817,1.000,1.000,87,217,275,658,1136,1610,0.000,0.000,0.000,0.063,2.258,4.972
-single,coffee shop that is good to work from,0.661,1.000,0.917,0.917,1.000,0.855,146,232,243,531,1171,1121,0.000,0.000,0.000,0.057,0.948,4.694
-single,crawfish boil,1.000,0.817,1.000,1.000,1.000,1.000,65,228,284,504,1185,915,0.000,0.000,0.000,0.059,1.884,4.892
-multi,"date night, she loves jazz, we want great cocktails",0.925,0.426,0.800,0.681,1.000,1.000,143,230,222,628,1207,1740,0.000,0.000,0.000,0.064,1.542,5.009
-multi,quiet courtyard brunch for eight with vegan options,0.857,0.857,0.702,0.913,0.903,0.661,79,232,260,521,1223,1163,0.000,0.000,0.000,0.062,2.060,4.962
-multi,dive bar with live brass bands and cheap beer,0.594,0.753,0.771,0.925,1.000,1.000,97,251,288,523,1041,1873,0.000,0.000,0.000,0.063,1.435,4.946
-multi,upscale Creole dinner for an anniversary with excellent service and a great wine list,0.546,0.803,0.709,0.925,1.000,0.925,168,218,201,468,1065,1037,0.000,0.001,0.001,0.065,1.651,5.057
-multi,family friendly seafood restaurant with outdoor seating in Metairie,0.419,0.402,0.785,0.598,0.871,0.738,297,250,245,395,1200,1135,0.000,0.000,0.000,0.063,1.272,5.008
-multi,brunch with bottomless mimosas and a patio where a big group can be loud,0.828,0.842,0.828,0.634,0.903,0.917,92,270,215,506,1302,902,0.000,0.001,0.001,0.066,2.014,5.049
-multi,"coffee shop with great pastries, quiet enough to read, in Uptown",0.219,0.552,0.277,0.549,0.843,0.885,126,234,225,512,1085,1043,0.000,0.000,0.000,0.059,1.157,4.897
-multi,happy hour with cheap oysters and good cocktails in the Warehouse District,0.192,0.910,0.248,0.814,0.473,0.715,154,284,236,486,1028,1020,0.000,0.001,0.001,0.065,1.487,5.024
-multi,romantic dinner in a courtyard with live piano,0.287,0.321,0.436,0.350,0.771,0.721,85,214,229,443,1141,1074,0.000,0.000,0.000,0.065,1.384,4.970
-multi,gluten-free friendly Italian for a quiet date,0.287,0.388,0.358,0.709,0.709,0.781,95,226,224,493,1191,1181,0.000,0.000,0.000,0.062,1.053,4.859
-negation,best beignets that are not Cafe du Monde,0.635,0.626,0.650,1.000,1.000,1.000,67,225,244,484,1197,1116,0.000,0.000,0.000,0.061,2.479,4.892
-negation,live music bar that is not loud or crowded,0.021,0.533,0.000,0.719,0.917,0.917,94,228,250,598,1141,1186,0.000,0.000,0.000,0.064,1.204,4.888
-negation,seafood restaurant where the wait is not long,0.232,0.281,0.091,0.495,0.622,0.925,124,237,248,475,1060,957,0.000,0.000,0.000,0.060,0.991,4.700
-negation,French Quarter restaurant that does not feel touristy,0.073,0.263,0.000,0.875,0.597,0.539,114,213,256,458,1219,1066,0.000,0.000,0.000,0.063,1.667,4.909
-negation,cocktail bar without a pretentious attitude,0.564,0.757,0.786,0.855,1.000,1.000,97,286,242,593,1724,1155,0.000,0.000,0.000,0.061,1.739,4.967
-negation,brunch spot with no reservation needed and no long line,0.021,0.152,0.111,0.341,0.917,0.581,130,277,340,531,1522,1395,0.000,0.000,0.000,0.063,1.953,4.779
-negation,jazz club with no cover charge,0.515,0.493,0.661,0.674,0.878,1.000,80,258,329,551,1185,1026,0.000,0.000,0.000,0.064,1.322,4.904
-negation,late night food that is not fast food or pizza,0.019,0.291,0.170,0.925,1.000,1.000,187,262,298,565,1054,1193,0.000,0.000,0.000,0.058,2.115,4.577
-negation,"cheap late-night po-boys near the French Quarter, not touristy",0.441,0.586,0.530,0.820,1.000,1.000,110,413,486,818,1279,1082,0.000,0.000,0.000,0.062,1.792,4.945
-negation,"late night cocktails and dancing, not on Bourbon Street",0.146,0.482,0.363,0.842,0.925,0.820,96,220,241,700,1195,1126,0.000,0.000,0.000,0.061,1.700,4.986
-evidence,the place locals most consistently recommend for gumbo,0.925,0.729,0.745,0.875,0.917,1.000,151,231,300,498,1259,1027,0.000,0.000,0.000,0.061,1.532,4.708
-evidence,bar where reviewers keep praising the bartenders,0.240,0.745,0.402,0.504,0.925,0.709,105,246,215,469,1072,1181,0.000,0.000,0.000,0.060,1.383,4.746
-evidence,restaurant most praised for its bread pudding,0.411,0.556,0.595,0.697,0.544,0.555,104,222,238,494,1132,1102,0.000,0.000,0.000,0.064,1.411,4.708
-evidence,where people celebrate birthdays with large groups,0.731,0.442,0.656,0.903,0.925,0.806,100,272,246,658,1078,1460,0.000,0.000,0.000,0.061,2.540,5.017
-evidence,hidden gem for live music according to reviewers,1.000,0.586,0.875,0.484,0.806,0.723,94,350,235,576,1268,1043,0.000,0.000,0.000,0.063,1.257,4.800
-evidence,restaurant with consistently excellent service even when it is busy,0.888,0.415,0.442,0.925,0.803,0.855,132,244,372,486,1325,1111,0.000,0.000,0.000,0.063,2.273,4.676
-evidence,place reviewers say has the best courtyard,0.839,0.437,0.483,0.740,0.984,0.827,121,281,212,587,1250,960,0.000,0.000,0.000,0.062,1.637,4.631
-evidence,music venue people say is worth the cover charge,1.000,0.878,0.925,0.817,1.000,1.000,98,230,214,620,1072,1094,0.000,0.000,0.000,0.064,1.396,4.977
-evidence,where reviewers complain about the wait but say the food is worth it,0.875,0.732,0.888,0.878,1.000,1.000,150,247,237,527,1177,993,0.000,0.001,0.001,0.062,2.397,4.839
-evidence,most recommended first meal for a first-time visitor,0.592,0.658,0.903,0.925,0.925,0.794,150,232,207,543,1050,1046,0.000,0.000,0.000,0.062,1.997,4.830
+class,query,ndcg bm25,ndcg dense,ndcg hybrid,ndcg hybrid+rerank,ndcg hybrid+verify,ndcg ours-scan-only,ndcg ours-pruned,ndcg ours-full,ms bm25,ms dense,ms hybrid,ms hybrid+rerank,ms hybrid+verify,ms ours-scan-only,ms ours-pruned,ms ours-full,cents bm25,cents dense,cents hybrid,cents hybrid+rerank,cents hybrid+verify,cents ours-scan-only,cents ours-pruned,cents ours-full
+single,live jazz club,1.000,0.723,0.903,0.917,0.925,0.878,1.000,0.917,84,232,238,634,1205,830,1592,957,0.000,0.000,0.000,0.064,0.761,0.683,1.372,4.962
+single,craft cocktail bar,1.000,0.875,1.000,1.000,1.000,1.000,1.000,1.000,90,305,228,596,908,1004,1860,1808,0.000,0.000,0.000,0.061,0.758,0.894,1.587,4.967
+single,best po-boys,0.684,0.731,0.723,0.917,1.000,1.000,1.000,1.000,71,211,202,520,911,1528,1180,913,0.000,0.000,0.000,0.061,0.436,1.396,1.760,4.635
+single,vegan restaurant,0.794,0.903,0.925,0.917,1.000,0.781,0.917,0.917,83,235,216,543,790,544,898,889,0.000,0.000,0.000,0.060,0.386,0.523,0.841,4.568
+single,rooftop bar with a view,1.000,0.817,0.888,0.925,0.842,0.817,0.842,0.842,78,235,221,621,829,611,1007,1143,0.000,0.000,0.000,0.061,0.555,1.104,1.698,4.843
+single,oyster happy hour,1.000,0.806,1.000,0.888,1.000,1.000,1.000,1.000,86,315,303,548,1119,1433,1188,1169,0.000,0.000,0.000,0.066,0.820,1.402,2.166,5.024
+single,late night food after midnight,0.925,0.806,1.000,1.000,1.000,1.000,1.000,1.000,132,250,214,491,801,757,970,1013,0.000,0.000,0.000,0.059,0.389,0.769,1.085,4.578
+single,kid friendly brunch,0.817,0.888,0.817,0.817,1.000,0.888,1.000,1.000,84,214,227,622,854,734,1111,1215,0.000,0.000,0.000,0.063,0.806,1.524,2.251,4.972
+single,coffee shop that is good to work from,0.661,1.000,0.917,0.917,1.000,0.925,1.000,1.000,127,243,241,473,778,658,1067,910,0.000,0.000,0.000,0.057,0.482,0.528,0.948,4.694
+single,crawfish boil,1.000,0.817,1.000,1.000,1.000,1.000,1.000,1.000,128,362,226,522,1049,702,1038,964,0.000,0.000,0.000,0.059,0.699,1.205,1.884,4.892
+multi,"date night, she loves jazz, we want great cocktails",0.925,0.426,0.800,0.681,1.000,1.000,1.000,1.000,137,313,228,491,862,683,995,1335,0.000,0.000,0.000,0.064,0.827,0.796,1.542,5.009
+multi,quiet courtyard brunch for eight with vegan options,0.857,0.857,0.702,0.913,0.887,0.657,0.903,0.661,76,262,303,526,918,793,1133,1022,0.000,0.000,0.000,0.062,0.764,1.346,2.060,4.962
+multi,dive bar with live brass bands and cheap beer,0.594,0.753,0.771,0.925,1.000,1.000,1.000,1.000,95,210,248,532,935,616,957,1561,0.000,0.000,0.000,0.063,0.700,0.733,1.434,4.947
+multi,upscale Creole dinner for an anniversary with excellent service and a great wine list,0.546,0.803,0.709,0.925,0.925,0.878,1.000,0.917,174,337,210,649,884,641,1018,1198,0.000,0.001,0.001,0.065,0.847,0.881,1.651,5.057
+multi,family friendly seafood restaurant with outdoor seating in Metairie,0.381,0.366,0.714,0.544,0.793,0.910,0.793,0.793,144,206,282,542,816,633,914,1057,0.000,0.000,0.000,0.063,0.698,0.525,1.272,5.007
+multi,brunch with bottomless mimosas and a patio where a big group can be loud,0.828,0.842,0.828,0.634,1.000,0.745,0.917,0.925,76,252,232,488,846,630,1055,1018,0.000,0.001,0.001,0.066,0.766,1.251,2.014,5.049
+multi,"coffee shop with great pastries, quiet enough to read, in Uptown",0.219,0.552,0.277,0.549,0.754,0.580,0.843,0.885,141,368,217,596,1094,696,1050,1058,0.000,0.000,0.000,0.059,0.592,0.529,1.157,4.898
+multi,happy hour with cheap oysters and good cocktails in the Warehouse District,0.170,0.805,0.219,0.720,0.885,0.507,0.419,0.781,141,381,235,527,883,969,914,1092,0.000,0.001,0.001,0.065,0.724,0.732,1.487,5.023
+multi,romantic dinner in a courtyard with live piano,0.287,0.321,0.436,0.350,0.771,0.632,0.771,0.721,82,271,258,565,826,646,1042,1774,0.000,0.000,0.000,0.065,0.701,0.676,1.385,4.970
+multi,gluten-free friendly Italian for a quiet date,0.287,0.388,0.358,0.709,0.809,0.482,0.720,0.781,108,434,306,554,952,731,925,989,0.000,0.000,0.000,0.062,0.578,0.516,1.053,4.859
+negation,best beignets that are not Cafe du Monde,0.635,0.626,0.650,1.000,1.000,0.806,1.000,1.000,69,246,225,673,892,838,2092,952,0.000,0.000,0.000,0.061,0.587,1.847,2.478,4.892
+negation,live music bar that is not loud or crowded,0.021,0.533,0.000,0.719,0.781,0.828,0.917,0.917,91,219,310,525,1101,993,1056,1238,0.000,0.000,0.000,0.064,0.691,0.579,1.204,4.885
+negation,seafood restaurant where the wait is not long,0.232,0.281,0.091,0.495,0.917,0.222,0.622,0.925,114,534,216,563,858,742,872,830,0.000,0.000,0.000,0.060,0.491,0.594,0.991,4.700
+negation,French Quarter restaurant that does not feel touristy,0.073,0.263,0.000,0.875,0.791,0.804,0.765,0.539,102,236,227,576,1139,736,1715,1172,0.000,0.000,0.000,0.063,0.705,1.048,1.667,4.909
+negation,cocktail bar without a pretentious attitude,0.564,0.757,0.786,0.855,1.000,0.661,1.000,1.000,87,204,226,539,848,658,1938,1006,0.000,0.000,0.000,0.061,0.766,1.011,1.739,4.967
+negation,brunch spot with no reservation needed and no long line,0.021,0.152,0.111,0.341,0.488,0.551,0.917,0.656,93,426,614,713,1296,721,1006,1118,0.000,0.000,0.000,0.063,0.617,1.450,1.953,4.779
+negation,jazz club with no cover charge,0.515,0.493,0.661,0.674,0.925,0.548,0.806,1.000,65,365,247,508,880,826,1159,1040,0.000,0.000,0.000,0.064,0.706,0.683,1.323,4.904
+negation,late night food that is not fast food or pizza,0.019,0.291,0.170,0.925,1.000,1.000,1.000,1.000,135,210,216,488,852,774,1088,1178,0.000,0.000,0.000,0.058,0.318,1.805,2.115,4.577
+negation,"cheap late-night po-boys near the French Quarter, not touristy",0.441,0.586,0.530,0.820,1.000,0.842,1.000,1.000,104,392,444,627,979,909,1302,1072,0.000,0.000,0.000,0.062,0.706,1.095,1.792,4.945
+negation,"late night cocktails and dancing, not on Bourbon Street",0.146,0.482,0.363,0.842,0.820,0.622,0.925,0.820,90,218,238,550,875,650,1152,1148,0.000,0.000,0.000,0.061,0.633,1.008,1.700,4.986
+evidence,the place locals most consistently recommend for gumbo,0.925,0.729,0.745,0.875,1.000,0.925,0.925,1.000,140,340,307,691,1766,1099,1147,1112,0.000,0.000,0.000,0.061,0.435,1.089,1.532,4.708
+evidence,bar where reviewers keep praising the bartenders,0.240,0.745,0.402,0.504,0.709,0.697,0.925,0.709,93,292,327,441,994,670,1236,1048,0.000,0.000,0.000,0.060,0.448,0.897,1.383,4.746
+evidence,restaurant most praised for its bread pudding,0.380,0.514,0.551,0.645,0.622,0.537,0.504,0.513,95,338,266,575,936,740,1033,979,0.000,0.000,0.000,0.064,0.448,0.975,1.411,4.708
+evidence,where people celebrate birthdays with large groups,0.731,0.442,0.656,0.903,0.684,0.778,0.925,0.806,88,251,240,716,1301,691,1397,1111,0.000,0.000,0.000,0.061,0.802,1.827,2.540,5.017
+evidence,hidden gem for live music according to reviewers,1.000,0.586,0.875,0.484,0.925,0.429,0.731,0.723,85,296,297,524,856,677,985,1710,0.000,0.000,0.000,0.063,0.583,0.738,1.256,4.801
+evidence,restaurant with consistently excellent service even when it is busy,0.888,0.415,0.442,0.925,1.000,0.842,0.803,0.855,125,283,259,523,856,726,1138,1222,0.000,0.000,0.000,0.063,0.503,1.846,2.273,4.676
+evidence,place reviewers say has the best courtyard,0.839,0.437,0.483,0.740,0.855,0.740,0.984,0.827,120,288,409,515,998,798,2056,1007,0.000,0.000,0.000,0.062,0.380,1.252,1.637,4.631
+evidence,music venue people say is worth the cover charge,1.000,0.878,0.925,0.817,1.000,0.888,1.000,1.000,90,233,223,620,912,696,1038,1469,0.000,0.000,0.000,0.064,0.791,0.683,1.396,4.977
+evidence,where reviewers complain about the wait but say the food is worth it,0.875,0.732,0.888,0.878,1.000,0.903,1.000,1.000,145,209,226,614,887,696,1224,1130,0.000,0.001,0.001,0.062,0.634,1.832,2.397,4.839
+evidence,most recommended first meal for a first-time visitor,0.592,0.658,0.903,0.925,0.917,0.648,0.925,0.781,118,373,233,578,979,680,1073,1115,0.000,0.000,0.000,0.062,0.580,1.433,1.996,4.830

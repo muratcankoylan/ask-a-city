@@ -1,5 +1,5 @@
 {
- "run": "bench-20261211-020828.json",
+ "run": "bench-20261211-030817.json",
  "date": "2026-12-11",
  "k": 5,
  "queries": 40,
@@ -8,22 +8,24 @@
   "dense",
   "hybrid",
   "hybrid+rerank",
+  "hybrid+verify",
+  "ours-scan-only",
   "ours-pruned",
   "ours-full"
  ],
  "decision_model": "gemini-decision-1",
  "judge": "gemini-4-hydrogen",
- "pool_size_mean": 16.9,
+ "pool_size_mean": 19.05,
  "overall": {
   "bm25": {
-   "ndcg": 0.60501,
+   "ndcg": 0.602743,
    "p_at_k": 0.675,
    "top1_grade": 1.975,
    "top1_is_3": 0.475,
-   "ms_p50": 102,
-   "ms_p95": 187,
+   "ms_p50": 94,
+   "ms_p95": 145,
    "ms_min": 65,
-   "ms_max": 297,
+   "ms_max": 174,
    "cents_mean": 0.0,
    "cents_min": 0.0,
    "cents_max": 0.0,
@@ -35,14 +37,14 @@
    }
   },
   "dense": {
-   "ndcg": 0.631518,
+   "ndcg": 0.62695,
    "p_at_k": 0.735,
    "top1_grade": 2.25,
    "top1_is_3": 0.5,
-   "ms_p50": 243,
-   "ms_p95": 350,
-   "ms_min": 212,
-   "ms_max": 413,
+   "ms_p50": 266,
+   "ms_p95": 434,
+   "ms_min": 204,
+   "ms_max": 534,
    "cents_mean": 0.000384,
    "cents_min": 0.00022,
    "cents_max": 0.000585,
@@ -54,14 +56,14 @@
    }
   },
   "hybrid": {
-   "ndcg": 0.634029,
+   "ndcg": 0.630428,
    "p_at_k": 0.695,
    "top1_grade": 2.125,
    "top1_is_3": 0.525,
-   "ms_p50": 241,
-   "ms_p95": 372,
-   "ms_min": 201,
-   "ms_max": 486,
+   "ms_p50": 236,
+   "ms_p95": 444,
+   "ms_min": 202,
+   "ms_max": 614,
    "cents_mean": 0.000384,
    "cents_min": 0.00022,
    "cents_max": 0.000585,
@@ -73,14 +75,14 @@
    }
   },
   "hybrid+rerank": {
-   "ndcg": 0.792071,
+   "ndcg": 0.787072,
    "p_at_k": 0.875,
    "top1_grade": 2.65,
    "top1_is_3": 0.725,
-   "ms_p50": 525,
-   "ms_p95": 710,
-   "ms_min": 395,
-   "ms_max": 818,
+   "ms_p50": 549,
+   "ms_p95": 713,
+   "ms_min": 441,
+   "ms_max": 716,
    "cents_mean": 0.062085,
    "cents_min": 0.057255,
    "cents_max": 0.06588,
@@ -91,41 +93,79 @@
     "0": 0.01
    }
   },
+  "hybrid+verify": {
+   "ndcg": 0.900567,
+   "p_at_k": 0.97,
+   "top1_grade": 2.85,
+   "top1_is_3": 0.85,
+   "ms_p50": 900,
+   "ms_p95": 1301,
+   "ms_min": 778,
+   "ms_max": 1766,
+   "cents_mean": 0.628134,
+   "cents_min": 0.31839,
+   "cents_max": 0.846585,
+   "grade_share": {
+    "3": 0.765,
+    "2": 0.205,
+    "1": 0.025,
+    "0": 0.005
+   }
+  },
+  "ours-scan-only": {
+   "ndcg": 0.773704,
+   "p_at_k": 0.885,
+   "top1_grade": 2.5,
+   "top1_is_3": 0.7,
+   "ms_p50": 724,
+   "ms_p95": 1433,
+   "ms_min": 544,
+   "ms_max": 1528,
+   "cents_mean": 1.042625,
+   "cents_min": 0.516,
+   "cents_max": 1.847,
+   "grade_share": {
+    "3": 0.6,
+    "2": 0.285,
+    "1": 0.105,
+    "0": 0.01
+   }
+  },
   "ours-pruned": {
-   "ndcg": 0.895453,
+   "ndcg": 0.894898,
    "p_at_k": 0.96,
    "top1_grade": 2.825,
    "top1_is_3": 0.825,
-   "ms_p50": 1185,
-   "ms_p95": 1724,
-   "ms_min": 942,
-   "ms_max": 1904,
-   "cents_mean": 1.636,
-   "cents_min": 0.84,
+   "ms_p50": 1070,
+   "ms_p95": 2056,
+   "ms_min": 872,
+   "ms_max": 2092,
+   "cents_mean": 1.63575,
+   "cents_min": 0.841,
    "cents_max": 2.54,
    "grade_share": {
-    "3": 0.76,
-    "2": 0.2,
+    "3": 0.765,
+    "2": 0.195,
     "1": 0.04,
     "0": 0.0
    }
   },
   "ours-full": {
-   "ndcg": 0.873452,
-   "p_at_k": 0.925,
+   "ndcg": 0.880197,
+   "p_at_k": 0.94,
    "top1_grade": 2.825,
    "top1_is_3": 0.85,
-   "ms_p50": 1114,
-   "ms_p95": 1873,
-   "ms_min": 902,
-   "ms_max": 2354,
-   "cents_mean": 4.85985,
+   "ms_p50": 1101,
+   "ms_p95": 1774,
+   "ms_min": 830,
+   "ms_max": 1808,
+   "cents_mean": 4.859825,
    "cents_min": 4.568,
    "cents_max": 5.057,
    "grade_share": {
-    "3": 0.73,
-    "2": 0.195,
-    "1": 0.075,
+    "3": 0.75,
+    "2": 0.19,
+    "1": 0.06,
     "0": 0.0
    }
   }
@@ -137,10 +177,10 @@
     "p_at_k": 0.96,
     "top1_grade": 2.8,
     "top1_is_3": 0.8,
-    "ms_p50": 86,
-    "ms_p95": 146,
-    "ms_min": 65,
-    "ms_max": 146,
+    "ms_p50": 85,
+    "ms_p95": 132,
+    "ms_min": 71,
+    "ms_max": 132,
     "cents_mean": 0.0,
     "cents_min": 0.0,
     "cents_max": 0.0,
@@ -156,10 +196,10 @@
     "p_at_k": 0.92,
     "top1_grade": 2.6,
     "top1_is_3": 0.6,
-    "ms_p50": 243,
-    "ms_p95": 343,
-    "ms_min": 212,
-    "ms_max": 343,
+    "ms_p50": 239,
+    "ms_p95": 362,
+    "ms_min": 211,
+    "ms_max": 362,
     "cents_mean": 0.00026,
     "cents_min": 0.00022,
     "cents_max": 0.000345,
@@ -175,10 +215,10 @@
     "p_at_k": 0.96,
     "top1_grade": 2.9,
     "top1_is_3": 0.9,
-    "ms_p50": 236,
-    "ms_p95": 309,
-    "ms_min": 211,
-    "ms_max": 309,
+    "ms_p50": 226,
+    "ms_p95": 303,
+    "ms_min": 202,
+    "ms_max": 303,
     "cents_mean": 0.00026,
     "cents_min": 0.00022,
     "cents_max": 0.000345,
@@ -194,10 +234,10 @@
     "p_at_k": 0.96,
     "top1_grade": 3,
     "top1_is_3": 1.0,
-    "ms_p50": 552,
-    "ms_p95": 710,
-    "ms_min": 405,
-    "ms_max": 710,
+    "ms_p50": 545,
+    "ms_p95": 634,
+    "ms_min": 473,
+    "ms_max": 634,
     "cents_mean": 0.06111,
     "cents_min": 0.057255,
     "cents_max": 0.065575,
@@ -208,55 +248,93 @@
      "0": 0.0
     }
    },
-   "ours-pruned": {
-    "ndcg": 0.966119,
+   "hybrid+verify": {
+    "ndcg": 0.976658,
     "p_at_k": 1.0,
     "top1_grade": 3,
     "top1_is_3": 1.0,
-    "ms_p50": 1178,
-    "ms_p95": 1904,
-    "ms_min": 942,
-    "ms_max": 1904,
-    "cents_mean": 1.56,
-    "cents_min": 0.84,
-    "cents_max": 2.258,
+    "ms_p50": 881,
+    "ms_p95": 1205,
+    "ms_min": 778,
+    "ms_max": 1205,
+    "cents_mean": 0.609459,
+    "cents_min": 0.38624,
+    "cents_max": 0.820245,
+    "grade_share": {
+     "3": 0.94,
+     "2": 0.06,
+     "1": 0.0,
+     "0": 0.0
+    }
+   },
+   "ours-scan-only": {
+    "ndcg": 0.928769,
+    "p_at_k": 0.96,
+    "top1_grade": 3,
+    "top1_is_3": 1.0,
+    "ms_p50": 746,
+    "ms_p95": 1528,
+    "ms_min": 544,
+    "ms_max": 1528,
+    "cents_mean": 1.0028,
+    "cents_min": 0.523,
+    "cents_max": 1.524,
+    "grade_share": {
+     "3": 0.88,
+     "2": 0.08,
+     "1": 0.04,
+     "0": 0.0
+    }
+   },
+   "ours-pruned": {
+    "ndcg": 0.975809,
+    "p_at_k": 1.0,
+    "top1_grade": 3,
+    "top1_is_3": 1.0,
+    "ms_p50": 1089,
+    "ms_p95": 1860,
+    "ms_min": 898,
+    "ms_max": 1860,
+    "cents_mean": 1.5592,
+    "cents_min": 0.841,
+    "cents_max": 2.251,
+    "grade_share": {
+     "3": 0.94,
+     "2": 0.06,
+     "1": 0.0,
+     "0": 0.0
+    }
+   },
+   "ours-full": {
+    "ndcg": 0.967462,
+    "p_at_k": 1.0,
+    "top1_grade": 3,
+    "top1_is_3": 1.0,
+    "ms_p50": 989,
+    "ms_p95": 1808,
+    "ms_min": 889,
+    "ms_max": 1808,
+    "cents_mean": 4.8135,
+    "cents_min": 4.568,
+    "cents_max": 5.024,
     "grade_share": {
      "3": 0.92,
      "2": 0.08,
      "1": 0.0,
      "0": 0.0
     }
-   },
-   "ours-full": {
-    "ndcg": 0.954626,
-    "p_at_k": 0.98,
-    "top1_grade": 3,
-    "top1_is_3": 1.0,
-    "ms_p50": 1153,
-    "ms_p95": 2354,
-    "ms_min": 915,
-    "ms_max": 2354,
-    "cents_mean": 4.8134,
-    "cents_min": 4.568,
-    "cents_max": 5.025,
-    "grade_share": {
-     "3": 0.9,
-     "2": 0.08,
-     "1": 0.02,
-     "0": 0.0
-    }
    }
   },
   "multi": {
    "bm25": {
-    "ndcg": 0.515462,
+    "ndcg": 0.509476,
     "p_at_k": 0.54,
     "top1_grade": 1.9,
     "top1_is_3": 0.4,
-    "ms_p50": 112,
-    "ms_p95": 297,
-    "ms_min": 79,
-    "ms_max": 297,
+    "ms_p50": 122,
+    "ms_p95": 174,
+    "ms_min": 76,
+    "ms_max": 174,
     "cents_mean": 0.0,
     "cents_min": 0.0,
     "cents_max": 0.0,
@@ -268,14 +346,14 @@
     }
    },
    "dense": {
-    "ndcg": 0.625385,
+    "ndcg": 0.61128,
     "p_at_k": 0.7,
     "top1_grade": 2.2,
     "top1_is_3": 0.4,
-    "ms_p50": 233,
-    "ms_p95": 284,
-    "ms_min": 214,
-    "ms_max": 284,
+    "ms_p50": 292,
+    "ms_p95": 434,
+    "ms_min": 206,
+    "ms_max": 434,
     "cents_mean": 0.00046,
     "cents_min": 0.000385,
     "cents_max": 0.000585,
@@ -287,14 +365,14 @@
     }
    },
    "hybrid": {
-    "ndcg": 0.591385,
+    "ndcg": 0.581445,
     "p_at_k": 0.62,
     "top1_grade": 1.9,
     "top1_is_3": 0.3,
-    "ms_p50": 227,
-    "ms_p95": 288,
-    "ms_min": 201,
-    "ms_max": 288,
+    "ms_p50": 241,
+    "ms_p95": 306,
+    "ms_min": 210,
+    "ms_max": 306,
     "cents_mean": 0.00046,
     "cents_min": 0.000385,
     "cents_max": 0.000585,
@@ -306,14 +384,14 @@
     }
    },
    "hybrid+rerank": {
-    "ndcg": 0.709759,
+    "ndcg": 0.694989,
     "p_at_k": 0.82,
     "top1_grade": 1.9,
     "top1_is_3": 0.2,
-    "ms_p50": 500,
-    "ms_p95": 628,
-    "ms_min": 395,
-    "ms_max": 628,
+    "ms_p50": 537,
+    "ms_p95": 649,
+    "ms_min": 488,
+    "ms_max": 649,
     "cents_mean": 0.063361,
     "cents_min": 0.05879,
     "cents_max": 0.06588,
@@ -324,15 +402,53 @@
      "0": 0.0
     }
    },
+   "hybrid+verify": {
+    "ndcg": 0.882338,
+    "p_at_k": 0.92,
+    "top1_grade": 2.7,
+    "top1_is_3": 0.7,
+    "ms_p50": 883,
+    "ms_p95": 1094,
+    "ms_min": 816,
+    "ms_max": 1094,
+    "cents_mean": 0.71986,
+    "cents_min": 0.578385,
+    "cents_max": 0.846585,
+    "grade_share": {
+     "3": 0.62,
+     "2": 0.3,
+     "1": 0.08,
+     "0": 0.0
+    }
+   },
+   "ours-scan-only": {
+    "ndcg": 0.739026,
+    "p_at_k": 0.8,
+    "top1_grade": 2.5,
+    "top1_is_3": 0.6,
+    "ms_p50": 664,
+    "ms_p95": 969,
+    "ms_min": 616,
+    "ms_max": 969,
+    "cents_mean": 0.7985,
+    "cents_min": 0.516,
+    "cents_max": 1.346,
+    "grade_share": {
+     "3": 0.46,
+     "2": 0.34,
+     "1": 0.2,
+     "0": 0.0
+    }
+   },
    "ours-pruned": {
-    "ndcg": 0.847296,
+    "ndcg": 0.836424,
     "p_at_k": 0.86,
     "top1_grade": 2.6,
     "top1_is_3": 0.6,
-    "ms_p50": 1166,
-    "ms_p95": 1302,
-    "ms_min": 1028,
-    "ms_max": 1302,
+    "ms_p50": 1007,
+    "ms_p95": 1133,
+    "ms_min": 914,
+    "ms_max": 1133,
     "cents_mean": 1.5055,
     "cents_min": 1.053,
     "cents_max": 2.06,
@@ -344,21 +460,21 @@
     }
    },
    "ours-full": {
-    "ndcg": 0.834208,
-    "p_at_k": 0.82,
+    "ndcg": 0.846359,
+    "p_at_k": 0.86,
     "top1_grade": 2.8,
     "top1_is_3": 0.9,
-    "ms_p50": 1104,
-    "ms_p95": 1873,
-    "ms_min": 902,
-    "ms_max": 1873,
+    "ms_p50": 1075,
+    "ms_p95": 1774,
+    "ms_min": 989,
+    "ms_max": 1774,
     "cents_mean": 4.9781,
     "cents_min": 4.859,
     "cents_max": 5.057,
     "grade_share": {
-     "3": 0.54,
+     "3": 0.58,
      "2": 0.28,
-     "1": 0.18,
+     "1": 0.14,
      "0": 0.0
     }
    }
@@ -369,10 +485,10 @@
     "p_at_k": 0.36,
     "top1_grade": 0.6,
     "top1_is_3": 0.1,
-    "ms_p50": 103,
-    "ms_p95": 187,
-    "ms_min": 67,
-    "ms_max": 187,
+    "ms_p50": 92,
+    "ms_p95": 135,
+    "ms_min": 65,
+    "ms_max": 135,
     "cents_mean": 0.0,
     "cents_min": 0.0,
     "cents_max": 0.0,
@@ -388,10 +504,10 @@
     "p_at_k": 0.52,
     "top1_grade": 1.9,
     "top1_is_3": 0.5,
-    "ms_p50": 247,
-    "ms_p95": 413,
-    "ms_min": 213,
-    "ms_max": 413,
+    "ms_p50": 240,
+    "ms_p95": 534,
+    "ms_min": 204,
+    "ms_max": 534,
     "cents_mean": 0.000396,
     "cents_min": 0.00031,
     "cents_max": 0.00047,
@@ -407,10 +523,10 @@
     "p_at_k": 0.36,
     "top1_grade": 1.3,
     "top1_is_3": 0.3,
-    "ms_p50": 253,
-    "ms_p95": 486,
-    "ms_min": 241,
-    "ms_max": 486,
+    "ms_p50": 233,
+    "ms_p95": 614,
+    "ms_min": 216,
+    "ms_max": 614,
     "cents_mean": 0.000396,
     "cents_min": 0.00031,
     "cents_max": 0.00047,
@@ -426,10 +542,10 @@
     "p_at_k": 0.8,
     "top1_grade": 2.9,
     "top1_is_3": 0.9,
-    "ms_p50": 558,
-    "ms_p95": 818,
-    "ms_min": 458,
-    "ms_max": 818,
+    "ms_p50": 557,
+    "ms_p95": 713,
+    "ms_min": 488,
+    "ms_max": 713,
     "cents_mean": 0.061746,
     "cents_min": 0.05771,
     "cents_max": 0.06387,
@@ -440,40 +556,78 @@
      "0": 0.04
     }
    },
+   "hybrid+verify": {
+    "ndcg": 0.872089,
+    "p_at_k": 0.96,
+    "top1_grade": 2.9,
+    "top1_is_3": 0.9,
+    "ms_p50": 886,
+    "ms_p95": 1296,
+    "ms_min": 848,
+    "ms_max": 1296,
+    "cents_mean": 0.622395,
+    "cents_min": 0.31839,
+    "cents_max": 0.766375,
+    "grade_share": {
+     "3": 0.76,
+     "2": 0.2,
+     "1": 0.02,
+     "0": 0.02
+    }
+   },
+   "ours-scan-only": {
+    "ndcg": 0.688447,
+    "p_at_k": 0.86,
+    "top1_grade": 2,
+    "top1_is_3": 0.5,
+    "ms_p50": 758,
+    "ms_p95": 993,
+    "ms_min": 650,
+    "ms_max": 993,
+    "cents_mean": 1.112,
+    "cents_min": 0.579,
+    "cents_max": 1.847,
+    "grade_share": {
+     "3": 0.54,
+     "2": 0.32,
+     "1": 0.1,
+     "0": 0.04
+    }
+   },
    "ours-pruned": {
-    "ndcg": 0.885502,
+    "ndcg": 0.895192,
     "p_at_k": 0.98,
     "top1_grade": 2.9,
     "top1_is_3": 0.9,
-    "ms_p50": 1196,
-    "ms_p95": 1724,
-    "ms_min": 1054,
-    "ms_max": 1724,
+    "ms_p50": 1155,
+    "ms_p95": 2092,
+    "ms_min": 872,
+    "ms_max": 2092,
     "cents_mean": 1.6962,
     "cents_min": 0.991,
-    "cents_max": 2.479,
+    "cents_max": 2.478,
     "grade_share": {
-     "3": 0.78,
-     "2": 0.2,
+     "3": 0.8,
+     "2": 0.18,
      "1": 0.02,
      "0": 0.0
     }
    },
    "ours-full": {
-    "ndcg": 0.878039,
+    "ndcg": 0.885537,
     "p_at_k": 0.96,
     "top1_grade": 2.9,
     "top1_is_3": 0.9,
-    "ms_p50": 1121,
-    "ms_p95": 1395,
-    "ms_min": 957,
-    "ms_max": 1395,
-    "cents_mean": 4.8547,
+    "ms_p50": 1096,
+    "ms_p95": 1238,
+    "ms_min": 830,
+    "ms_max": 1238,
+    "cents_mean": 4.8544,
     "cents_min": 4.577,
     "cents_max": 4.986,
     "grade_share": {
-     "3": 0.78,
-     "2": 0.18,
+     "3": 0.8,
+     "2": 0.16,
      "1": 0.04,
      "0": 0.0
     }
@@ -481,14 +635,14 @@
   },
   "evidence": {
    "bm25": {
-    "ndcg": 0.750022,
+    "ndcg": 0.746941,
     "p_at_k": 0.84,
     "top1_grade": 2.6,
     "top1_is_3": 0.6,
-    "ms_p50": 113,
-    "ms_p95": 151,
-    "ms_min": 94,
-    "ms_max": 151,
+    "ms_p50": 107,
+    "ms_p95": 145,
+    "ms_min": 85,
+    "ms_max": 145,
     "cents_mean": 0.0,
     "cents_min": 0.0,
     "cents_max": 0.0,
@@ -500,14 +654,14 @@
     }
    },
    "dense": {
-    "ndcg": 0.617766,
+    "ndcg": 0.613597,
     "p_at_k": 0.8,
     "top1_grade": 2.3,
     "top1_is_3": 0.5,
-    "ms_p50": 245,
-    "ms_p95": 350,
-    "ms_min": 222,
-    "ms_max": 350,
+    "ms_p50": 290,
+    "ms_p95": 373,
+    "ms_min": 209,
+    "ms_max": 373,
     "cents_mean": 0.000421,
     "cents_min": 0.00037,
     "cents_max": 0.0005,
@@ -519,14 +673,14 @@
     }
    },
    "hybrid": {
-    "ndcg": 0.691429,
+    "ndcg": 0.686964,
     "p_at_k": 0.84,
     "top1_grade": 2.4,
     "top1_is_3": 0.6,
-    "ms_p50": 236,
-    "ms_p95": 372,
-    "ms_min": 207,
-    "ms_max": 372,
+    "ms_p50": 263,
+    "ms_p95": 409,
+    "ms_min": 223,
+    "ms_max": 409,
     "cents_mean": 0.000421,
     "cents_min": 0.00037,
     "cents_max": 0.0005,
@@ -538,14 +692,14 @@
     }
    },
    "hybrid+rerank": {
-    "ndcg": 0.774605,
+    "ndcg": 0.76938,
     "p_at_k": 0.92,
     "top1_grade": 2.8,
     "top1_is_3": 0.8,
-    "ms_p50": 535,
-    "ms_p95": 658,
-    "ms_min": 469,
-    "ms_max": 658,
+    "ms_p50": 576,
+    "ms_p95": 716,
+    "ms_min": 441,
+    "ms_max": 716,
     "cents_mean": 0.062124,
     "cents_min": 0.0599,
     "cents_max": 0.064425,
@@ -556,18 +710,18 @@
      "0": 0.0
     }
    },
-   "ours-pruned": {
-    "ndcg": 0.882895,
+   "hybrid+verify": {
+    "ndcg": 0.871184,
     "p_at_k": 1.0,
     "top1_grade": 2.8,
     "top1_is_3": 0.8,
-    "ms_p50": 1154,
-    "ms_p95": 1325,
-    "ms_min": 1050,
-    "ms_max": 1325,
-    "cents_mean": 1.7823,
-    "cents_min": 1.257,
-    "cents_max": 2.54,
+    "ms_p50": 957,
+    "ms_p95": 1766,
+    "ms_min": 856,
+    "ms_max": 1766,
+    "cents_mean": 0.560821,
+    "cents_min": 0.38037,
+    "cents_max": 0.80241,
     "grade_share": {
      "3": 0.74,
      "2": 0.26,
@@ -575,16 +729,54 @@
      "0": 0.0
     }
    },
+   "ours-scan-only": {
+    "ndcg": 0.738576,
+    "p_at_k": 0.92,
+    "top1_grade": 2.5,
+    "top1_is_3": 0.7,
+    "ms_p50": 696,
+    "ms_p95": 1099,
+    "ms_min": 670,
+    "ms_max": 1099,
+    "cents_mean": 1.2572,
+    "cents_min": 0.683,
+    "cents_max": 1.846,
+    "grade_share": {
+     "3": 0.52,
+     "2": 0.4,
+     "1": 0.08,
+     "0": 0.0
+    }
+   },
+   "ours-pruned": {
+    "ndcg": 0.872165,
+    "p_at_k": 1.0,
+    "top1_grade": 2.8,
+    "top1_is_3": 0.8,
+    "ms_p50": 1142,
+    "ms_p95": 2056,
+    "ms_min": 985,
+    "ms_max": 2056,
+    "cents_mean": 1.7821,
+    "cents_min": 1.256,
+    "cents_max": 2.54,
+    "grade_share": {
+     "3": 0.72,
+     "2": 0.28,
+     "1": 0.0,
+     "0": 0.0
+    }
+   },
    "ours-full": {
-    "ndcg": 0.826936,
+    "ndcg": 0.821432,
     "p_at_k": 0.94,
     "top1_grade": 2.6,
     "top1_is_3": 0.6,
-    "ms_p50": 1070,
-    "ms_p95": 1460,
-    "ms_min": 960,
-    "ms_max": 1460,
-    "cents_mean": 4.7932,
+    "ms_p50": 1114,
+    "ms_p95": 1710,
+    "ms_min": 979,
+    "ms_max": 1710,
+    "cents_mean": 4.7933,
     "cents_min": 4.631,
     "cents_max": 5.017,
     "grade_share": {
@@ -600,23 +792,23 @@
   {
    "a": "ours-pruned",
    "b": "bm25",
-   "mean_diff": 0.290443,
+   "mean_diff": 0.292154,
    "ci95": [
-    0.202561,
-    0.382251
+    0.202462,
+    0.385377
    ],
    "wins": 31,
-   "level": 5,
-   "losses": 4,
-   "sign_test_p": 3.5e-06
+   "level": 6,
+   "losses": 3,
+   "sign_test_p": 7.7e-07
   },
   {
    "a": "ours-pruned",
    "b": "dense",
-   "mean_diff": 0.263935,
+   "mean_diff": 0.267948,
    "ci95": [
-    0.195234,
-    0.3315
+    0.201231,
+    0.334715
    ],
    "wins": 36,
    "level": 3,
@@ -626,36 +818,36 @@
   {
    "a": "ours-pruned",
    "b": "hybrid",
-   "mean_diff": 0.261423,
+   "mean_diff": 0.264469,
    "ci95": [
-    0.185577,
-    0.339795
+    0.186307,
+    0.345481
    ],
-   "wins": 31,
+   "wins": 32,
    "level": 5,
-   "losses": 4,
-   "sign_test_p": 3.5e-06
+   "losses": 3,
+   "sign_test_p": 4.2e-07
   },
   {
    "a": "ours-pruned",
    "b": "hybrid+rerank",
-   "mean_diff": 0.103382,
+   "mean_diff": 0.107825,
    "ci95": [
-    0.049033,
-    0.159501
+    0.057968,
+    0.160236
    ],
-   "wins": 26,
-   "level": 9,
+   "wins": 27,
+   "level": 8,
    "losses": 5,
-   "sign_test_p": 0.00019
+   "sign_test_p": 0.00011
   },
   {
    "a": "ours-full",
    "b": "bm25",
-   "mean_diff": 0.268442,
+   "mean_diff": 0.277454,
    "ci95": [
-    0.180592,
-    0.358991
+    0.187298,
+    0.369088
    ],
    "wins": 30,
    "level": 5,
@@ -665,54 +857,106 @@
   {
    "a": "ours-full",
    "b": "dense",
-   "mean_diff": 0.241934,
+   "mean_diff": 0.253248,
    "ci95": [
-    0.178304,
-    0.304529
+    0.193362,
+    0.313898
    ],
-   "wins": 35,
-   "level": 1,
-   "losses": 4,
-   "sign_test_p": 3.4e-07
+   "wins": 34,
+   "level": 3,
+   "losses": 3,
+   "sign_test_p": 1.2e-07
   },
   {
    "a": "ours-full",
    "b": "hybrid",
-   "mean_diff": 0.239423,
+   "mean_diff": 0.249769,
    "ci95": [
-    0.159396,
-    0.32392
+    0.170312,
+    0.333758
    ],
-   "wins": 28,
-   "level": 5,
-   "losses": 7,
-   "sign_test_p": 0.00051
+   "wins": 29,
+   "level": 6,
+   "losses": 5,
+   "sign_test_p": 3.9e-05
   },
   {
    "a": "ours-full",
    "b": "hybrid+rerank",
-   "mean_diff": 0.081381,
+   "mean_diff": 0.093125,
    "ci95": [
-    0.029173,
-    0.132415
+    0.040396,
+    0.143303
    ],
-   "wins": 23,
+   "wins": 25,
    "level": 7,
-   "losses": 10,
-   "sign_test_p": 0.035
+   "losses": 8,
+   "sign_test_p": 0.0046
   },
   {
    "a": "ours-pruned",
    "b": "ours-full",
-   "mean_diff": 0.022,
+   "mean_diff": 0.0147,
    "ci95": [
-    -0.012803,
-    0.05716
+    -0.023724,
+    0.051708
    ],
-   "wins": 13,
-   "level": 19,
-   "losses": 8,
-   "sign_test_p": 0.38
+   "wins": 11,
+   "level": 22,
+   "losses": 7,
+   "sign_test_p": 0.48
+  },
+  {
+   "a": "ours-pruned",
+   "b": "hybrid+verify",
+   "mean_diff": -0.00567,
+   "ci95": [
+    -0.049472,
+    0.036704
+   ],
+   "wins": 9,
+   "level": 20,
+   "losses": 11,
+   "sign_test_p": 0.82
+  },
+  {
+   "a": "ours-scan-only",
+   "b": "hybrid+rerank",
+   "mean_diff": -0.013368,
+   "ci95": [
+    -0.06191,
+    0.036116
+   ],
+   "wins": 17,
+   "level": 5,
+   "losses": 18,
+   "sign_test_p": 1.0
+  },
+  {
+   "a": "ours-pruned",
+   "b": "ours-scan-only",
+   "mean_diff": 0.121193,
+   "ci95": [
+    0.080482,
+    0.163474
+   ],
+   "wins": 26,
+   "level": 9,
+   "losses": 5,
+   "sign_test_p": 0.00019
+  },
+  {
+   "a": "hybrid+verify",
+   "b": "hybrid+rerank",
+   "mean_diff": 0.113495,
+   "ci95": [
+    0.070445,
+    0.159046
+   ],
+   "wins": 27,
+   "level": 7,
+   "losses": 6,
+   "sign_test_p": 0.00032
   }
  ],
  "paired_by_class": {
@@ -720,10 +964,23 @@
    {
     "a": "ours-pruned",
     "b": "hybrid+rerank",
-    "mean_diff": 0.036591,
+    "mean_diff": 0.046281,
     "ci95": [
-     -0.008134,
-     0.082872
+     0.001648,
+     0.091311
+    ],
+    "wins": 5,
+    "level": 4,
+    "losses": 1,
+    "sign_test_p": 0.22
+   },
+   {
+    "a": "ours-full",
+    "b": "hybrid+rerank",
+    "mean_diff": 0.037935,
+    "ci95": [
+     -0.006699,
+     0.085467
     ],
     "wins": 4,
     "level": 5,
@@ -731,27 +988,66 @@
     "sign_test_p": 0.38
    },
    {
-    "a": "ours-full",
-    "b": "hybrid+rerank",
-    "mean_diff": 0.025098,
+    "a": "ours-pruned",
+    "b": "hybrid+verify",
+    "mean_diff": -0.000849,
     "ci95": [
-     -0.018176,
-     0.075869
+     -0.02504,
+     0.022492
+    ],
+    "wins": 1,
+    "level": 8,
+    "losses": 1,
+    "sign_test_p": 1.0
+   },
+   {
+    "a": "ours-scan-only",
+    "b": "hybrid+rerank",
+    "mean_diff": -0.000759,
+    "ci95": [
+     -0.049275,
+     0.044633
     ],
     "wins": 3,
-    "level": 5,
-    "losses": 2,
+    "level": 4,
+    "losses": 3,
     "sign_test_p": 1.0
+   },
+   {
+    "a": "ours-pruned",
+    "b": "ours-scan-only",
+    "mean_diff": 0.04704,
+    "ci95": [
+     0.014725,
+     0.082662
+    ],
+    "wins": 5,
+    "level": 5,
+    "losses": 0,
+    "sign_test_p": 0.062
+   },
+   {
+    "a": "hybrid+verify",
+    "b": "hybrid+rerank",
+    "mean_diff": 0.047131,
+    "ci95": [
+     0.002497,
+     0.092563
+    ],
+    "wins": 5,
+    "level": 4,
+    "losses": 1,
+    "sign_test_p": 0.22
    }
   ],
   "multi": [
    {
     "a": "ours-pruned",
     "b": "hybrid+rerank",
-    "mean_diff": 0.137537,
+    "mean_diff": 0.141435,
     "ci95": [
-     -0.00508,
-     0.260395
+     0.010427,
+     0.258871
     ],
     "wins": 7,
     "level": 2,
@@ -761,25 +1057,77 @@
    {
     "a": "ours-full",
     "b": "hybrid+rerank",
-    "mean_diff": 0.124449,
+    "mean_diff": 0.15137,
     "ci95": [
-     -0.001393,
-     0.243271
+     0.03194,
+     0.260248
     ],
-    "wins": 7,
+    "wins": 8,
     "level": 1,
+    "losses": 1,
+    "sign_test_p": 0.039
+   },
+   {
+    "a": "ours-pruned",
+    "b": "hybrid+verify",
+    "mean_diff": -0.045914,
+    "ci95": [
+     -0.149091,
+     0.026883
+    ],
+    "wins": 2,
+    "level": 5,
+    "losses": 3,
+    "sign_test_p": 1.0
+   },
+   {
+    "a": "ours-scan-only",
+    "b": "hybrid+rerank",
+    "mean_diff": 0.044038,
+    "ci95": [
+     -0.088234,
+     0.178394
+    ],
+    "wins": 6,
+    "level": 0,
+    "losses": 4,
+    "sign_test_p": 0.75
+   },
+   {
+    "a": "ours-pruned",
+    "b": "ours-scan-only",
+    "mean_diff": 0.097398,
+    "ci95": [
+     0.013702,
+     0.177146
+    ],
+    "wins": 6,
+    "level": 2,
     "losses": 2,
-    "sign_test_p": 0.18
+    "sign_test_p": 0.29
+   },
+   {
+    "a": "hybrid+verify",
+    "b": "hybrid+rerank",
+    "mean_diff": 0.187349,
+    "ci95": [
+     0.098675,
+     0.277662
+    ],
+    "wins": 8,
+    "level": 1,
+    "losses": 1,
+    "sign_test_p": 0.039
    }
   ],
   "negation": [
    {
     "a": "ours-pruned",
     "b": "hybrid+rerank",
-    "mean_diff": 0.131109,
+    "mean_diff": 0.140799,
     "ci95": [
-     0.007491,
-     0.259412
+     0.048962,
+     0.25661
     ],
     "wins": 8,
     "level": 1,
@@ -789,10 +1137,62 @@
    {
     "a": "ours-full",
     "b": "hybrid+rerank",
-    "mean_diff": 0.123646,
+    "mean_diff": 0.131144,
     "ci95": [
-     -0.010092,
-     0.238713
+     -0.003009,
+     0.247894
+    ],
+    "wins": 7,
+    "level": 1,
+    "losses": 2,
+    "sign_test_p": 0.18
+   },
+   {
+    "a": "ours-pruned",
+    "b": "hybrid+verify",
+    "mean_diff": 0.023103,
+    "ci95": [
+     -0.08487,
+     0.135567
+    ],
+    "wins": 3,
+    "level": 4,
+    "losses": 3,
+    "sign_test_p": 1.0
+   },
+   {
+    "a": "ours-scan-only",
+    "b": "hybrid+rerank",
+    "mean_diff": -0.065946,
+    "ci95": [
+     -0.158346,
+     0.032455
+    ],
+    "wins": 4,
+    "level": 0,
+    "losses": 6,
+    "sign_test_p": 0.75
+   },
+   {
+    "a": "ours-pruned",
+    "b": "ours-scan-only",
+    "mean_diff": 0.206745,
+    "ci95": [
+     0.116214,
+     0.291748
+    ],
+    "wins": 8,
+    "level": 1,
+    "losses": 1,
+    "sign_test_p": 0.039
+   },
+   {
+    "a": "hybrid+verify",
+    "b": "hybrid+rerank",
+    "mean_diff": 0.117696,
+    "ci95": [
+     0.036005,
+     0.205154
     ],
     "wins": 7,
     "level": 1,
@@ -804,10 +1204,10 @@
    {
     "a": "ours-pruned",
     "b": "hybrid+rerank",
-    "mean_diff": 0.108289,
+    "mean_diff": 0.102785,
     "ci95": [
-     0.000554,
-     0.220455
+     -0.001573,
+     0.208695
     ],
     "wins": 7,
     "level": 1,
@@ -817,15 +1217,67 @@
    {
     "a": "ours-full",
     "b": "hybrid+rerank",
-    "mean_diff": 0.052331,
+    "mean_diff": 0.052052,
     "ci95": [
-     -0.034452,
-     0.135382
+     -0.036181,
+     0.13609
     ],
     "wins": 6,
     "level": 0,
     "losses": 4,
     "sign_test_p": 0.75
+   },
+   {
+    "a": "ours-pruned",
+    "b": "hybrid+verify",
+    "mean_diff": 0.000981,
+    "ci95": [
+     -0.087426,
+     0.094307
+    ],
+    "wins": 3,
+    "level": 3,
+    "losses": 4,
+    "sign_test_p": 1.0
+   },
+   {
+    "a": "ours-scan-only",
+    "b": "hybrid+rerank",
+    "mean_diff": -0.030804,
+    "ci95": [
+     -0.107632,
+     0.044433
+    ],
+    "wins": 4,
+    "level": 1,
+    "losses": 5,
+    "sign_test_p": 1.0
+   },
+   {
+    "a": "ours-pruned",
+    "b": "ours-scan-only",
+    "mean_diff": 0.133589,
+    "ci95": [
+     0.057648,
+     0.207561
+    ],
+    "wins": 7,
+    "level": 1,
+    "losses": 2,
+    "sign_test_p": 0.18
+   },
+   {
+    "a": "hybrid+verify",
+    "b": "hybrid+rerank",
+    "mean_diff": 0.101805,
+    "ci95": [
+     0.000586,
+     0.204081
+    ],
+    "wins": 7,
+    "level": 1,
+    "losses": 2,
+    "sign_test_p": 0.18
    }
   ]
  },
@@ -845,7 +1297,7 @@
       3,
       3
      ],
-     "ms": 77.2,
+     "ms": 83.6,
      "cents": 0.0
     },
     "dense": {
@@ -858,7 +1310,7 @@
       2,
       3
      ],
-     "ms": 342.6,
+     "ms": 231.9,
      "cents": 0.00023
     },
     "hybrid": {
@@ -871,7 +1323,7 @@
       3,
       3
      ],
-     "ms": 305.8,
+     "ms": 237.8,
      "cents": 0.00023
     },
     "hybrid+rerank": {
@@ -884,23 +1336,10 @@
       2,
       3
      ],
-     "ms": 695.4,
+     "ms": 633.8,
      "cents": 0.06406
     },
-    "ours-pruned": {
-     "ndcg": 0.916532,
-     "p_at_k": 1.0,
-     "grades": [
-      3,
-      3,
-      3,
-      2,
-      3
-     ],
-     "ms": 1372.7,
-     "cents": 1.372
-    },
-    "ours-full": {
+    "hybrid+verify": {
      "ndcg": 0.925026,
      "p_at_k": 1.0,
      "grades": [
@@ -910,7 +1349,46 @@
       3,
       2
      ],
-     "ms": 1163.8,
+     "ms": 1204.8,
+     "cents": 0.76123
+    },
+    "ours-scan-only": {
+     "ndcg": 0.877722,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      2,
+      3,
+      3,
+      3
+     ],
+     "ms": 830.1,
+     "cents": 0.683
+    },
+    "ours-pruned": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1591.5,
+     "cents": 1.372
+    },
+    "ours-full": {
+     "ndcg": 0.916532,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      3
+     ],
+     "ms": 957.0,
      "cents": 4.962
     }
    }
@@ -918,7 +1396,7 @@
   {
    "class": "single",
    "query": "craft cocktail bar",
-   "pool": 14,
+   "pool": 15,
    "systems": {
     "bm25": {
      "ndcg": 1.0,
@@ -930,7 +1408,7 @@
       3,
       3
      ],
-     "ms": 94.9,
+     "ms": 89.7,
      "cents": 0.0
     },
     "dense": {
@@ -943,7 +1421,7 @@
       1,
       3
      ],
-     "ms": 288.6,
+     "ms": 305.1,
      "cents": 0.00025
     },
     "hybrid": {
@@ -956,7 +1434,7 @@
       3,
       3
      ],
-     "ms": 227.3,
+     "ms": 228.5,
      "cents": 0.00025
     },
     "hybrid+rerank": {
@@ -969,8 +1447,34 @@
       3,
       3
      ],
-     "ms": 495.2,
+     "ms": 595.7,
      "cents": 0.06132
+    },
+    "hybrid+verify": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 907.9,
+     "cents": 0.75825
+    },
+    "ours-scan-only": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1004.2,
+     "cents": 0.894
     },
     "ours-pruned": {
      "ndcg": 1.0,
@@ -982,8 +1486,8 @@
       3,
       3
      ],
-     "ms": 1222.9,
-     "cents": 1.589
+     "ms": 1860.1,
+     "cents": 1.587
     },
     "ours-full": {
      "ndcg": 1.0,
@@ -995,15 +1499,15 @@
       3,
       3
      ],
-     "ms": 1142.1,
-     "cents": 4.966
+     "ms": 1808.3,
+     "cents": 4.967
     }
    }
   },
   {
    "class": "single",
    "query": "best po-boys",
-   "pool": 17,
+   "pool": 18,
    "systems": {
     "bm25": {
      "ndcg": 0.683916,
@@ -1015,7 +1519,7 @@
       3,
       3
      ],
-     "ms": 71.7,
+     "ms": 71.3,
      "cents": 0.0
     },
     "dense": {
@@ -1028,7 +1532,7 @@
       3,
       2
      ],
-     "ms": 241.5,
+     "ms": 210.6,
      "cents": 0.00022
     },
     "hybrid": {
@@ -1041,7 +1545,7 @@
       2,
       3
      ],
-     "ms": 225.3,
+     "ms": 202.1,
      "cents": 0.00022
     },
     "hybrid+rerank": {
@@ -1054,8 +1558,34 @@
       2,
       3
      ],
-     "ms": 451.7,
+     "ms": 519.8,
      "cents": 0.06069
+    },
+    "hybrid+verify": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 910.7,
+     "cents": 0.43622
+    },
+    "ours-scan-only": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1528.1,
+     "cents": 1.396
     },
     "ours-pruned": {
      "ndcg": 1.0,
@@ -1067,7 +1597,7 @@
       3,
       3
      ],
-     "ms": 1542.9,
+     "ms": 1180.0,
      "cents": 1.76
     },
     "ours-full": {
@@ -1080,7 +1610,7 @@
       3,
       3
      ],
-     "ms": 2353.7,
+     "ms": 912.9,
      "cents": 4.635
     }
    }
@@ -1088,7 +1618,7 @@
   {
    "class": "single",
    "query": "vegan restaurant",
-   "pool": 16,
+   "pool": 18,
    "systems": {
     "bm25": {
      "ndcg": 0.794255,
@@ -1100,7 +1630,7 @@
       2,
       3
      ],
-     "ms": 85.0,
+     "ms": 83.0,
      "cents": 0.0
     },
     "dense": {
@@ -1113,7 +1643,7 @@
       3,
       3
      ],
-     "ms": 245.2,
+     "ms": 235.4,
      "cents": 0.00024
     },
     "hybrid": {
@@ -1126,7 +1656,7 @@
       3,
       2
      ],
-     "ms": 211.4,
+     "ms": 215.8,
      "cents": 0.00024
     },
     "hybrid+rerank": {
@@ -1139,33 +1669,59 @@
       2,
       3
      ],
-     "ms": 572.7,
+     "ms": 542.9,
      "cents": 0.05979
     },
-    "ours-pruned": {
-     "ndcg": 0.903097,
+    "hybrid+verify": {
+     "ndcg": 1.0,
      "p_at_k": 1.0,
      "grades": [
       3,
       3,
+      3,
+      3,
+      3
+     ],
+     "ms": 789.7,
+     "cents": 0.38624
+    },
+    "ours-scan-only": {
+     "ndcg": 0.780819,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      2,
       2,
       3,
       3
      ],
-     "ms": 941.9,
-     "cents": 0.84
+     "ms": 544.5,
+     "cents": 0.523
     },
-    "ours-full": {
-     "ndcg": 0.925026,
+    "ours-pruned": {
+     "ndcg": 0.916532,
      "p_at_k": 1.0,
      "grades": [
       3,
       3,
       3,
-      3,
-      2
+      2,
+      3
      ],
-     "ms": 964.2,
+     "ms": 898.5,
+     "cents": 0.841
+    },
+    "ours-full": {
+     "ndcg": 0.916532,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      3
+     ],
+     "ms": 889.3,
      "cents": 4.568
     }
    }
@@ -1185,7 +1741,7 @@
       3,
       3
      ],
-     "ms": 81.7,
+     "ms": 78.3,
      "cents": 0.0
     },
     "dense": {
@@ -1198,7 +1754,7 @@
       3,
       3
      ],
-     "ms": 322.5,
+     "ms": 235.1,
      "cents": 0.000275
     },
     "hybrid": {
@@ -1211,7 +1767,7 @@
       3,
       1
      ],
-     "ms": 308.7,
+     "ms": 220.6,
      "cents": 0.000275
     },
     "hybrid+rerank": {
@@ -1224,8 +1780,34 @@
       3,
       2
      ],
-     "ms": 405.1,
+     "ms": 620.8,
      "cents": 0.061055
+    },
+    "hybrid+verify": {
+     "ndcg": 0.841558,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      2
+     ],
+     "ms": 829.2,
+     "cents": 0.555275
+    },
+    "ours-scan-only": {
+     "ndcg": 0.816583,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      1,
+      3,
+      3,
+      3
+     ],
+     "ms": 610.6,
+     "cents": 1.104
     },
     "ours-pruned": {
      "ndcg": 0.841558,
@@ -1237,7 +1819,7 @@
       2,
       2
      ],
-     "ms": 1049.5,
+     "ms": 1007.4,
      "cents": 1.698
     },
     "ours-full": {
@@ -1250,15 +1832,15 @@
       2,
       2
      ],
-     "ms": 997.1,
-     "cents": 4.842
+     "ms": 1143.0,
+     "cents": 4.843
     }
    }
   },
   {
    "class": "single",
    "query": "oyster happy hour",
-   "pool": 13,
+   "pool": 15,
    "systems": {
     "bm25": {
      "ndcg": 1.0,
@@ -1270,7 +1852,7 @@
       3,
       3
      ],
-     "ms": 116.2,
+     "ms": 85.8,
      "cents": 0.0
     },
     "dense": {
@@ -1283,7 +1865,7 @@
       3,
       3
      ],
-     "ms": 211.7,
+     "ms": 315.0,
      "cents": 0.000245
     },
     "hybrid": {
@@ -1296,7 +1878,7 @@
       3,
       3
      ],
-     "ms": 214.3,
+     "ms": 303.0,
      "cents": 0.000245
     },
     "hybrid+rerank": {
@@ -1309,8 +1891,34 @@
       3,
       1
      ],
-     "ms": 677.7,
+     "ms": 547.6,
      "cents": 0.065575
+    },
+    "hybrid+verify": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1119.4,
+     "cents": 0.820245
+    },
+    "ours-scan-only": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1432.8,
+     "cents": 1.402
     },
     "ours-pruned": {
      "ndcg": 1.0,
@@ -1322,7 +1930,7 @@
       3,
       3
      ],
-     "ms": 1903.8,
+     "ms": 1188.5,
      "cents": 2.166
     },
     "ours-full": {
@@ -1335,15 +1943,15 @@
       3,
       3
      ],
-     "ms": 1170.5,
-     "cents": 5.025
+     "ms": 1169.0,
+     "cents": 5.024
     }
    }
   },
   {
    "class": "single",
    "query": "late night food after midnight",
-   "pool": 16,
+   "pool": 19,
    "systems": {
     "bm25": {
      "ndcg": 0.925026,
@@ -1355,7 +1963,7 @@
       3,
       2
      ],
-     "ms": 130.0,
+     "ms": 132.0,
      "cents": 0.0
     },
     "dense": {
@@ -1368,7 +1976,7 @@
       3,
       3
      ],
-     "ms": 256.6,
+     "ms": 249.7,
      "cents": 0.00031
     },
     "hybrid": {
@@ -1381,7 +1989,7 @@
       3,
       3
      ],
-     "ms": 228.6,
+     "ms": 213.7,
      "cents": 0.00031
     },
     "hybrid+rerank": {
@@ -1394,8 +2002,34 @@
       3,
       3
      ],
-     "ms": 710.2,
+     "ms": 491.0,
      "cents": 0.05912
+    },
+    "hybrid+verify": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 801.1,
+     "cents": 0.38931
+    },
+    "ours-scan-only": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 757.4,
+     "cents": 0.769
     },
     "ours-pruned": {
      "ndcg": 1.0,
@@ -1407,7 +2041,7 @@
       3,
       3
      ],
-     "ms": 1021.1,
+     "ms": 970.2,
      "cents": 1.085
     },
     "ours-full": {
@@ -1420,7 +2054,7 @@
       3,
       3
      ],
-     "ms": 1506.5,
+     "ms": 1013.3,
      "cents": 4.578
     }
    }
@@ -1428,7 +2062,7 @@
   {
    "class": "single",
    "query": "kid friendly brunch",
-   "pool": 19,
+   "pool": 22,
    "systems": {
     "bm25": {
      "ndcg": 0.816583,
@@ -1440,7 +2074,7 @@
       3,
       3
      ],
-     "ms": 87.3,
+     "ms": 83.6,
      "cents": 0.0
     },
     "dense": {
@@ -1453,7 +2087,7 @@
       3,
       1
      ],
-     "ms": 217.2,
+     "ms": 213.6,
      "cents": 0.000255
     },
     "hybrid": {
@@ -1466,7 +2100,7 @@
       3,
       3
      ],
-     "ms": 274.8,
+     "ms": 226.7,
      "cents": 0.000255
     },
     "hybrid+rerank": {
@@ -1479,8 +2113,34 @@
       3,
       3
      ],
-     "ms": 658.5,
+     "ms": 621.8,
      "cents": 0.062945
+    },
+    "hybrid+verify": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 854.0,
+     "cents": 0.806255
+    },
+    "ours-scan-only": {
+     "ndcg": 0.887539,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      1
+     ],
+     "ms": 734.0,
+     "cents": 1.524
     },
     "ours-pruned": {
      "ndcg": 1.0,
@@ -1492,8 +2152,8 @@
       3,
       3
      ],
-     "ms": 1136.4,
-     "cents": 2.258
+     "ms": 1111.1,
+     "cents": 2.251
     },
     "ours-full": {
      "ndcg": 1.0,
@@ -1505,7 +2165,7 @@
       3,
       3
      ],
-     "ms": 1610.3,
+     "ms": 1215.1,
      "cents": 4.972
     }
    }
@@ -1525,7 +2185,7 @@
       3,
       3
      ],
-     "ms": 146.5,
+     "ms": 126.6,
      "cents": 0.0
     },
     "dense": {
@@ -1538,7 +2198,7 @@
       3,
       3
      ],
-     "ms": 232.3,
+     "ms": 243.4,
      "cents": 0.000345
     },
     "hybrid": {
@@ -1551,7 +2211,7 @@
       2,
       3
      ],
-     "ms": 243.1,
+     "ms": 240.6,
      "cents": 0.000345
     },
     "hybrid+rerank": {
@@ -1564,8 +2224,34 @@
       2,
       3
      ],
-     "ms": 530.8,
+     "ms": 472.6,
      "cents": 0.057255
+    },
+    "hybrid+verify": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 778.1,
+     "cents": 0.482345
+    },
+    "ours-scan-only": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 657.6,
+     "cents": 0.528
     },
     "ours-pruned": {
      "ndcg": 1.0,
@@ -1577,20 +2263,20 @@
       3,
       3
      ],
-     "ms": 1171.0,
+     "ms": 1066.8,
      "cents": 0.948
     },
     "ours-full": {
-     "ndcg": 0.854646,
-     "p_at_k": 0.8,
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
      "grades": [
       3,
       3,
-      1,
+      3,
       3,
       3
      ],
-     "ms": 1121.3,
+     "ms": 909.9,
      "cents": 4.694
     }
    }
@@ -1598,7 +2284,7 @@
   {
    "class": "single",
    "query": "crawfish boil",
-   "pool": 22,
+   "pool": 24,
    "systems": {
     "bm25": {
      "ndcg": 1.0,
@@ -1610,7 +2296,7 @@
       3,
       3
      ],
-     "ms": 65.0,
+     "ms": 127.7,
      "cents": 0.0
     },
     "dense": {
@@ -1623,7 +2309,7 @@
       3,
       3
      ],
-     "ms": 228.4,
+     "ms": 361.9,
      "cents": 0.000225
     },
     "hybrid": {
@@ -1636,7 +2322,7 @@
       3,
       3
      ],
-     "ms": 283.8,
+     "ms": 225.5,
      "cents": 0.000225
     },
     "hybrid+rerank": {
@@ -1649,8 +2335,34 @@
       3,
       3
      ],
-     "ms": 503.7,
+     "ms": 521.8,
      "cents": 0.059285
+    },
+    "hybrid+verify": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 1048.6,
+     "cents": 0.699225
+    },
+    "ours-scan-only": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 702.3,
+     "cents": 1.205
     },
     "ours-pruned": {
      "ndcg": 1.0,
@@ -1662,7 +2374,7 @@
       3,
       3
      ],
-     "ms": 1185.0,
+     "ms": 1037.7,
      "cents": 1.884
     },
     "ours-full": {
@@ -1675,7 +2387,7 @@
       3,
       3
      ],
-     "ms": 914.9,
+     "ms": 964.3,
      "cents": 4.892
     }
    }
@@ -1683,7 +2395,7 @@
   {
    "class": "multi",
    "query": "date night, she loves jazz, we want great cocktails",
-   "pool": 16,
+   "pool": 18,
    "systems": {
     "bm25": {
      "ndcg": 0.925026,
@@ -1695,7 +2407,7 @@
       3,
       2
      ],
-     "ms": 142.9,
+     "ms": 137.0,
      "cents": 0.0
     },
     "dense": {
@@ -1708,7 +2420,7 @@
       3,
       1
      ],
-     "ms": 229.7,
+     "ms": 313.1,
      "cents": 0.000415
     },
     "hybrid": {
@@ -1721,7 +2433,7 @@
       1,
       2
      ],
-     "ms": 221.5,
+     "ms": 227.7,
      "cents": 0.000415
     },
     "hybrid+rerank": {
@@ -1734,8 +2446,34 @@
       1,
       3
      ],
-     "ms": 627.8,
+     "ms": 491.1,
      "cents": 0.063855
+    },
+    "hybrid+verify": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 862.2,
+     "cents": 0.827415
+    },
+    "ours-scan-only": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 682.6,
+     "cents": 0.796
     },
     "ours-pruned": {
      "ndcg": 1.0,
@@ -1747,7 +2485,7 @@
       3,
       3
      ],
-     "ms": 1207.0,
+     "ms": 995.2,
      "cents": 1.542
     },
     "ours-full": {
@@ -1760,7 +2498,7 @@
       3,
       3
      ],
-     "ms": 1739.7,
+     "ms": 1334.6,
      "cents": 5.009
     }
    }
@@ -1768,7 +2506,7 @@
   {
    "class": "multi",
    "query": "quiet courtyard brunch for eight with vegan options",
-   "pool": 15,
+   "pool": 16,
    "systems": {
     "bm25": {
      "ndcg": 0.857342,
@@ -1780,7 +2518,7 @@
       2,
       2
      ],
-     "ms": 78.7,
+     "ms": 76.1,
      "cents": 0.0
     },
     "dense": {
@@ -1793,7 +2531,7 @@
       2,
       2
      ],
-     "ms": 231.7,
+     "ms": 261.7,
      "cents": 0.000415
     },
     "hybrid": {
@@ -1806,7 +2544,7 @@
       1,
       1
      ],
-     "ms": 259.5,
+     "ms": 303.4,
      "cents": 0.000415
     },
     "hybrid+rerank": {
@@ -1819,8 +2557,34 @@
       2,
       1
      ],
-     "ms": 520.6,
+     "ms": 525.6,
      "cents": 0.062315
+    },
+    "hybrid+verify": {
+     "ndcg": 0.886947,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      2,
+      1,
+      2,
+      2
+     ],
+     "ms": 917.8,
+     "cents": 0.764415
+    },
+    "ours-scan-only": {
+     "ndcg": 0.656819,
+     "p_at_k": 0.4,
+     "grades": [
+      2,
+      1,
+      1,
+      2,
+      1
+     ],
+     "ms": 793.3,
+     "cents": 1.346
     },
     "ours-pruned": {
      "ndcg": 0.902621,
@@ -1832,7 +2596,7 @@
       1,
       2
      ],
-     "ms": 1222.7,
+     "ms": 1133.1,
      "cents": 2.06
     },
     "ours-full": {
@@ -1845,7 +2609,7 @@
       2,
       2
      ],
-     "ms": 1162.6,
+     "ms": 1022.4,
      "cents": 4.962
     }
    }
@@ -1865,7 +2629,7 @@
       1,
       3
      ],
-     "ms": 97.0,
+     "ms": 95.1,
      "cents": 0.0
     },
     "dense": {
@@ -1878,7 +2642,7 @@
       1,
       3
      ],
-     "ms": 250.8,
+     "ms": 210.0,
      "cents": 0.000385
     },
     "hybrid": {
@@ -1891,7 +2655,7 @@
       2,
       3
      ],
-     "ms": 287.8,
+     "ms": 247.7,
      "cents": 0.000385
     },
     "hybrid+rerank": {
@@ -1904,8 +2668,34 @@
       3,
       2
      ],
-     "ms": 522.6,
+     "ms": 532.3,
      "cents": 0.062545
+    },
+    "hybrid+verify": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 934.8,
+     "cents": 0.700385
+    },
+    "ours-scan-only": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 615.7,
+     "cents": 0.733
     },
     "ours-pruned": {
      "ndcg": 1.0,
@@ -1917,8 +2707,8 @@
       3,
       3
      ],
-     "ms": 1041.4,
-     "cents": 1.435
+     "ms": 957.4,
+     "cents": 1.434
     },
     "ours-full": {
      "ndcg": 1.0,
@@ -1930,8 +2720,8 @@
       3,
       3
      ],
-     "ms": 1873.3,
-     "cents": 4.946
+     "ms": 1560.9,
+     "cents": 4.947
     }
    }
   },
@@ -1950,7 +2740,7 @@
       1,
       3
      ],
-     "ms": 167.7,
+     "ms": 174.2,
      "cents": 0.0
     },
     "dense": {
@@ -1963,7 +2753,7 @@
       3,
       2
      ],
-     "ms": 217.8,
+     "ms": 336.8,
      "cents": 0.000585
     },
     "hybrid": {
@@ -1976,7 +2766,7 @@
       3,
       3
      ],
-     "ms": 201.3,
+     "ms": 209.8,
      "cents": 0.000585
     },
     "hybrid+rerank": {
@@ -1989,8 +2779,34 @@
       3,
       2
      ],
-     "ms": 468.4,
+     "ms": 649.3,
      "cents": 0.065315
+    },
+    "hybrid+verify": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 883.9,
+     "cents": 0.846585
+    },
+    "ours-scan-only": {
+     "ndcg": 0.877722,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      2,
+      3,
+      3,
+      3
+     ],
+     "ms": 640.9,
+     "cents": 0.881
     },
     "ours-pruned": {
      "ndcg": 1.0,
@@ -2002,20 +2818,20 @@
       3,
       3
      ],
-     "ms": 1064.9,
+     "ms": 1018.4,
      "cents": 1.651
     },
     "ours-full": {
-     "ndcg": 0.925026,
+     "ndcg": 0.916532,
      "p_at_k": 1.0,
      "grades": [
       3,
       3,
       3,
-      3,
-      2
+      2,
+      3
      ],
-     "ms": 1037.3,
+     "ms": 1198.1,
      "cents": 5.057
     }
    }
@@ -2023,10 +2839,10 @@
   {
    "class": "multi",
    "query": "family friendly seafood restaurant with outdoor seating in Metairie",
-   "pool": 14,
+   "pool": 15,
    "systems": {
     "bm25": {
-     "ndcg": 0.418535,
+     "ndcg": 0.380769,
      "p_at_k": 0.4,
      "grades": [
       2,
@@ -2035,11 +2851,11 @@
       1,
       3
      ],
-     "ms": 297.3,
+     "ms": 143.6,
      "cents": 0.0
     },
     "dense": {
-     "ndcg": 0.402095,
+     "ndcg": 0.365813,
      "p_at_k": 0.6,
      "grades": [
       2,
@@ -2048,11 +2864,11 @@
       1,
       2
      ],
-     "ms": 250.1,
+     "ms": 206.3,
      "cents": 0.000495
     },
     "hybrid": {
-     "ndcg": 0.785258,
+     "ndcg": 0.714402,
      "p_at_k": 0.8,
      "grades": [
       2,
@@ -2061,11 +2877,11 @@
       3,
       3
      ],
-     "ms": 245.0,
+     "ms": 281.7,
      "cents": 0.000495
     },
     "hybrid+rerank": {
-     "ndcg": 0.598349,
+     "ndcg": 0.544359,
      "p_at_k": 0.8,
      "grades": [
       1,
@@ -2074,11 +2890,11 @@
       2,
       3
      ],
-     "ms": 395.4,
+     "ms": 542.5,
      "cents": 0.063195
     },
-    "ours-pruned": {
-     "ndcg": 0.871141,
+    "hybrid+verify": {
+     "ndcg": 0.792535,
      "p_at_k": 0.8,
      "grades": [
       3,
@@ -2087,28 +2903,54 @@
       2,
       3
      ],
-     "ms": 1200.5,
+     "ms": 815.9,
+     "cents": 0.698495
+    },
+    "ours-scan-only": {
+     "ndcg": 0.909767,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      2
+     ],
+     "ms": 632.8,
+     "cents": 0.525
+    },
+    "ours-pruned": {
+     "ndcg": 0.792535,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      1,
+      3,
+      2,
+      3
+     ],
+     "ms": 913.8,
      "cents": 1.272
     },
     "ours-full": {
-     "ndcg": 0.737506,
-     "p_at_k": 0.6,
+     "ndcg": 0.792535,
+     "p_at_k": 0.8,
      "grades": [
       3,
       1,
       3,
       2,
-      1
+      3
      ],
-     "ms": 1135.0,
-     "cents": 5.008
+     "ms": 1056.8,
+     "cents": 5.007
     }
    }
   },
   {
    "class": "multi",
    "query": "brunch with bottomless mimosas and a patio where a big group can be loud",
-   "pool": 14,
+   "pool": 16,
    "systems": {
     "bm25": {
      "ndcg": 0.828123,
@@ -2120,7 +2962,7 @@
       3,
       2
      ],
-     "ms": 91.5,
+     "ms": 76.2,
      "cents": 0.0
     },
     "dense": {
@@ -2133,7 +2975,7 @@
       2,
       2
      ],
-     "ms": 269.9,
+     "ms": 251.9,
      "cents": 0.00052
     },
     "hybrid": {
@@ -2146,7 +2988,7 @@
       3,
       2
      ],
-     "ms": 214.9,
+     "ms": 232.3,
      "cents": 0.00052
     },
     "hybrid+rerank": {
@@ -2159,23 +3001,36 @@
       3,
       2
      ],
-     "ms": 506.1,
+     "ms": 488.0,
      "cents": 0.06588
     },
-    "ours-pruned": {
-     "ndcg": 0.903097,
+    "hybrid+verify": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 846.4,
+     "cents": 0.76552
+    },
+    "ours-scan-only": {
+     "ndcg": 0.744655,
      "p_at_k": 1.0,
      "grades": [
       3,
       3,
       2,
-      3,
-      3
+      2,
+      2
      ],
-     "ms": 1302.3,
-     "cents": 2.014
+     "ms": 629.5,
+     "cents": 1.251
     },
-    "ours-full": {
+    "ours-pruned": {
      "ndcg": 0.916532,
      "p_at_k": 1.0,
      "grades": [
@@ -2185,7 +3040,20 @@
       2,
       3
      ],
-     "ms": 901.5,
+     "ms": 1055.1,
+     "cents": 2.014
+    },
+    "ours-full": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 1018.5,
      "cents": 5.049
     }
    }
@@ -2193,7 +3061,7 @@
   {
    "class": "multi",
    "query": "coffee shop with great pastries, quiet enough to read, in Uptown",
-   "pool": 17,
+   "pool": 18,
    "systems": {
     "bm25": {
      "ndcg": 0.219344,
@@ -2205,7 +3073,7 @@
       2,
       1
      ],
-     "ms": 126.3,
+     "ms": 141.0,
      "cents": 0.0
     },
     "dense": {
@@ -2218,7 +3086,7 @@
       2,
       1
      ],
-     "ms": 233.6,
+     "ms": 368.3,
      "cents": 0.00048
     },
     "hybrid": {
@@ -2231,7 +3099,7 @@
       2,
       1
      ],
-     "ms": 225.2,
+     "ms": 217.0,
      "cents": 0.00048
     },
     "hybrid+rerank": {
@@ -2244,8 +3112,34 @@
       1,
       3
      ],
-     "ms": 512.1,
+     "ms": 596.4,
      "cents": 0.05879
+    },
+    "hybrid+verify": {
+     "ndcg": 0.753741,
+     "p_at_k": 1.0,
+     "grades": [
+      2,
+      3,
+      2,
+      3,
+      2
+     ],
+     "ms": 1094.4,
+     "cents": 0.59248
+    },
+    "ours-scan-only": {
+     "ndcg": 0.579862,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      2,
+      3,
+      2,
+      1
+     ],
+     "ms": 695.7,
+     "cents": 0.529
     },
     "ours-pruned": {
      "ndcg": 0.842831,
@@ -2257,7 +3151,7 @@
       3,
       3
      ],
-     "ms": 1084.9,
+     "ms": 1049.5,
      "cents": 1.157
     },
     "ours-full": {
@@ -2270,18 +3164,18 @@
       2,
       2
      ],
-     "ms": 1043.1,
-     "cents": 4.897
+     "ms": 1057.6,
+     "cents": 4.898
     }
    }
   },
   {
    "class": "multi",
    "query": "happy hour with cheap oysters and good cocktails in the Warehouse District",
-   "pool": 14,
+   "pool": 16,
    "systems": {
     "bm25": {
-     "ndcg": 0.191843,
+     "ndcg": 0.169753,
      "p_at_k": 0.0,
      "grades": [
       1,
@@ -2290,11 +3184,11 @@
       1,
       1
      ],
-     "ms": 154.1,
+     "ms": 141.1,
      "cents": 0.0
     },
     "dense": {
-     "ndcg": 0.909879,
+     "ndcg": 0.805109,
      "p_at_k": 0.8,
      "grades": [
       3,
@@ -2303,11 +3197,11 @@
       1,
       2
      ],
-     "ms": 284.2,
+     "ms": 381.2,
      "cents": 0.00053
     },
     "hybrid": {
-     "ndcg": 0.247888,
+     "ndcg": 0.219344,
      "p_at_k": 0.2,
      "grades": [
       1,
@@ -2316,11 +3210,11 @@
       2,
       1
      ],
-     "ms": 236.2,
+     "ms": 235.0,
      "cents": 0.00053
     },
     "hybrid+rerank": {
-     "ndcg": 0.813824,
+     "ndcg": 0.720115,
      "p_at_k": 0.8,
      "grades": [
       2,
@@ -2329,11 +3223,37 @@
       1,
       2
      ],
-     "ms": 485.7,
+     "ms": 527.2,
      "cents": 0.06489
     },
+    "hybrid+verify": {
+     "ndcg": 0.884853,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      2,
+      2,
+      2
+     ],
+     "ms": 882.6,
+     "cents": 0.72353
+    },
+    "ours-scan-only": {
+     "ndcg": 0.507212,
+     "p_at_k": 0.6,
+     "grades": [
+      2,
+      1,
+      3,
+      2,
+      1
+     ],
+     "ms": 969.0,
+     "cents": 0.732
+    },
     "ours-pruned": {
-     "ndcg": 0.473,
+     "ndcg": 0.418535,
      "p_at_k": 0.4,
      "grades": [
       2,
@@ -2342,28 +3262,28 @@
       1,
       3
      ],
-     "ms": 1028.1,
+     "ms": 914.5,
      "cents": 1.487
     },
     "ours-full": {
-     "ndcg": 0.714683,
-     "p_at_k": 0.6,
+     "ndcg": 0.781162,
+     "p_at_k": 0.8,
      "grades": [
       3,
       2,
       1,
-      1,
+      3,
       2
      ],
-     "ms": 1019.7,
-     "cents": 5.024
+     "ms": 1091.5,
+     "cents": 5.023
     }
    }
   },
   {
    "class": "multi",
    "query": "romantic dinner in a courtyard with live piano",
-   "pool": 17,
+   "pool": 19,
    "systems": {
     "bm25": {
      "ndcg": 0.286948,
@@ -2375,7 +3295,7 @@
       1,
       2
      ],
-     "ms": 84.7,
+     "ms": 82.5,
      "cents": 0.0
     },
     "dense": {
@@ -2388,7 +3308,7 @@
       2,
       2
      ],
-     "ms": 213.8,
+     "ms": 270.7,
      "cents": 0.00039
     },
     "hybrid": {
@@ -2401,7 +3321,7 @@
       3,
       2
      ],
-     "ms": 228.8,
+     "ms": 258.1,
      "cents": 0.00039
     },
     "hybrid+rerank": {
@@ -2414,8 +3334,34 @@
       2,
       1
      ],
-     "ms": 443.2,
+     "ms": 564.9,
      "cents": 0.06458
+    },
+    "hybrid+verify": {
+     "ndcg": 0.77107,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      2,
+      1,
+      2,
+      3
+     ],
+     "ms": 825.9,
+     "cents": 0.70139
+    },
+    "ours-scan-only": {
+     "ndcg": 0.632389,
+     "p_at_k": 0.6,
+     "grades": [
+      3,
+      2,
+      1,
+      1,
+      2
+     ],
+     "ms": 645.8,
+     "cents": 0.676
     },
     "ours-pruned": {
      "ndcg": 0.77107,
@@ -2427,8 +3373,8 @@
       2,
       3
      ],
-     "ms": 1140.9,
-     "cents": 1.384
+     "ms": 1042.5,
+     "cents": 1.385
     },
     "ours-full": {
      "ndcg": 0.721479,
@@ -2440,7 +3386,7 @@
       1,
       3
      ],
-     "ms": 1073.8,
+     "ms": 1774.3,
      "cents": 4.97
     }
    }
@@ -2448,7 +3394,7 @@
   {
    "class": "multi",
    "query": "gluten-free friendly Italian for a quiet date",
-   "pool": 15,
+   "pool": 16,
    "systems": {
     "bm25": {
      "ndcg": 0.286948,
@@ -2460,7 +3406,7 @@
       1,
       2
      ],
-     "ms": 95.0,
+     "ms": 107.7,
      "cents": 0.0
     },
     "dense": {
@@ -2473,7 +3419,7 @@
       1,
       1
      ],
-     "ms": 226.3,
+     "ms": 434.3,
      "cents": 0.000385
     },
     "hybrid": {
@@ -2486,7 +3432,7 @@
       1,
       1
      ],
-     "ms": 223.9,
+     "ms": 305.8,
      "cents": 0.000385
     },
     "hybrid+rerank": {
@@ -2499,20 +3445,46 @@
       3,
       1
      ],
-     "ms": 493.0,
+     "ms": 553.5,
      "cents": 0.062245
     },
-    "ours-pruned": {
-     "ndcg": 0.709196,
+    "hybrid+verify": {
+     "ndcg": 0.809205,
      "p_at_k": 0.8,
      "grades": [
       2,
       3,
+      3,
+      1,
+      3
+     ],
+     "ms": 951.9,
+     "cents": 0.578385
+    },
+    "ours-scan-only": {
+     "ndcg": 0.481838,
+     "p_at_k": 0.6,
+     "grades": [
+      1,
+      3,
+      1,
+      2,
+      2
+     ],
+     "ms": 731.0,
+     "cents": 0.516
+    },
+    "ours-pruned": {
+     "ndcg": 0.720115,
+     "p_at_k": 0.8,
+     "grades": [
       2,
       3,
-      1
+      3,
+      1,
+      2
      ],
-     "ms": 1190.7,
+     "ms": 924.8,
      "cents": 1.053
     },
     "ours-full": {
@@ -2525,7 +3497,7 @@
       3,
       2
      ],
-     "ms": 1180.9,
+     "ms": 989.0,
      "cents": 4.859
     }
    }
@@ -2533,7 +3505,7 @@
   {
    "class": "negation",
    "query": "best beignets that are not Cafe du Monde",
-   "pool": 14,
+   "pool": 13,
    "systems": {
     "bm25": {
      "ndcg": 0.634751,
@@ -2545,7 +3517,7 @@
       0,
       3
      ],
-     "ms": 67.1,
+     "ms": 69.2,
      "cents": 0.0
     },
     "dense": {
@@ -2558,7 +3530,7 @@
       0,
       0
      ],
-     "ms": 224.9,
+     "ms": 245.5,
      "cents": 0.00036
     },
     "hybrid": {
@@ -2571,7 +3543,7 @@
       3,
       0
      ],
-     "ms": 243.5,
+     "ms": 224.9,
      "cents": 0.00036
     },
     "hybrid+rerank": {
@@ -2584,8 +3556,34 @@
       3,
       3
      ],
-     "ms": 483.7,
+     "ms": 673.0,
      "cents": 0.06075
+    },
+    "hybrid+verify": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 892.5,
+     "cents": 0.58736
+    },
+    "ours-scan-only": {
+     "ndcg": 0.806194,
+     "p_at_k": 1.0,
+     "grades": [
+      2,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 837.7,
+     "cents": 1.847
     },
     "ours-pruned": {
      "ndcg": 1.0,
@@ -2597,8 +3595,8 @@
       3,
       3
      ],
-     "ms": 1197.0,
-     "cents": 2.479
+     "ms": 2091.5,
+     "cents": 2.478
     },
     "ours-full": {
      "ndcg": 1.0,
@@ -2610,7 +3608,7 @@
       3,
       3
      ],
-     "ms": 1116.5,
+     "ms": 951.5,
      "cents": 4.892
     }
    }
@@ -2618,7 +3616,7 @@
   {
    "class": "negation",
    "query": "live music bar that is not loud or crowded",
-   "pool": 20,
+   "pool": 22,
    "systems": {
     "bm25": {
      "ndcg": 0.020867,
@@ -2630,7 +3628,7 @@
       1,
       0
      ],
-     "ms": 93.9,
+     "ms": 91.3,
      "cents": 0.0
     },
     "dense": {
@@ -2643,7 +3641,7 @@
       2,
       3
      ],
-     "ms": 228.4,
+     "ms": 219.4,
      "cents": 0.00037
     },
     "hybrid": {
@@ -2656,7 +3654,7 @@
       0,
       0
      ],
-     "ms": 250.5,
+     "ms": 310.5,
      "cents": 0.00037
     },
     "hybrid+rerank": {
@@ -2669,8 +3667,34 @@
       2,
       2
      ],
-     "ms": 598.5,
+     "ms": 525.0,
      "cents": 0.06387
+    },
+    "hybrid+verify": {
+     "ndcg": 0.780819,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      2,
+      2,
+      3,
+      3
+     ],
+     "ms": 1101.4,
+     "cents": 0.69137
+    },
+    "ours-scan-only": {
+     "ndcg": 0.828123,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      2,
+      3,
+      2
+     ],
+     "ms": 992.7,
+     "cents": 0.579
     },
     "ours-pruned": {
      "ndcg": 0.916532,
@@ -2682,7 +3706,7 @@
       2,
       3
      ],
-     "ms": 1141.3,
+     "ms": 1055.5,
      "cents": 1.204
     },
     "ours-full": {
@@ -2695,15 +3719,15 @@
       2,
       3
      ],
-     "ms": 1186.5,
-     "cents": 4.888
+     "ms": 1237.9,
+     "cents": 4.885
     }
    }
   },
   {
    "class": "negation",
    "query": "seafood restaurant where the wait is not long",
-   "pool": 26,
+   "pool": 32,
    "systems": {
     "bm25": {
      "ndcg": 0.231581,
@@ -2715,7 +3739,7 @@
       0,
       1
      ],
-     "ms": 124.5,
+     "ms": 114.2,
      "cents": 0.0
     },
     "dense": {
@@ -2728,7 +3752,7 @@
       2,
       1
      ],
-     "ms": 236.6,
+     "ms": 533.6,
      "cents": 0.000385
     },
     "hybrid": {
@@ -2741,7 +3765,7 @@
       0,
       1
      ],
-     "ms": 248.4,
+     "ms": 216.3,
      "cents": 0.000385
     },
     "hybrid+rerank": {
@@ -2754,8 +3778,34 @@
       1,
       1
      ],
-     "ms": 474.8,
+     "ms": 563.2,
      "cents": 0.060495
+    },
+    "hybrid+verify": {
+     "ndcg": 0.916532,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      3
+     ],
+     "ms": 858.2,
+     "cents": 0.491385
+    },
+    "ours-scan-only": {
+     "ndcg": 0.222078,
+     "p_at_k": 0.4,
+     "grades": [
+      1,
+      1,
+      1,
+      2,
+      2
+     ],
+     "ms": 742.2,
+     "cents": 0.594
     },
     "ours-pruned": {
      "ndcg": 0.622377,
@@ -2767,7 +3817,7 @@
       2,
       2
      ],
-     "ms": 1060.3,
+     "ms": 871.9,
      "cents": 0.991
     },
     "ours-full": {
@@ -2780,7 +3830,7 @@
       3,
       2
      ],
-     "ms": 957.4,
+     "ms": 829.5,
      "cents": 4.7
     }
    }
@@ -2788,7 +3838,7 @@
   {
    "class": "negation",
    "query": "French Quarter restaurant that does not feel touristy",
-   "pool": 19,
+   "pool": 24,
    "systems": {
     "bm25": {
      "ndcg": 0.072677,
@@ -2800,7 +3850,7 @@
       0,
       0
      ],
-     "ms": 113.7,
+     "ms": 102.1,
      "cents": 0.0
     },
     "dense": {
@@ -2813,7 +3863,7 @@
       2,
       0
      ],
-     "ms": 213.2,
+     "ms": 235.5,
      "cents": 0.000425
     },
     "hybrid": {
@@ -2826,7 +3876,7 @@
       0,
       0
      ],
-     "ms": 256.3,
+     "ms": 227.3,
      "cents": 0.000425
     },
     "hybrid+rerank": {
@@ -2839,20 +3889,46 @@
       1,
       3
      ],
-     "ms": 458.5,
+     "ms": 575.7,
      "cents": 0.063355
     },
-    "ours-pruned": {
-     "ndcg": 0.59683,
+    "hybrid+verify": {
+     "ndcg": 0.790636,
      "p_at_k": 0.8,
      "grades": [
-      2,
+      3,
       3,
       2,
       3,
       1
      ],
-     "ms": 1219.0,
+     "ms": 1139.2,
+     "cents": 0.705425
+    },
+    "ours-scan-only": {
+     "ndcg": 0.804071,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      1
+     ],
+     "ms": 735.7,
+     "cents": 1.048
+    },
+    "ours-pruned": {
+     "ndcg": 0.765261,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      2,
+      3,
+      3,
+      1
+     ],
+     "ms": 1715.4,
      "cents": 1.667
     },
     "ours-full": {
@@ -2865,7 +3941,7 @@
       3,
       3
      ],
-     "ms": 1065.8,
+     "ms": 1172.0,
      "cents": 4.909
     }
    }
@@ -2873,7 +3949,7 @@
   {
    "class": "negation",
    "query": "cocktail bar without a pretentious attitude",
-   "pool": 14,
+   "pool": 17,
    "systems": {
     "bm25": {
      "ndcg": 0.563937,
@@ -2885,7 +3961,7 @@
       3,
       3
      ],
-     "ms": 97.0,
+     "ms": 86.8,
      "cents": 0.0
     },
     "dense": {
@@ -2898,7 +3974,7 @@
       0,
       3
      ],
-     "ms": 286.4,
+     "ms": 204.2,
      "cents": 0.000375
     },
     "hybrid": {
@@ -2911,7 +3987,7 @@
       3,
       3
      ],
-     "ms": 242.2,
+     "ms": 226.4,
      "cents": 0.000375
     },
     "hybrid+rerank": {
@@ -2924,8 +4000,34 @@
       3,
       3
      ],
-     "ms": 592.9,
+     "ms": 538.8,
      "cents": 0.061035
+    },
+    "hybrid+verify": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 847.9,
+     "cents": 0.766375
+    },
+    "ours-scan-only": {
+     "ndcg": 0.66084,
+     "p_at_k": 0.8,
+     "grades": [
+      0,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 658.2,
+     "cents": 1.011
     },
     "ours-pruned": {
      "ndcg": 1.0,
@@ -2937,7 +4039,7 @@
       3,
       3
      ],
-     "ms": 1724.0,
+     "ms": 1937.6,
      "cents": 1.739
     },
     "ours-full": {
@@ -2950,7 +4052,7 @@
       3,
       3
      ],
-     "ms": 1154.6,
+     "ms": 1006.1,
      "cents": 4.967
     }
    }
@@ -2958,7 +4060,7 @@
   {
    "class": "negation",
    "query": "brunch spot with no reservation needed and no long line",
-   "pool": 27,
+   "pool": 34,
    "systems": {
     "bm25": {
      "ndcg": 0.020867,
@@ -2970,7 +4072,7 @@
       1,
       0
      ],
-     "ms": 130.2,
+     "ms": 93.3,
      "cents": 0.0
     },
     "dense": {
@@ -2983,7 +4085,7 @@
       1,
       3
      ],
-     "ms": 276.9,
+     "ms": 426.4,
      "cents": 0.000435
     },
     "hybrid": {
@@ -2996,7 +4098,7 @@
       2,
       0
      ],
-     "ms": 339.7,
+     "ms": 613.5,
      "cents": 0.000435
     },
     "hybrid+rerank": {
@@ -3009,8 +4111,34 @@
       3,
       1
      ],
-     "ms": 530.9,
+     "ms": 713.0,
      "cents": 0.063365
+    },
+    "hybrid+verify": {
+     "ndcg": 0.488249,
+     "p_at_k": 0.8,
+     "grades": [
+      2,
+      3,
+      2,
+      0,
+      2
+     ],
+     "ms": 1296.3,
+     "cents": 0.617435
+    },
+    "ours-scan-only": {
+     "ndcg": 0.550849,
+     "p_at_k": 1.0,
+     "grades": [
+      2,
+      3,
+      2,
+      2,
+      2
+     ],
+     "ms": 721.1,
+     "cents": 1.45
     },
     "ours-pruned": {
      "ndcg": 0.916532,
@@ -3022,20 +4150,20 @@
       2,
       3
      ],
-     "ms": 1521.8,
+     "ms": 1006.1,
      "cents": 1.953
     },
     "ours-full": {
-     "ndcg": 0.580643,
+     "ndcg": 0.655618,
      "p_at_k": 0.8,
      "grades": [
       3,
       2,
       2,
       1,
-      2
+      3
      ],
-     "ms": 1394.7,
+     "ms": 1118.5,
      "cents": 4.779
     }
    }
@@ -3043,7 +4171,7 @@
   {
    "class": "negation",
    "query": "jazz club with no cover charge",
-   "pool": 19,
+   "pool": 22,
    "systems": {
     "bm25": {
      "ndcg": 0.514771,
@@ -3055,7 +4183,7 @@
       0,
       3
      ],
-     "ms": 79.8,
+     "ms": 65.3,
      "cents": 0.0
     },
     "dense": {
@@ -3068,7 +4196,7 @@
       2,
       1
      ],
-     "ms": 257.7,
+     "ms": 364.9,
      "cents": 0.00031
     },
     "hybrid": {
@@ -3081,7 +4209,7 @@
       3,
       3
      ],
-     "ms": 328.6,
+     "ms": 246.7,
      "cents": 0.00031
     },
     "hybrid+rerank": {
@@ -3094,21 +4222,47 @@
       3,
       1
      ],
-     "ms": 551.4,
+     "ms": 508.4,
      "cents": 0.06377
     },
-    "ours-pruned": {
-     "ndcg": 0.877722,
+    "hybrid+verify": {
+     "ndcg": 0.925026,
      "p_at_k": 1.0,
      "grades": [
       3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 880.3,
+     "cents": 0.70631
+    },
+    "ours-scan-only": {
+     "ndcg": 0.548378,
+     "p_at_k": 0.6,
+     "grades": [
+      0,
+      3,
+      3,
+      3,
+      1
+     ],
+     "ms": 826.3,
+     "cents": 0.683
+    },
+    "ours-pruned": {
+     "ndcg": 0.806194,
+     "p_at_k": 1.0,
+     "grades": [
       2,
+      3,
       3,
       3,
       3
      ],
-     "ms": 1184.8,
-     "cents": 1.322
+     "ms": 1158.8,
+     "cents": 1.323
     },
     "ours-full": {
      "ndcg": 1.0,
@@ -3120,7 +4274,7 @@
       3,
       3
      ],
-     "ms": 1025.6,
+     "ms": 1039.5,
      "cents": 4.904
     }
    }
@@ -3128,7 +4282,7 @@
   {
    "class": "negation",
    "query": "late night food that is not fast food or pizza",
-   "pool": 18,
+   "pool": 20,
    "systems": {
     "bm25": {
      "ndcg": 0.018744,
@@ -3140,7 +4294,7 @@
       0,
       1
      ],
-     "ms": 186.8,
+     "ms": 135.2,
      "cents": 0.0
     },
     "dense": {
@@ -3153,7 +4307,7 @@
       1,
       2
      ],
-     "ms": 262.4,
+     "ms": 210.2,
      "cents": 0.00039
     },
     "hybrid": {
@@ -3166,7 +4320,7 @@
       0,
       0
      ],
-     "ms": 297.9,
+     "ms": 215.5,
      "cents": 0.00039
     },
     "hybrid+rerank": {
@@ -3179,8 +4333,34 @@
       3,
       2
      ],
-     "ms": 564.8,
+     "ms": 488.5,
      "cents": 0.05771
+    },
+    "hybrid+verify": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 852.4,
+     "cents": 0.31839
+    },
+    "ours-scan-only": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 774.4,
+     "cents": 1.805
     },
     "ours-pruned": {
      "ndcg": 1.0,
@@ -3192,7 +4372,7 @@
       3,
       3
      ],
-     "ms": 1054.5,
+     "ms": 1088.1,
      "cents": 2.115
     },
     "ours-full": {
@@ -3205,7 +4385,7 @@
       3,
       3
      ],
-     "ms": 1193.4,
+     "ms": 1178.3,
      "cents": 4.577
     }
    }
@@ -3213,7 +4393,7 @@
   {
    "class": "negation",
    "query": "cheap late-night po-boys near the French Quarter, not touristy",
-   "pool": 15,
+   "pool": 16,
    "systems": {
     "bm25": {
      "ndcg": 0.440685,
@@ -3225,7 +4405,7 @@
       2,
       1
      ],
-     "ms": 109.7,
+     "ms": 103.5,
      "cents": 0.0
     },
     "dense": {
@@ -3238,7 +4418,7 @@
       3,
       2
      ],
-     "ms": 412.8,
+     "ms": 391.8,
      "cents": 0.00047
     },
     "hybrid": {
@@ -3251,7 +4431,7 @@
       3,
       0
      ],
-     "ms": 486.2,
+     "ms": 444.5,
      "cents": 0.00047
     },
     "hybrid+rerank": {
@@ -3264,8 +4444,34 @@
       2,
       3
      ],
-     "ms": 817.7,
+     "ms": 627.3,
      "cents": 0.06189
+    },
+    "hybrid+verify": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 978.8,
+     "cents": 0.70647
+    },
+    "ours-scan-only": {
+     "ndcg": 0.841558,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      2
+     ],
+     "ms": 909.2,
+     "cents": 1.095
     },
     "ours-pruned": {
      "ndcg": 1.0,
@@ -3277,7 +4483,7 @@
       3,
       3
      ],
-     "ms": 1279.3,
+     "ms": 1302.4,
      "cents": 1.792
     },
     "ours-full": {
@@ -3290,7 +4496,7 @@
       3,
       3
      ],
-     "ms": 1081.5,
+     "ms": 1072.5,
      "cents": 4.945
     }
    }
@@ -3298,7 +4504,7 @@
   {
    "class": "negation",
    "query": "late night cocktails and dancing, not on Bourbon Street",
-   "pool": 19,
+   "pool": 22,
    "systems": {
     "bm25": {
      "ndcg": 0.146068,
@@ -3310,7 +4516,7 @@
       3,
       0
      ],
-     "ms": 96.3,
+     "ms": 90.0,
      "cents": 0.0
     },
     "dense": {
@@ -3323,7 +4529,7 @@
       1,
       1
      ],
-     "ms": 219.9,
+     "ms": 218.3,
      "cents": 0.000435
     },
     "hybrid": {
@@ -3336,7 +4542,7 @@
       0,
       0
      ],
-     "ms": 240.6,
+     "ms": 238.2,
      "cents": 0.000435
     },
     "hybrid+rerank": {
@@ -3349,8 +4555,34 @@
       2,
       2
      ],
-     "ms": 700.1,
+     "ms": 550.1,
      "cents": 0.061225
+    },
+    "hybrid+verify": {
+     "ndcg": 0.819629,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      2,
+      2,
+      3
+     ],
+     "ms": 875.2,
+     "cents": 0.633435
+    },
+    "ours-scan-only": {
+     "ndcg": 0.622377,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      2,
+      2,
+      2,
+      2
+     ],
+     "ms": 649.8,
+     "cents": 1.008
     },
     "ours-pruned": {
      "ndcg": 0.925026,
@@ -3362,7 +4594,7 @@
       3,
       2
      ],
-     "ms": 1194.9,
+     "ms": 1151.7,
      "cents": 1.7
     },
     "ours-full": {
@@ -3375,7 +4607,7 @@
       2,
       3
      ],
-     "ms": 1126.0,
+     "ms": 1148.0,
      "cents": 4.986
     }
    }
@@ -3383,7 +4615,7 @@
   {
    "class": "evidence",
    "query": "the place locals most consistently recommend for gumbo",
-   "pool": 15,
+   "pool": 17,
    "systems": {
     "bm25": {
      "ndcg": 0.925026,
@@ -3395,7 +4627,7 @@
       3,
       2
      ],
-     "ms": 151.2,
+     "ms": 139.5,
      "cents": 0.0
     },
     "dense": {
@@ -3408,7 +4640,7 @@
       1,
       3
      ],
-     "ms": 230.8,
+     "ms": 340.5,
      "cents": 0.00043
     },
     "hybrid": {
@@ -3421,7 +4653,7 @@
       2,
       2
      ],
-     "ms": 300.4,
+     "ms": 306.9,
      "cents": 0.00043
     },
     "hybrid+rerank": {
@@ -3434,20 +4666,46 @@
       1,
       3
      ],
-     "ms": 498.1,
+     "ms": 691.1,
      "cents": 0.06059
     },
-    "ours-pruned": {
-     "ndcg": 0.916532,
+    "hybrid+verify": {
+     "ndcg": 1.0,
      "p_at_k": 1.0,
      "grades": [
       3,
       3,
       3,
-      2,
+      3,
       3
      ],
-     "ms": 1258.8,
+     "ms": 1765.8,
+     "cents": 0.43543
+    },
+    "ours-scan-only": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 1099.3,
+     "cents": 1.089
+    },
+    "ours-pruned": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 1146.8,
      "cents": 1.532
     },
     "ours-full": {
@@ -3460,7 +4718,7 @@
       3,
       3
      ],
-     "ms": 1027.4,
+     "ms": 1112.3,
      "cents": 4.708
     }
    }
@@ -3468,7 +4726,7 @@
   {
    "class": "evidence",
    "query": "bar where reviewers keep praising the bartenders",
-   "pool": 22,
+   "pool": 26,
    "systems": {
     "bm25": {
      "ndcg": 0.23976,
@@ -3480,7 +4738,7 @@
       1,
       1
      ],
-     "ms": 105.0,
+     "ms": 92.7,
      "cents": 0.0
     },
     "dense": {
@@ -3493,7 +4751,7 @@
       2,
       2
      ],
-     "ms": 246.4,
+     "ms": 291.8,
      "cents": 0.0004
     },
     "hybrid": {
@@ -3506,7 +4764,7 @@
       3,
       2
      ],
-     "ms": 214.7,
+     "ms": 326.9,
      "cents": 0.0004
     },
     "hybrid+rerank": {
@@ -3519,8 +4777,34 @@
       2,
       3
      ],
-     "ms": 468.6,
+     "ms": 441.2,
      "cents": 0.0599
+    },
+    "hybrid+verify": {
+     "ndcg": 0.709291,
+     "p_at_k": 1.0,
+     "grades": [
+      2,
+      3,
+      2,
+      3,
+      3
+     ],
+     "ms": 994.4,
+     "cents": 0.4484
+    },
+    "ours-scan-only": {
+     "ndcg": 0.697352,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      2,
+      2,
+      2,
+      3
+     ],
+     "ms": 670.4,
+     "cents": 0.897
     },
     "ours-pruned": {
      "ndcg": 0.925026,
@@ -3532,7 +4816,7 @@
       3,
       2
      ],
-     "ms": 1071.6,
+     "ms": 1236.2,
      "cents": 1.383
     },
     "ours-full": {
@@ -3545,7 +4829,7 @@
       3,
       3
      ],
-     "ms": 1180.7,
+     "ms": 1047.7,
      "cents": 4.746
     }
    }
@@ -3553,10 +4837,10 @@
   {
    "class": "evidence",
    "query": "restaurant most praised for its bread pudding",
-   "pool": 15,
+   "pool": 19,
    "systems": {
     "bm25": {
-     "ndcg": 0.410929,
+     "ndcg": 0.38012,
      "p_at_k": 0.8,
      "grades": [
       2,
@@ -3565,11 +4849,11 @@
       2,
       2
      ],
-     "ms": 104.1,
+     "ms": 94.6,
      "cents": 0.0
     },
     "dense": {
-     "ndcg": 0.556024,
+     "ndcg": 0.514336,
      "p_at_k": 0.8,
      "grades": [
       2,
@@ -3578,11 +4862,11 @@
       3,
       3
      ],
-     "ms": 222.2,
+     "ms": 338.4,
      "cents": 0.000385
     },
     "hybrid": {
-     "ndcg": 0.595496,
+     "ndcg": 0.550849,
      "p_at_k": 0.8,
      "grades": [
       1,
@@ -3591,11 +4875,11 @@
       2,
       2
      ],
-     "ms": 238.1,
+     "ms": 266.2,
      "cents": 0.000385
     },
     "hybrid+rerank": {
-     "ndcg": 0.69696,
+     "ndcg": 0.644706,
      "p_at_k": 0.8,
      "grades": [
       3,
@@ -3604,11 +4888,37 @@
       3,
       2
      ],
-     "ms": 494.5,
+     "ms": 574.7,
      "cents": 0.064425
     },
+    "hybrid+verify": {
+     "ndcg": 0.622377,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      2,
+      2,
+      2,
+      2
+     ],
+     "ms": 935.5,
+     "cents": 0.448385
+    },
+    "ours-scan-only": {
+     "ndcg": 0.537414,
+     "p_at_k": 0.8,
+     "grades": [
+      1,
+      3,
+      2,
+      3,
+      2
+     ],
+     "ms": 740.3,
+     "cents": 0.975
+    },
     "ours-pruned": {
-     "ndcg": 0.544359,
+     "ndcg": 0.503546,
      "p_at_k": 1.0,
      "grades": [
       2,
@@ -3617,11 +4927,11 @@
       2,
       3
      ],
-     "ms": 1131.5,
+     "ms": 1032.6,
      "cents": 1.411
     },
     "ours-full": {
-     "ndcg": 0.554971,
+     "ndcg": 0.513362,
      "p_at_k": 0.8,
      "grades": [
       2,
@@ -3630,7 +4940,7 @@
       2,
       1
      ],
-     "ms": 1102.5,
+     "ms": 979.4,
      "cents": 4.708
     }
    }
@@ -3638,7 +4948,7 @@
   {
    "class": "evidence",
    "query": "where people celebrate birthdays with large groups",
-   "pool": 21,
+   "pool": 26,
    "systems": {
     "bm25": {
      "ndcg": 0.73122,
@@ -3650,7 +4960,7 @@
       3,
       2
      ],
-     "ms": 100.5,
+     "ms": 88.0,
      "cents": 0.0
     },
     "dense": {
@@ -3663,7 +4973,7 @@
       2,
       3
      ],
-     "ms": 271.7,
+     "ms": 251.4,
      "cents": 0.00041
     },
     "hybrid": {
@@ -3676,7 +4986,7 @@
       1,
       3
      ],
-     "ms": 245.8,
+     "ms": 240.5,
      "cents": 0.00041
     },
     "hybrid+rerank": {
@@ -3689,8 +4999,34 @@
       3,
       3
      ],
-     "ms": 657.6,
+     "ms": 716.2,
      "cents": 0.06064
+    },
+    "hybrid+verify": {
+     "ndcg": 0.683916,
+     "p_at_k": 1.0,
+     "grades": [
+      2,
+      2,
+      3,
+      3,
+      3
+     ],
+     "ms": 1301.1,
+     "cents": 0.80241
+    },
+    "ours-scan-only": {
+     "ndcg": 0.777896,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      3,
+      2,
+      1,
+      3
+     ],
+     "ms": 690.9,
+     "cents": 1.827
     },
     "ours-pruned": {
      "ndcg": 0.925026,
@@ -3702,7 +5038,7 @@
       3,
       2
      ],
-     "ms": 1078.1,
+     "ms": 1397.3,
      "cents": 2.54
     },
     "ours-full": {
@@ -3715,7 +5051,7 @@
       3,
       3
      ],
-     "ms": 1460.4,
+     "ms": 1111.1,
      "cents": 5.017
     }
    }
@@ -3723,7 +5059,7 @@
   {
    "class": "evidence",
    "query": "hidden gem for live music according to reviewers",
-   "pool": 22,
+   "pool": 24,
    "systems": {
     "bm25": {
      "ndcg": 1.0,
@@ -3735,7 +5071,7 @@
       3,
       3
      ],
-     "ms": 93.6,
+     "ms": 84.9,
      "cents": 0.0
     },
     "dense": {
@@ -3748,7 +5084,7 @@
       3,
       2
      ],
-     "ms": 350.5,
+     "ms": 296.5,
      "cents": 0.0004
     },
     "hybrid": {
@@ -3761,7 +5097,7 @@
       1,
       3
      ],
-     "ms": 234.9,
+     "ms": 297.3,
      "cents": 0.0004
     },
     "hybrid+rerank": {
@@ -3774,21 +5110,47 @@
       1,
       2
      ],
-     "ms": 576.4,
+     "ms": 523.6,
      "cents": 0.06255
     },
+    "hybrid+verify": {
+     "ndcg": 0.925026,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      2
+     ],
+     "ms": 856.5,
+     "cents": 0.5834
+    },
+    "ours-scan-only": {
+     "ndcg": 0.428571,
+     "p_at_k": 0.8,
+     "grades": [
+      1,
+      2,
+      3,
+      2,
+      2
+     ],
+     "ms": 676.8,
+     "cents": 0.738
+    },
     "ours-pruned": {
-     "ndcg": 0.806194,
+     "ndcg": 0.73122,
      "p_at_k": 1.0,
      "grades": [
       2,
       3,
       3,
       3,
-      3
+      2
      ],
-     "ms": 1267.8,
-     "cents": 1.257
+     "ms": 985.0,
+     "cents": 1.256
     },
     "ours-full": {
      "ndcg": 0.722727,
@@ -3800,15 +5162,15 @@
       2,
       3
      ],
-     "ms": 1042.7,
-     "cents": 4.8
+     "ms": 1710.4,
+     "cents": 4.801
     }
    }
   },
   {
    "class": "evidence",
    "query": "restaurant with consistently excellent service even when it is busy",
-   "pool": 22,
+   "pool": 26,
    "systems": {
     "bm25": {
      "ndcg": 0.887539,
@@ -3820,7 +5182,7 @@
       3,
       1
      ],
-     "ms": 131.8,
+     "ms": 125.0,
      "cents": 0.0
     },
     "dense": {
@@ -3833,7 +5195,7 @@
       3,
       2
      ],
-     "ms": 244.1,
+     "ms": 283.4,
      "cents": 0.000495
     },
     "hybrid": {
@@ -3846,7 +5208,7 @@
       2,
       3
      ],
-     "ms": 371.9,
+     "ms": 258.9,
      "cents": 0.000495
     },
     "hybrid+rerank": {
@@ -3859,8 +5221,34 @@
       3,
       2
      ],
-     "ms": 486.0,
+     "ms": 523.4,
      "cents": 0.062895
+    },
+    "hybrid+verify": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 855.9,
+     "cents": 0.503495
+    },
+    "ours-scan-only": {
+     "ndcg": 0.841558,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      2
+     ],
+     "ms": 725.9,
+     "cents": 1.846
     },
     "ours-pruned": {
      "ndcg": 0.802748,
@@ -3872,7 +5260,7 @@
       3,
       2
      ],
-     "ms": 1325.2,
+     "ms": 1137.5,
      "cents": 2.273
     },
     "ours-full": {
@@ -3885,7 +5273,7 @@
       3,
       3
      ],
-     "ms": 1111.3,
+     "ms": 1221.7,
      "cents": 4.676
     }
    }
@@ -3893,7 +5281,7 @@
   {
    "class": "evidence",
    "query": "place reviewers say has the best courtyard",
-   "pool": 16,
+   "pool": 19,
    "systems": {
     "bm25": {
      "ndcg": 0.838736,
@@ -3905,7 +5293,7 @@
       3,
       2
      ],
-     "ms": 120.9,
+     "ms": 120.2,
      "cents": 0.0
     },
     "dense": {
@@ -3918,7 +5306,7 @@
       2,
       2
      ],
-     "ms": 280.6,
+     "ms": 287.5,
      "cents": 0.00037
     },
     "hybrid": {
@@ -3931,7 +5319,7 @@
       2,
       3
      ],
-     "ms": 211.8,
+     "ms": 409.1,
      "cents": 0.00037
     },
     "hybrid+rerank": {
@@ -3944,8 +5332,34 @@
       2,
       2
      ],
-     "ms": 586.8,
+     "ms": 515.3,
      "cents": 0.06236
+    },
+    "hybrid+verify": {
+     "ndcg": 0.854701,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      2,
+      3,
+      2,
+      2
+     ],
+     "ms": 997.9,
+     "cents": 0.38037
+    },
+    "ours-scan-only": {
+     "ndcg": 0.739554,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      2,
+      2,
+      2,
+      2
+     ],
+     "ms": 798.5,
+     "cents": 1.252
     },
     "ours-pruned": {
      "ndcg": 0.984035,
@@ -3957,7 +5371,7 @@
       3,
       2
      ],
-     "ms": 1250.4,
+     "ms": 2055.7,
      "cents": 1.637
     },
     "ours-full": {
@@ -3970,7 +5384,7 @@
       2,
       2
      ],
-     "ms": 960.0,
+     "ms": 1007.4,
      "cents": 4.631
     }
    }
@@ -3978,7 +5392,7 @@
   {
    "class": "evidence",
    "query": "music venue people say is worth the cover charge",
-   "pool": 10,
+   "pool": 11,
    "systems": {
     "bm25": {
      "ndcg": 1.0,
@@ -3990,7 +5404,7 @@
       3,
       3
      ],
-     "ms": 98.1,
+     "ms": 89.7,
      "cents": 0.0
     },
     "dense": {
@@ -4003,7 +5417,7 @@
       3,
       3
      ],
-     "ms": 229.9,
+     "ms": 232.8,
      "cents": 0.0004
     },
     "hybrid": {
@@ -4016,7 +5430,7 @@
       3,
       2
      ],
-     "ms": 213.6,
+     "ms": 222.7,
      "cents": 0.0004
     },
     "hybrid+rerank": {
@@ -4032,6 +5446,32 @@
      "ms": 619.6,
      "cents": 0.06357
     },
+    "hybrid+verify": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 912.0,
+     "cents": 0.7914
+    },
+    "ours-scan-only": {
+     "ndcg": 0.887539,
+     "p_at_k": 0.8,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      1
+     ],
+     "ms": 696.3,
+     "cents": 0.683
+    },
     "ours-pruned": {
      "ndcg": 1.0,
      "p_at_k": 1.0,
@@ -4042,7 +5482,7 @@
       3,
       3
      ],
-     "ms": 1072.1,
+     "ms": 1038.5,
      "cents": 1.396
     },
     "ours-full": {
@@ -4055,7 +5495,7 @@
       3,
       3
      ],
-     "ms": 1094.0,
+     "ms": 1468.6,
      "cents": 4.977
     }
    }
@@ -4063,7 +5503,7 @@
   {
    "class": "evidence",
    "query": "where reviewers complain about the wait but say the food is worth it",
-   "pool": 19,
+   "pool": 21,
    "systems": {
     "bm25": {
      "ndcg": 0.874799,
@@ -4075,7 +5515,7 @@
       1,
       3
      ],
-     "ms": 150.2,
+     "ms": 144.9,
      "cents": 0.0
     },
     "dense": {
@@ -4088,7 +5528,7 @@
       0,
       3
      ],
-     "ms": 246.8,
+     "ms": 208.6,
      "cents": 0.0005
     },
     "hybrid": {
@@ -4101,7 +5541,7 @@
       3,
       1
      ],
-     "ms": 236.9,
+     "ms": 226.5,
      "cents": 0.0005
     },
     "hybrid+rerank": {
@@ -4114,8 +5554,34 @@
       3,
       3
      ],
-     "ms": 527.0,
+     "ms": 614.0,
      "cents": 0.06197
+    },
+    "hybrid+verify": {
+     "ndcg": 1.0,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "ms": 886.9,
+     "cents": 0.6345
+    },
+    "ours-scan-only": {
+     "ndcg": 0.903097,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      2,
+      3,
+      3
+     ],
+     "ms": 696.4,
+     "cents": 1.832
     },
     "ours-pruned": {
      "ndcg": 1.0,
@@ -4127,7 +5593,7 @@
       3,
       3
      ],
-     "ms": 1177.0,
+     "ms": 1224.1,
      "cents": 2.397
     },
     "ours-full": {
@@ -4140,7 +5606,7 @@
       3,
       3
      ],
-     "ms": 992.8,
+     "ms": 1130.0,
      "cents": 4.839
     }
    }
@@ -4148,7 +5614,7 @@
   {
    "class": "evidence",
    "query": "most recommended first meal for a first-time visitor",
-   "pool": 18,
+   "pool": 20,
    "systems": {
     "bm25": {
      "ndcg": 0.592208,
@@ -4160,7 +5626,7 @@
       3,
       3
      ],
-     "ms": 150.1,
+     "ms": 118.5,
      "cents": 0.0
     },
     "dense": {
@@ -4173,7 +5639,7 @@
       2,
       2
      ],
-     "ms": 232.4,
+     "ms": 372.7,
      "cents": 0.00042
     },
     "hybrid": {
@@ -4186,7 +5652,7 @@
       3,
       3
      ],
-     "ms": 206.7,
+     "ms": 233.1,
      "cents": 0.00042
     },
     "hybrid+rerank": {
@@ -4199,8 +5665,34 @@
       3,
       2
      ],
-     "ms": 543.2,
+     "ms": 577.9,
      "cents": 0.06234
+    },
+    "hybrid+verify": {
+     "ndcg": 0.916532,
+     "p_at_k": 1.0,
+     "grades": [
+      3,
+      3,
+      3,
+      2,
+      3
+     ],
+     "ms": 979.0,
+     "cents": 0.58042
+    },
+    "ours-scan-only": {
+     "ndcg": 0.647752,
+     "p_at_k": 1.0,
+     "grades": [
+      2,
+      3,
+      3,
+      2,
+      2
+     ],
+     "ms": 680.3,
+     "cents": 1.433
     },
     "ours-pruned": {
      "ndcg": 0.925026,
@@ -4212,23 +5704,64 @@
       3,
       2
      ],
-     "ms": 1049.9,
-     "cents": 1.997
+     "ms": 1072.8,
+     "cents": 1.996
     },
     "ours-full": {
-     "ndcg": 0.794255,
+     "ndcg": 0.780819,
      "p_at_k": 1.0,
      "grades": [
       3,
       2,
-      3,
       2,
+      3,
       3
      ],
-     "ms": 1046.0,
+     "ms": 1115.1,
      "cents": 4.83
     }
    }
   }
- ]
+ ],
+ "ablation": {
+  "verification": {
+   "weights": {
+    "ours-pruned": 0.5,
+    "hybrid+verify": 0.5,
+    "ours-scan-only": -0.5,
+    "hybrid+rerank": -0.5
+   },
+   "mean": 0.117344,
+   "ci95": [
+    0.084768,
+    0.152125
+   ]
+  },
+  "candidates": {
+   "weights": {
+    "ours-pruned": 0.5,
+    "ours-scan-only": 0.5,
+    "hybrid+verify": -0.5,
+    "hybrid+rerank": -0.5
+   },
+   "mean": -0.009519,
+   "ci95": [
+    -0.048326,
+    0.02948
+   ]
+  },
+  "interaction": {
+   "weights": {
+    "ours-pruned": 1.0,
+    "hybrid+rerank": 1.0,
+    "ours-scan-only": -1.0,
+    "hybrid+verify": -1.0
+   },
+   "mean": 0.007698,
+   "ci95": [
+    -0.042507,
+    0.059602
+   ]
+  }
+ }
 }

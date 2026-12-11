@@ -12,8 +12,8 @@ First city: New Orleans, from the Yelp Open Dataset. 3,685 places, 536,442 revie
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the corpus is compiled, every step of the query
   path with its prompts and constants, scoring, latency and cost, the event protocol, the demo.
-- [docs/RESEARCH.md](docs/RESEARCH.md): the benchmark. Method, results, where it lost, and what
-  the results do and do not support.
+- [docs/RESEARCH.md](docs/RESEARCH.md): the benchmark. Method, results, an ablation of where the
+  gain comes from, where it lost, and what the results do and do not support.
 - [results/](results): per-request scores, timings and costs.
 
 ## How it works
@@ -44,22 +44,35 @@ returned what. Run on 11 December 2026.
 
 | System | nDCG@5 | Median time | Cost per request |
 |---|---|---|---|
-| BM25 over reviews | 0.61 | 102 ms | 0 |
-| Dense (one embedding per place) | 0.63 | 243 ms | about 0 |
-| Hybrid (rank fusion) | 0.63 | 241 ms | about 0 |
-| Hybrid, top 48 reranked by the decision model | 0.79 | 525 ms | 0.06 cents |
-| **Ask a city, table of contents first** | **0.90** | 1,185 ms | 1.64 cents |
-| Ask a city, every card | 0.87 | 1,114 ms | 4.86 cents |
+| BM25 over reviews | 0.603 | 94 ms | 0 |
+| Dense (one embedding per place) | 0.627 | 266 ms | about 0 |
+| Hybrid (rank fusion) | 0.630 | 236 ms | about 0 |
+| Hybrid, top 48 reranked by the decision model | 0.787 | 549 ms | 0.06 cents |
+| Hybrid top 48, then this project's verification step | 0.901 | 900 ms | 0.63 cents |
+| Ask a city, stopped before verification | 0.774 | 724 ms | 1.04 cents |
+| **Ask a city, table of contents first** | **0.895** | 1,070 ms | 1.64 cents |
+| Ask a city, every card | 0.880 | 1,101 ms | 4.86 cents |
 
-Against hybrid with reranking, the difference is +0.10 nDCG@5 (95% interval +0.05 to +0.16):
-better on 26 requests, level on 9, worse on 5. The gap is largest on requests with several
+Against hybrid with reranking, the difference is +0.108 nDCG@5 (95% interval +0.058 to +0.160):
+better on 27 requests, level on 8, worse on 5. The gap is largest on requests with several
 constraints, an exclusion ("not touristy") or a question about what reviewers say.
 
-It is also about twice as slow and 26 times as expensive per request as that baseline. And the
-benchmark is small and has real weaknesses: one run, requests written by the author, a judge from
-the same vendor that reads the same compiled evidence the system reads, and no test that
-separates "no vector index" from "verify against the reviews". [docs/RESEARCH.md](docs/RESEARCH.md)
-sets these out.
+The two rows in the middle are an ablation, and they say where that gap comes from. It comes from
+verifying candidates against the reviews, not from leaving out the vector index:
+
+- Verification is worth +0.117 nDCG@5 (interval +0.085 to +0.152), whichever way the candidates
+  were found.
+- Where the candidates come from makes no measurable difference: -0.010 for the table of contents
+  against a hybrid search (interval -0.048 to +0.029).
+- So a hybrid search followed by the same verification step matches Ask a city (0.901 against
+  0.895) at 38% of the cost and about 170 ms sooner. On this benchmark that is the better system.
+  Without verification, the table of contents does no better than the reranked hybrid search.
+
+Ask a city is also about twice as slow and 26 times as expensive per request as the reranked
+baseline. And the benchmark is small and has real weaknesses: the ablation systems were run once,
+the requests were written by the author, and the judge comes from the same vendor and reads the
+same compiled evidence that verification reads, which is the weakness that bears most on the
+verification result. [docs/RESEARCH.md](docs/RESEARCH.md) sets these out.
 
 ## Run it
 
@@ -123,7 +136,7 @@ working on the interface and is labelled as simulated; its answers mean nothing.
 uv run python -m bench.run --per-class 3
 ```
 
-All 40. About $5 including the judge, plus about $0.60 the first time to embed the places for the dense baseline:
+All 40, eight systems. About $6 including the judge, plus about $0.60 the first time to embed the places for the dense baseline:
 
 ```bash
 uv run python -m bench.run
@@ -163,7 +176,7 @@ askcity/engine.py    the query path, as an async generator of events
 askcity/server.py    FastAPI: the event stream, place layout, replay, photos, static files
 askcity/config.py    settings from .env
 web/                 the demo: one HTML file, one stylesheet, one script, no build step
-bench/run.py         benchmark: four baselines, two modes of ours, a blind judge
+bench/run.py         benchmark: four baselines, two modes of ours, two ablations, a blind judge
 bench/export.py      raw run to the summary in results/
 bench/queries.json   the 40 requests
 bench/ask.py         one request with a printed trace
@@ -175,8 +188,10 @@ docs/                architecture and research notes
 ## Not built yet
 
 - A model-compiled corpus. Topics are keyword matches and sentiment is the star rating.
-- The test that separates the two changes this design makes: hybrid candidates followed by the
-  same verification step.
+- The cheaper path the benchmark found. Hybrid candidates followed by verification exists only as
+  a benchmark system (`hybrid+verify`); the demo and the server still read the table of contents.
+- The rest of the ablation: other numbers of hybrid candidates than 48, and verification taken
+  apart into its steps.
 - A second judge and human grades.
 - Any city other than New Orleans, and any corpus larger than 3,685 places.
 
