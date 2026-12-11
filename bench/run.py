@@ -8,8 +8,13 @@ Systems
   dense           gemini-embedding-2 over each place's compiled card + dossier, exact cosine search
   hybrid          reciprocal-rank fusion of bm25 and dense
   hybrid+rerank   hybrid top 48 reranked by gemini-decision-1 reading the place cards
+  hybrid+verify   hybrid top 48 given to the engine as candidates: card scan, shortlist, verification, head-to-head
+  ours-scan-only  the engine, following the table of contents, ranked by scan probability with no verification
   ours-pruned     the engine, following the table of contents
   ours-full       the engine, judging every place
+
+hybrid+verify and ours-scan-only are ablations. With hybrid+rerank and ours-pruned they form a two-by-two:
+candidates from a hybrid search or from the table of contents, ranked by the card scan alone or verified.
 
 Each system returns five places. Per query, the union is graded 0-3 by GEN_MODEL, which is never
 told which system returned what. Grades are cached, so a re-run only pays for new pairs.
@@ -36,9 +41,10 @@ K = 5
 EMB_MODEL, EMB_DIM, PRICE_EMB = "gemini-embedding-2", 768, 0.20
 CACHE = ROOT / "data" / "bench"
 RUNS = ROOT / "bench" / "runs"
-SYSTEMS = ["bm25", "dense", "hybrid", "hybrid+rerank", "ours-pruned", "ours-full"]
+SYSTEMS = ["bm25", "dense", "hybrid", "hybrid+rerank", "hybrid+verify", "ours-scan-only", "ours-pruned", "ours-full"]
+CANDIDATES = 48  # how many hybrid results the reranker and the verification ablation start from
 TPM_BUDGET = 2_000_000  # the Tier 1 cap on gemini-decision-1 is 3M input tokens a minute
-EXPECT = {"hybrid+rerank": 15_000, "ours-pruned": 280_000, "ours-full": 540_000}
+EXPECT = {"hybrid+rerank": 15_000, "hybrid+verify": 90_000, "ours-scan-only": 210_000, "ours-pruned": 280_000, "ours-full": 540_000}
 JUDGE_SYSTEM = (
     "You grade how well places in New Orleans answer a request, using only the evidence shown for each place. "
     "3 = excellent: the evidence clearly supports every part of the request. 2 = good: supports the main parts, small gaps. "
@@ -144,7 +150,7 @@ class Bench:
     async def rerank(self, q: str) -> tuple[list[str], float, float]:
         t = time.perf_counter()
         cands, _, usd = await self.hybrid(q)
-        cands = cands[:48]
+        cands = cands[:CANDIDATES]
 
         async def one(batch: list[str]):
             body = f"REQUEST: {q}\n\nPLACES IN {self.eng.s.metro.upper()}:\n" + "\n".join(f"[{i}] {self.eng.places[b].card}" for i, b in enumerate(batch))
@@ -156,9 +162,15 @@ class Bench:
         usd += sum(tok for _, tok in res) * PRICE_DECISION_IN / 1e6
         return sorted(p, key=p.get, reverse=True), (time.perf_counter() - t) * 1000, usd
 
-    async def ours(self, q: str, mode: str) -> tuple[list[str], float, float]:
+    async def verify(self, q: str) -> tuple[list[str], float, float]:
+        """The reranker's candidates, then the engine from the card scan on. The clock runs through both."""
+        cands, ms, usd = await self.hybrid(q)
+        order, engine_ms, engine_usd = await self.ours(q, candidates=cands[:CANDIDATES])
+        return order, ms + engine_ms, usd + engine_usd
+
+    async def ours(self, q: str, mode: str = "pruned", **options) -> tuple[list[str], float, float]:
         order, ms, usd = [], 0.0, 0.0
-        async for ev in self.eng.ask(q, mode, write=False):
+        async for ev in self.eng.ask(q, mode, write=False, **options):
             if ev["type"] == "result":
                 ms, usd = ev["t"], ev["meter"]["usd_decisions"]
             elif ev["type"] == "done":
@@ -183,6 +195,10 @@ class Bench:
             return await self.hybrid(q)
         if system == "hybrid+rerank":
             return await self.rerank(q)
+        if system == "hybrid+verify":
+            return await self.verify(q)
+        if system == "ours-scan-only":
+            return await self.ours(q, "pruned", scan_only=True)
         return await self.ours(q, "pruned" if system == "ours-pruned" else "full")
 
     # ---- judging -----------------------------------------------------------

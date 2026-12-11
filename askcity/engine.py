@@ -15,6 +15,12 @@ many typed questions about a shared input and returns probabilities instead of t
 mode="pruned" follows the table of contents; mode="full" skips it and scans the whole city.
 `ask()` is an async generator of plain-dict events: the server forwards them as SSE and the
 benchmark records them. With DECIDER=simulated no model is called and every event says so.
+
+Two options exist for the benchmark's ablations and are off by default:
+  candidates=[ids]  the cards to scan are given by the caller (say, a vector search), so the
+                    table of contents and the section scan are skipped; the rest is unchanged
+  scan_only=True    stop after the scan and rank by scan probability: no topics call, no
+                    verification, no head-to-head
 """
 from __future__ import annotations
 
@@ -38,6 +44,7 @@ RESCUE = 48  # full-text hits outside the opened sections that are judged anyway
 SCAN_BATCH = 16  # cards per scan call when following the table of contents: small calls return sooner
 TOC_CALLS = 4  # the table of contents is read by this many parallel calls
 FINALISTS = 8
+GIVEN = -2  # `shard` of the scan events when the caller supplied the candidates (-1 is the lexical rescue batch)
 
 SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
 WORD = re.compile(r"[a-z]{4,}")
@@ -293,9 +300,19 @@ class Engine:
 
     # ---- the query path ----------------------------------------------------
 
-    async def ask(self, query: str, mode: str = "pruned", write: bool = True) -> AsyncIterator[dict]:
+    async def ask(
+        self, query: str, mode: str = "pruned", write: bool = True, *,
+        candidates: list[str] | None = None, scan_only: bool = False,
+    ) -> AsyncIterator[dict]:
+        """`candidates`: scan these places' cards instead of choosing sections (`mode` is then ignored and
+        reported as "candidates"). `scan_only`: end after the scan with places ranked by scan probability."""
         s = self.s
         mode = "full" if mode == "full" else "pruned"
+        given: list[Place] | None = None
+        if candidates is not None:
+            mode = "candidates"
+            given = [self.places[b] for b in dict.fromkeys(candidates) if b in self.places]
+        options = ({"candidates": len(given)} if given is not None else {}) | ({"scan_only": True} if scan_only else {})
         t0 = time.perf_counter()
         meter = Meter()
         timings: dict[str, float] = {}
@@ -310,8 +327,11 @@ class Engine:
         yield ev(
             "start", query=query, mode=mode, places=len(self.places), sections=len(self.shards), reviews=self.n_reviews,
             simulated=self.simulated, sim_reason=self.sim_reason if self.simulated else None,
-            decision_model=s.decision_model, gen_model=s.gen_model,
+            decision_model=s.decision_model, gen_model=s.gen_model, **options,
         )
+        if given is not None and not given:
+            yield ev("error", message="none of the candidate ids is a known place")
+            return
         grep_task = loop.run_in_executor(None, self._grep, query)
         lex: dict[str, float] = {}
         top_reviews: dict[str, list[str]] = {}
@@ -343,12 +363,15 @@ class Engine:
 
             keys = sorted(self.shards)
             size = math.ceil(len(keys) / TOC_CALLS)
-            calls = [topics()] + ([contents(keys[i : i + size]) for i in range(0, len(keys), size)] if mode == "pruned" else [])
+            n_topics = 0 if scan_only else 1  # topics only feed verification, which scan_only never reaches
+            calls = ([topics()] if n_topics else []) + ([contents(keys[i : i + size]) for i in range(0, len(keys), size)] if mode == "pruned" else [])
             ds = await asyncio.gather(*calls)
-            probs = sorted(((ds[0].p(f"a_{a.id}"), a) for a in ASPECTS), key=lambda x: -x[0])
+            probs = sorted(((ds[0].p(f"a_{a.id}"), a) for a in ASPECTS), key=lambda x: -x[0]) if n_topics else []
             picked = [a for pr, a in probs if pr >= 0.5][:5] or [a for _, a in probs[:3]]
-            sec_p = {int(k[1:]): float(v["noul"]) for d in ds[1:] for k, v in d.answers.items()}
+            sec_p = {int(k[1:]): float(v["noul"]) for d in ds[n_topics:] for k, v in d.answers.items()}
             return picked, probs, sec_p, list(ds)
+
+        scan_raw: dict[str, float] = {}  # unrounded scan probabilities, so a scan_only ranking has few ties
 
         async def scan(key: int, places: list[Place]) -> dict:
             body = f"REQUEST: {query}\n\nPLACES IN {s.metro.upper()}:\n" + "\n".join(f"[{i}] {p.card}" for i, p in enumerate(places))
@@ -359,6 +382,9 @@ class Engine:
             except Exception as e:
                 return ev("scan", shard=key, error=f"{type(e).__name__}: {_short(str(e))}", scores=[])
             meter.add(d)
+            for i, p in enumerate(places):
+                if f"p{i}" in d.answers:
+                    scan_raw[p.id] = max(d.p(f"p{i}"), scan_raw.get(p.id, 0.0))
             return ev("scan", shard=key, ms=round(d.ms), hedged=d.hedged,
                       scores=[[p.id, round(d.p(f"p{i}"), 3)] for i, p in enumerate(places) if f"p{i}" in d.answers])
 
@@ -366,7 +392,7 @@ class Engine:
             for d in ds:
                 meter.add(d)
             timings["plan_ms"] = now()
-            return ev("route", ms=round(max(d.ms for d in ds)), picked=[a.id for a in picked],
+            return ev("route", ms=round(max((d.ms for d in ds), default=0.0)), picked=[a.id for a in picked],
                       aspects=[{"id": a.id, "label": a.label, "p": round(pr, 3)} for pr, a in probs])
 
         batches: dict[int, list[Place]] = {}
@@ -391,6 +417,8 @@ class Engine:
             yield ev("toc", opened=opened, rescue=[p.id for p in rescue],
                      sections=[[k, round(sec_p[k], 3)] for k in by_p],
                      places_opened=sum(len(v) for v in batches.values()))
+        elif given is not None:
+            batches = {GIVEN: given}
         else:
             batches = dict(self.shards)
 
@@ -398,7 +426,7 @@ class Engine:
         scan_p: dict[str, float] = {}
         failed = 0
         last_error = None
-        per = SCAN_BATCH if mode == "pruned" else s.scan_shard_size
+        per = s.scan_shard_size if mode == "full" else SCAN_BATCH
         tasks = [asyncio.create_task(scan(k, v[i : i + per])) for k, v in batches.items() for i in range(0, len(v), per)]
         route_sent = mode == "pruned"
         for fut in asyncio.as_completed(tasks):
@@ -424,6 +452,21 @@ class Engine:
                 yield ev("error", message=f"routing call failed: {type(e).__name__}: {_short(str(e))}")
                 return
             yield route_event(probs, aspects, ds)
+        if scan_only:  # the ablation exit: what the scan alone would return
+            order = sorted(scan_p, key=lambda b: (scan_raw.get(b, 0.0), scan_p[b]), reverse=True)[:FINALISTS]
+            usd = 0.0 if self.simulated else round(meter.decision_tokens * PRICE_DECISION_IN / 1e6, 5)
+            counts = {"decision_calls": meter.decision_calls, "questions": meter.questions, "decision_tokens": meter.decision_tokens,
+                      "places_judged": len(scan_p), "usd_decisions": usd}
+            timings["final_ms"] = now()
+            yield ev("result", aspects=[], meter=counts, places=[
+                {**self.places[b].public(), "rank": rank + 1, "scan": round(scan_p[b], 3), "section": self.sections[self.places[b].shard].label}
+                for rank, b in enumerate(order[: s.final_top_k])
+            ])
+            timings["total_ms"] = now()
+            yield ev("done", timings=timings, simulated=self.simulated, mode=mode, scan_only=True, ranking=order,
+                     meter={**counts, "hedges": meter.hedges, "retries": meter.retries, "gen_in": 0, "gen_out": 0,
+                            "gen_thought": 0, "usd_answer": 0.0, "usd": usd})
+            return
         if not lex and not self.simulated:
             lex, top_reviews = await grep_task
 

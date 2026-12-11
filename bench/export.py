@@ -22,6 +22,23 @@ from askcity.config import ROOT
 RUNS = ROOT / "bench" / "runs"
 OUT = ROOT / "results"
 BOOT, SEED, TIE = 10_000, 7, 0.02  # bootstrap resamples; a query counts as level when nDCG differs by no more than TIE
+BASELINES = ["bm25", "dense", "hybrid", "hybrid+rerank"]
+# The ablation is a two-by-two: candidates from the hybrid search or from the table of contents,
+# ranked by the card scan alone or verified against the dossier.
+#                      scan alone        verified
+#   hybrid top 48      hybrid+rerank     hybrid+verify
+#   table of contents  ours-scan-only    ours-pruned
+ABLATION = [
+    ("ours-pruned", "hybrid+verify"),     # both verified: only the source of candidates differs
+    ("ours-scan-only", "hybrid+rerank"),  # neither verified: only the source of candidates differs
+    ("ours-pruned", "ours-scan-only"),    # table-of-contents candidates: verification added
+    ("hybrid+verify", "hybrid+rerank"),   # hybrid candidates: verification added
+]
+EFFECTS = {  # contrasts over the four cells, as weights on each system's nDCG
+    "verification": {"ours-pruned": 0.5, "hybrid+verify": 0.5, "ours-scan-only": -0.5, "hybrid+rerank": -0.5},
+    "candidates": {"ours-pruned": 0.5, "ours-scan-only": 0.5, "hybrid+verify": -0.5, "hybrid+rerank": -0.5},
+    "interaction": {"ours-pruned": 1.0, "hybrid+rerank": 1.0, "ours-scan-only": -1.0, "hybrid+verify": -1.0},
+}
 
 
 def paired(rows: list[dict], a: str, b: str, rng: random.Random) -> dict:
@@ -36,6 +53,13 @@ def paired(rows: list[dict], a: str, b: str, rng: random.Random) -> dict:
         "ci95": [round(means[int(0.025 * BOOT)], 6), round(means[int(0.975 * BOOT)], 6)],
         "wins": wins, "level": len(d) - n, "losses": losses, "sign_test_p": float(f"{min(1.0, 2 * tail):.2g}"),
     }
+
+
+def contrast(rows: list[dict], weights: dict[str, float], rng: random.Random) -> dict:
+    """A weighted sum of systems' nDCG per query, averaged, with the same bootstrap interval as `paired`."""
+    d = [sum(w * r["systems"][s]["ndcg"] for s, w in weights.items()) for r in rows]
+    means = sorted(statistics.mean(rng.choices(d, k=len(d))) for _ in range(BOOT))
+    return {"weights": weights, "mean": round(statistics.mean(d), 6), "ci95": [round(means[int(0.025 * BOOT)], 6), round(means[int(0.975 * BOOT)], 6)]}
 
 
 def summary(rows: list[dict], systems: list[str]) -> dict:
@@ -65,10 +89,9 @@ def main() -> None:
     stamp = src.stem.split("-")[1]
     date = f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]}"
     rng = random.Random(SEED)
-    ours = [s for s in systems if s.startswith("ours")]
-    pairs = [(a, b) for a in ours for b in systems if not b.startswith("ours")]
-    if len(ours) == 2:
-        pairs.append((ours[0], ours[1]))
+    pairs = [(a, b) for a in ("ours-pruned", "ours-full") for b in BASELINES] + [("ours-pruned", "ours-full")] + ABLATION
+    pairs = [(a, b) for a, b in pairs if a in systems and b in systems]
+    by_class = [(a, b) for a, b in pairs if b == "hybrid+rerank" or (a, b) in ABLATION]
     classes = list(dict.fromkeys(r["class"] for r in rows))
     doc = {
         "run": src.name, "date": date, "k": raw["k"], "queries": len(rows), "systems": systems,
@@ -77,7 +100,7 @@ def main() -> None:
         "overall": summary(rows, systems),
         "by_class": {c: summary([r for r in rows if r["class"] == c], systems) for c in classes},
         "paired": [paired(rows, a, b, rng) for a, b in pairs],
-        "paired_by_class": {c: [paired([r for r in rows if r["class"] == c], a, b, rng) for a, b in pairs if b == "hybrid+rerank"] for c in classes},
+        "paired_by_class": {c: [paired([r for r in rows if r["class"] == c], a, b, rng) for a, b in by_class] for c in classes},
         "per_query": [
             {"class": r["class"], "query": r["query"], "pool": r["pool"],
              "systems": {s: {"ndcg": round(v["ndcg"], 6), "p_at_k": v["p_at_k"], "grades": v["grades"], "ms": v["ms"], "cents": round(100 * v["usd"], 6)}
@@ -85,6 +108,8 @@ def main() -> None:
             for r in rows
         ],
     }
+    if all(s in systems for pair in ABLATION for s in pair):
+        doc["ablation"] = {name: contrast(rows, w, rng) for name, w in EFFECTS.items()}
     OUT.mkdir(exist_ok=True)
     (OUT / f"benchmark-{date}.json").write_text(json.dumps(doc, indent=1) + "\n")
     with (OUT / f"benchmark-{date}.csv").open("w", newline="") as f:
@@ -103,6 +128,8 @@ def main() -> None:
     for c, ps in doc["paired_by_class"].items():
         for p in ps:
             print(f"  [{c}] {p['a']} - {p['b']} {p['mean_diff']:+.3f}  95% [{p['ci95'][0]:+.3f}, {p['ci95'][1]:+.3f}]  {p['wins']}/{p['level']}/{p['losses']}")
+    for name, e in doc.get("ablation", {}).items():
+        print(f"  ablation, {name:<12} {e['mean']:+.3f}  95% [{e['ci95'][0]:+.3f}, {e['ci95'][1]:+.3f}]")
     print(f"wrote results/benchmark-{date}.json and .csv")
 
 

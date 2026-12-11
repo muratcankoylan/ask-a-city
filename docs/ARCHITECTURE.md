@@ -23,7 +23,7 @@ Words used here and their names in the code:
 ## Overview
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph Offline["Compile once: askcity/ingest.py, no model calls"]
     Y["Yelp JSON files"] --> D[("DuckDB")]
     D --> L["topic ledger<br/>regex per topic"]
@@ -216,6 +216,15 @@ count as input.
 `Engine.ask(query, mode, write)` in [`askcity/engine.py`](../askcity/engine.py) is an async
 generator. It yields one event per completed call, so the caller sees the work as it happens.
 
+Two keyword options exist for the benchmark's ablations
+([RESEARCH.md](RESEARCH.md#where-the-gain-comes-from)). Neither is used by the demo or the server,
+and with both left off the path and its events are as described here.
+
+| Option | Effect |
+|---|---|
+| `candidates=[place ids]` | The caller supplies the places to consider. The contents calls and the section scan are skipped; those places' cards are scanned 16 per call with the usual question, and the shortlist, verification, head-to-head and final score follow unchanged |
+| `scan_only=True` | The path ends when the scan does. Places are ranked by scan probability; there is no topics call, no verification and no head-to-head |
+
 ```mermaid
 flowchart TD
   Q["request"] --> G["full-text search<br/>in a thread"]
@@ -391,8 +400,9 @@ Medians over the saved interactive runs, milliseconds from the start of the requ
 | Range of ranked-result time | 1,155 to 1,869 | 979 to 1,652 |
 | First word of the written answer | 6,741 | 6,154 |
 
-The benchmark measured the same path over 40 queries: median 1,185 ms and 95th percentile 1,724 ms
-contents first, 1,114 ms and 1,873 ms whole city.
+The benchmark measured the same path over 40 queries: median 1,070 ms and 95th percentile 2,056 ms
+contents first, 1,101 ms and 1,774 ms whole city. An earlier run the same day gave 1,185 and 1,724
+ms contents first, 1,114 and 1,873 ms whole city.
 
 The written answer is the slow part. Its first word arrived 1.0 to 8.4 seconds after the ranking
 (median about 5 seconds), because the model spends up to about 1,900 thinking tokens (median about 1,000) before
@@ -409,9 +419,12 @@ writing about 100. The ranking and evidence are on screen before it starts.
 | Decision cost, benchmark mean | 1.64 cents | 4.86 cents |
 | Written answer | about 1 cent | about 1 cent |
 
-By subtraction between the two modes, scanning costs about 100 tokens per place (card plus its
-question), and planning, verification and the head-to-head together cost roughly 90,000 tokens per
-request. That split is an estimate; per-stage token counts are not recorded.
+Per-stage token counts are not recorded, but the benchmark's scan-only ablation gives the main
+split. Contents first stopped after the scan cost about 104,000 tokens a request, against about
+164,000 for the full path. So the topics call, verification and the head-to-head together cost
+about 59,000 tokens (31,000 to 77,000 across the 40 requests), and the contents calls and the scan
+the rest. Taking the same 59,000 off whole-city mode leaves about 116 tokens per place scanned
+there (card, question and a share of the call's header).
 
 The Tier 1 limit on `gemini-decision-1` was 3 million input tokens a minute. At the benchmark's
 mean spend that is about 18 contents-first requests or 6 whole-city requests a minute before calls
@@ -441,6 +454,11 @@ nothing larger.
 
 In whole-city mode `route` arrives among the `scan` events, because the topics call runs alongside
 the scan.
+
+With `candidates`, `start` and `done` report `mode` as `candidates`, `start` carries the number of
+candidates, there is no `toc` event and the `scan` events have `shard` -2. With `scan_only`,
+`start` and `done` carry `scan_only: true`, `route` lists no topics, and the stream ends after the
+scan with a `result` whose places carry only their card facts, section and scan score, then `done`.
 
 ## Server
 
@@ -516,6 +534,11 @@ contenders.
   Having the decision model tag each review by topic and by what it says about that topic would
   fix the known errors in the ledger. It is a one-time batch over 536,442 reviews and has not been
   costed or run.
+- **Hybrid candidates into verification.** The benchmark's ablation found that verifying the top
+  48 results of a vector plus keyword search matches this path's quality at 38% of its cost
+  ([RESEARCH.md](RESEARCH.md#where-the-gain-comes-from)). That path exists only as a benchmark
+  system, through `Engine.ask(candidates=...)`. The server and the demo do not offer it, and no
+  vector index exists outside `bench/`.
 - **Prompt-prefix caching.** Every decision input begins with the request, followed by text that
   is the same for every request (the table of contents, a section's cards). Putting the stable text
   first is what a cached-prefix layout would need. It was not done, and whether the Decisions API
