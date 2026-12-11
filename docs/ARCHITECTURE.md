@@ -23,7 +23,7 @@ Words used here and their names in the code:
 ## Overview
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph Offline["Compile once: askcity/ingest.py, no model calls"]
     Y["Yelp JSON files"] --> D[("DuckDB")]
     D --> L["topic ledger<br/>regex per topic"]
