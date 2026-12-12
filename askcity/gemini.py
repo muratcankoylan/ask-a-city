@@ -1,9 +1,13 @@
-"""Thin async client for the two Google endpoints this project uses.
+"""Thin async client for the model endpoints this project uses.
 
 Decisions API   POST /v1beta/decisions      (gemini-decision-1: typed questions in, probabilities out)
 Interactions    POST /v1beta/interactions   (gemini-4-hydrogen: streamed or structured text)
+System One      POST /client/v4/accounts/{id}/ai/run/@cf/cloudflare/{model}   (clef-2, clef, clef-flash)
 
-Shapes follow aistudio.google.com/docs/decisions-api and /docs/streaming as read on 2026-12-11.
+Google shapes follow aistudio.google.com/docs/decisions-api and /docs/streaming as read on 2026-12-11.
+The System One shape follows developers.cloudflare.com/workers-ai/models/clef-2 as read on 2026-12-12.
+Its answers use the field names the engine already reads (`noul`, `score`, `probabilities`), so only
+the request is translated. Which one answers decisions is set by DECISION_MODEL; text is always Google's.
 """
 from __future__ import annotations
 
@@ -12,6 +16,7 @@ import gzip
 import json
 import random
 import time
+from collections import deque
 from dataclasses import dataclass, field
 from typing import Any, AsyncIterator
 
@@ -20,6 +25,8 @@ import httpx
 from .config import PRICE_DECISION_IN, PRICE_GEN_CACHED, PRICE_GEN_IN, PRICE_GEN_OUT, Settings, settings
 
 API = "https://generativelanguage.googleapis.com/v1beta"
+CLOUDFLARE_API = "https://api.cloudflare.com/client/v4/accounts"
+SYSTEMONE_MAX_QUESTIONS = 64
 RETRYABLE = {408, 429, 500, 502, 503, 504}
 
 
@@ -88,6 +95,56 @@ class Meter:
         self.retries += d.attempts - 1
 
 
+class RateWindow:
+    """At most `per_minute` request starts in any 60 seconds. 0 turns the limit off."""
+
+    def __init__(self, per_minute: int):
+        self.n = per_minute
+        self.starts: deque[float] = deque()
+        self._lock = asyncio.Lock()
+
+    async def _room(self, k: int) -> None:
+        k = min(k, self.n)
+        while True:
+            now = time.monotonic()
+            while self.starts and now - self.starts[0] >= 60:
+                self.starts.popleft()
+            if len(self.starts) + k <= self.n:
+                return
+            await asyncio.sleep(max(self.starts[0] + 60 - now, 0.01))
+
+    async def take(self) -> None:
+        if not self.n:
+            return
+        async with self._lock:
+            await self._room(1)
+            self.starts.append(time.monotonic())
+
+    async def headroom(self, k: int) -> None:
+        """Wait until `k` more requests could start at once. Callers use it so the wait is not timed."""
+        if not self.n or k <= 0:
+            return
+        async with self._lock:
+            await self._room(k)
+
+
+def systemone_body(body: dict) -> dict:
+    """The Google-shaped decision request as a System One request."""
+    questions = {}
+    for key, q in body["questions"].items():
+        q = dict(q)
+        criteria = q.get("criteria")
+        if q["type"] == "noul" and isinstance(criteria, dict):
+            named = {"true": criteria.get("true_description"), "false": criteria.get("false_description")}
+            named = {k: v for k, v in named.items() if v}
+            if named:
+                q["criteria"] = named
+            else:
+                del q["criteria"]
+        questions[key] = q
+    return {"model": body["model"], "state": body["input"], "questions": questions}
+
+
 def noul(instructions: str, true_desc: str | None = None, false_desc: str | None = None) -> dict:
     q: dict[str, Any] = {"type": "noul", "instructions": instructions}
     if true_desc or false_desc:
@@ -116,9 +173,27 @@ class GeminiClient:
             limits=httpx.Limits(max_connections=32, max_keepalive_connections=32, keepalive_expiry=120),
         )
         self._sem = asyncio.Semaphore(self.s.max_concurrency)
+        self._rate = RateWindow(self.s.decision_rpm)
+        self._cf: httpx.AsyncClient | None = None
+        if self.s.decision_provider == "cloudflare":
+            if not (self.s.cloudflare_account_id and self.s.cloudflare_api_token):
+                raise RuntimeError("CLOUDFLARE_ACCOUNT_ID or CLOUDFLARE_API_TOKEN is empty in .env")
+            self._cf = httpx.AsyncClient(
+                http2=True,
+                base_url=f"{CLOUDFLARE_API}/{self.s.cloudflare_account_id}/ai/run/@cf/cloudflare",
+                headers={"authorization": f"Bearer {self.s.cloudflare_api_token}", "content-type": "application/json"},
+                timeout=httpx.Timeout(self.s.request_timeout_ms / 1000, connect=5.0),
+                limits=httpx.Limits(max_connections=32, max_keepalive_connections=32, keepalive_expiry=120),
+            )
 
     async def aclose(self) -> None:
         await self._http.aclose()
+        if self._cf is not None:
+            await self._cf.aclose()
+
+    async def headroom(self, requests: int) -> None:
+        """Wait until this many decision requests fit under the per-minute cap, if there is one."""
+        await self._rate.headroom(requests)
 
     async def warm(self, connections: int = 4) -> None:
         """Open TLS connections ahead of the first query so it does not pay the handshake."""
@@ -132,6 +207,9 @@ class GeminiClient:
     # ---- decisions -------------------------------------------------------
 
     async def _decide_once(self, body: dict) -> tuple[dict, float]:
+        await self._rate.take()
+        if self._cf is not None:
+            return await self._systemone_once(body)
         t0 = time.perf_counter()
         # Card batches compress about 3x, which matters when dozens of requests leave at once.
         r = await self._http.post(
@@ -141,6 +219,18 @@ class GeminiClient:
         if r.status_code != 200:
             raise GeminiError(r.status_code, r.text)
         return r.json(), ms
+
+    async def _systemone_once(self, body: dict) -> tuple[dict, float]:
+        t0 = time.perf_counter()
+        r = await self._cf.post(f"/{body['model']}", json=systemone_body(body))
+        ms = (time.perf_counter() - t0) * 1000
+        if r.status_code != 200:
+            raise GeminiError(r.status_code, r.text)
+        data = r.json()
+        if isinstance(data.get("result"), dict):  # the REST API wraps the model's output in an envelope
+            data = data["result"]
+        usage = data.get("usage") or {}
+        return {"answers": data.get("answers") or {}, "usage": {"total_input_tokens": usage.get("input_tokens") or 0}}, ms
 
     async def _decide_retrying(self, body: dict, max_attempts: int) -> tuple[dict, float, int]:
         last: Exception | None = None
@@ -173,6 +263,8 @@ class GeminiClient:
         HEDGE_AFTER_MS, because with dozens of parallel calls the slowest one sets the latency.
         """
         body = {"model": model or self.s.decision_model, "input": input, "questions": questions}
+        if self._cf is not None and len(questions) > SYSTEMONE_MAX_QUESTIONS:
+            raise ValueError(f"{len(questions)} questions in one call; System One takes {SYSTEMONE_MAX_QUESTIONS}")
         t0 = time.perf_counter()
         async with self._sem:
             first = asyncio.create_task(self._decide_retrying(body, max_attempts))

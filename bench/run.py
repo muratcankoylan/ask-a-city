@@ -7,7 +7,7 @@ Systems
   bm25            DuckDB full-text search over raw reviews, best five reviews per place summed
   dense           gemini-embedding-2 over each place's compiled card + dossier, exact cosine search
   hybrid          reciprocal-rank fusion of bm25 and dense
-  hybrid+rerank   hybrid top 48 reranked by gemini-decision-1 reading the place cards
+  hybrid+rerank   hybrid top 48 reranked by the decision model reading the place cards
   hybrid+verify   hybrid top 48 given to the engine as candidates: card scan, shortlist, verification, head-to-head
   ours-scan-only  the engine, following the table of contents, ranked by scan probability with no verification
   ours-pruned     the engine, following the table of contents
@@ -19,6 +19,12 @@ candidates from a hybrid search or from the table of contents, ranked by the car
 Each system returns five places. Per query, the union is graded 0-3 by GEN_MODEL, which is never
 told which system returned what. Grades are cached, so a re-run only pays for new pairs.
 Latency is time to the final ranked list (no write-up); cost is model spend per query.
+
+The decision model is DECISION_MODEL (gemini-decision-1, or clef-2 / clef-flash on Cloudflare Workers AI).
+To compare a second one on the same grades, run again with it set: grades are cached per place, so
+only places no earlier run returned are judged.
+
+    DECISION_MODEL=clef-flash uv run python -m bench.run --systems hybrid+rerank,hybrid+verify,ours-pruned
 """
 from __future__ import annotations
 
@@ -44,6 +50,8 @@ RUNS = ROOT / "bench" / "runs"
 SYSTEMS = ["bm25", "dense", "hybrid", "hybrid+rerank", "hybrid+verify", "ours-scan-only", "ours-pruned", "ours-full"]
 CANDIDATES = 48  # how many hybrid results the reranker and the verification ablation start from
 TPM_BUDGET = 2_000_000  # the Tier 1 cap on gemini-decision-1 is 3M input tokens a minute
+# Decision requests one run can start at once, for providers that cap requests a minute (DECISION_RPM).
+CALLS = {"hybrid+rerank": 4, "hybrid+verify": 40, "ours-scan-only": 110, "ours-pruned": 140, "ours-full": 130}
 EXPECT = {"hybrid+rerank": 15_000, "hybrid+verify": 90_000, "ours-scan-only": 210_000, "ours-pruned": 280_000, "ours-full": 540_000}
 JUDGE_SYSTEM = (
     "You grade how well places in New Orleans answer a request, using only the evidence shown for each place. "
@@ -119,7 +127,8 @@ class Bench:
 
     async def pace(self, system: str) -> None:
         """Wait until this run fits under the per-minute token cap. Waiting is not counted as latency."""
-        need = EXPECT.get(system, 0)
+        await self.eng.client.headroom(CALLS.get(system, 0))
+        need = EXPECT.get(system, 0) if self.eng.s.decision_provider == "google" else 0
         while need:
             now = time.monotonic()
             self.spent = [(t, n) for t, n in self.spent if now - t < 62]

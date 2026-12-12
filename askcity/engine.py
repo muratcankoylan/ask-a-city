@@ -195,15 +195,20 @@ class Engine:
         if not self.s.use_gemini:
             self.sim_reason = "DECIDER=simulated" if self.s.decider == "simulated" else "GEMINI_API_KEY is empty"
             return
-        self.client = GeminiClient(self.s)
+        who = "Cloudflare" if self.s.decision_provider == "cloudflare" else "Google"
+        try:
+            self.client = GeminiClient(self.s)
+        except RuntimeError as e:  # a key this DECISION_MODEL needs is missing
+            self.sim_reason = str(e).removesuffix(" in .env")
+            return
         try:
             await self.client.warm()
             await self.client.decide("ping", {"ok": noul("This text says ping.")}, hedge=False, max_attempts=1)
             self.simulated = False
         except GeminiError as e:
-            self.sim_reason = f"Google returned HTTP {e.status}: {_short(e.body)}"
+            self.sim_reason = f"{who} returned HTTP {e.status}: {_short(e.body)}"
         except Exception as e:  # network down, malformed key, ...
-            self.sim_reason = f"Gemini unreachable: {type(e).__name__}"
+            self.sim_reason = f"{who} unreachable: {type(e).__name__}"
 
     def health(self) -> dict:
         return {
