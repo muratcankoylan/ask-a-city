@@ -195,7 +195,7 @@ class Engine:
         if not self.s.use_gemini:
             self.sim_reason = "DECIDER=simulated" if self.s.decider == "simulated" else "GEMINI_API_KEY is empty"
             return
-        who = "Cloudflare" if self.s.decision_provider == "cloudflare" else "Google"
+        who = {"cloudflare": "Cloudflare", "selfhost": "The self-hosted model"}.get(self.s.decision_provider, "Google")
         try:
             self.client = GeminiClient(self.s)
         except RuntimeError as e:  # a key this DECISION_MODEL needs is missing

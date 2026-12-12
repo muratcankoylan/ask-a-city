@@ -175,16 +175,26 @@ class GeminiClient:
         self._sem = asyncio.Semaphore(self.s.max_concurrency)
         self._rate = RateWindow(self.s.decision_rpm)
         self._cf: httpx.AsyncClient | None = None
-        if self.s.decision_provider == "cloudflare":
+        provider = self.s.decision_provider
+        if provider == "cloudflare":
             if not (self.s.cloudflare_account_id and self.s.cloudflare_api_token):
                 raise RuntimeError("CLOUDFLARE_ACCOUNT_ID or CLOUDFLARE_API_TOKEN is empty in .env")
+            base = f"{CLOUDFLARE_API}/{self.s.cloudflare_account_id}/ai/run/@cf/cloudflare"
+            token = self.s.cloudflare_api_token
+        elif provider == "selfhost":
+            if not self.s.systemone_token:
+                raise RuntimeError("SYSTEMONE_TOKEN is empty in .env")
+            base, token = self.s.systemone_url, self.s.systemone_token
+        if provider != "google":
             self._cf = httpx.AsyncClient(
-                http2=True,
-                base_url=f"{CLOUDFLARE_API}/{self.s.cloudflare_account_id}/ai/run/@cf/cloudflare",
-                headers={"authorization": f"Bearer {self.s.cloudflare_api_token}", "content-type": "application/json"},
-                timeout=httpx.Timeout(self.s.request_timeout_ms / 1000, connect=5.0),
-                limits=httpx.Limits(max_connections=32, max_keepalive_connections=32, keepalive_expiry=120),
+                http2=provider == "cloudflare",
+                base_url=base,
+                headers={"authorization": f"Bearer {token}", "content-type": "application/json"},
+                timeout=httpx.Timeout(self.s.request_timeout_ms / 1000, connect=10.0),
+                limits=httpx.Limits(max_connections=128, max_keepalive_connections=128, keepalive_expiry=120),
             )
+        # Cloudflare takes the model in the path; a self-hosted server has one route.
+        self._systemone_path = "/v1/systemone" if provider == "selfhost" else None
 
     async def aclose(self) -> None:
         await self._http.aclose()
@@ -222,7 +232,7 @@ class GeminiClient:
 
     async def _systemone_once(self, body: dict) -> tuple[dict, float]:
         t0 = time.perf_counter()
-        r = await self._cf.post(f"/{body['model']}", json=systemone_body(body))
+        r = await self._cf.post(self._systemone_path or f"/{body['model']}", json=systemone_body(body))
         ms = (time.perf_counter() - t0) * 1000
         if r.status_code != 200:
             raise GeminiError(r.status_code, r.text)

@@ -17,7 +17,9 @@ DECISION_PRICES = {"gemini-decision-1": 0.10, "clef-2": 0.24, "clef": 0.24, "cle
 DECISION_MODEL = (os.getenv("DECISION_MODEL") or "gemini-decision-1").strip()
 if DECISION_MODEL not in DECISION_PRICES:
     raise SystemExit(f"DECISION_MODEL={DECISION_MODEL!r} is not one of {sorted(DECISION_PRICES)}")
-PRICE_DECISION_IN = DECISION_PRICES[DECISION_MODEL]  # one decision model per process
+# One decision model per process. DECISION_PRICE overrides the list price, for a self-hosted model
+# whose cost is GPU time: set it to (GPU dollars spent / million input tokens served).
+PRICE_DECISION_IN = float(os.getenv("DECISION_PRICE") or DECISION_PRICES[DECISION_MODEL])
 PRICE_GEN_IN = 1.50
 PRICE_GEN_CACHED = 0.075
 PRICE_GEN_OUT = 7.50  # includes thinking tokens
@@ -37,6 +39,8 @@ class Settings:
     gemini_api_key: str
     cloudflare_account_id: str
     cloudflare_api_token: str
+    systemone_url: str
+    systemone_token: str
     decision_model: str
     decision_rpm: int
     gen_model: str
@@ -58,7 +62,9 @@ class Settings:
     @property
     def decision_provider(self) -> str:
         """Who serves the decision model. The writer and the benchmark judge are always Google's."""
-        return "cloudflare" if self.decision_model.startswith("clef") else "google"
+        if not self.decision_model.startswith("clef"):
+            return "google"
+        return "selfhost" if self.systemone_url else "cloudflare"
 
     @property
     def use_gemini(self) -> bool:
@@ -75,9 +81,15 @@ def settings() -> Settings:
         gemini_api_key=(os.getenv("GEMINI_API_KEY") or "").strip(),
         cloudflare_account_id=(os.getenv("CLOUDFLARE_ACCOUNT_ID") or "").strip(),
         cloudflare_api_token=(os.getenv("CLOUDFLARE_API_TOKEN") or "").strip(),
+        # A self-hosted open model (deploy/modal_clef.py) that answers POST {url}/v1/systemone.
+        systemone_url=(os.getenv("SYSTEMONE_URL") or "").strip().rstrip("/"),
+        systemone_token=(os.getenv("SYSTEMONE_TOKEN") or "").strip(),
         decision_model=DECISION_MODEL,
-        # Requests a minute the decision client may start. 0 = no limit (Google caps tokens, not requests).
-        decision_rpm=_int("DECISION_RPM", 280 if DECISION_MODEL.startswith("clef") else 0),
+        # Requests a minute the decision client may start. 0 = no limit (Google caps tokens, not requests;
+        # a self-hosted model has no cap).
+        decision_rpm=_int(
+            "DECISION_RPM", 280 if DECISION_MODEL.startswith("clef") and not os.getenv("SYSTEMONE_URL") else 0
+        ),
         gen_model=os.getenv("GEN_MODEL") or "gemini-4-hydrogen",
         gen_thinking_level=os.getenv("GEN_THINKING_LEVEL") or "low",
         metro=os.getenv("ASKCITY_METRO") or "New Orleans",
