@@ -63,7 +63,8 @@ verifying candidates against the reviews, not from leaving out the vector index:
 - Verification is worth +0.117 nDCG@5 (interval +0.085 to +0.152), whichever way the candidates
   were found.
 - Where the candidates come from makes no measurable difference: -0.010 for the table of contents
-  against a hybrid search (interval -0.048 to +0.029).
+  against a hybrid search (interval -0.048 to +0.029). This held for Gemini Decision 1 and not for
+  a smaller model; see the next section.
 - So a hybrid search followed by the same verification step matches Ask a city (0.901 against
   0.895) at 38% of the cost and about 170 ms sooner. On this benchmark that is the better system.
   Without verification, the table of contents does no better than the reranked hybrid search.
@@ -73,6 +74,33 @@ baseline. And the benchmark is small and has real weaknesses: the ablation syste
 the requests were written by the author, and the judge comes from the same vendor and reads the
 same compiled evidence that verification reads, which is the weakness that bears most on the
 verification result. [docs/RESEARCH.md](docs/RESEARCH.md) sets these out.
+
+## A second decision model: clef-flash
+
+The same benchmark was run again on 13 December 2026 with Cloudflare's open 9-billion-parameter
+decision model, [clef-flash](https://huggingface.co/Cloudflare/clef-flash), served from rented GPUs
+on Modal ([deploy/modal_clef.py](deploy/modal_clef.py)). Both runs are scored here against one
+shared pool of places, so the nDCG values differ slightly from the table above.
+
+| System | Gemini Decision 1 | clef-flash | Decision tokens per request (clef-flash) |
+|---|---|---|---|
+| Hybrid, top 48 reranked by the decision model | 0.775 | 0.678 | 8,300 |
+| Hybrid top 48, then verification | 0.888 | 0.842 | 72,700 |
+| Ask a city, stopped before verification | 0.765 | 0.609 | 108,900 |
+| Ask a city, table of contents first | 0.883 | 0.759 | 175,500 |
+
+- The smaller model is worse in every system. The loss is smallest where a hybrid search finds the
+  candidates and the model only verifies them (-0.046, interval -0.087 to -0.005) and largest where
+  the model also has to find them from the table of contents (-0.124, interval -0.183 to -0.063).
+- With clef-flash the vector index is no longer optional. Candidates from the table of contents
+  cost 0.079 nDCG@5 against candidates from a hybrid search (interval -0.132 to -0.032). With
+  Gemini Decision 1 that difference was not measurable.
+- Verification still carries the result: +0.163 (interval +0.108 to +0.218).
+- Hosting the model yourself was neither fast nor cheap. One L40S read about 4,400 tokens a second,
+  so a busy GPU works out near 0.9 cents per request for hybrid plus verification and 2.2 cents for
+  contents first, and a request took 10 to 20 seconds on four GPUs. Cloudflare lists the same model
+  at $0.038 per million tokens, which would be about 0.28 and 0.67 cents; that price was not tested
+  here.
 
 ## Run it
 
@@ -178,6 +206,8 @@ askcity/config.py    settings from .env
 web/                 the demo: one HTML file, one stylesheet, one script, no build step
 bench/run.py         benchmark: four baselines, two modes of ours, two ablations, a blind judge
 bench/export.py      raw run to the summary in results/
+bench/compare.py     two runs scored against one pool, for comparing decision models
+deploy/modal_clef.py serves the open clef-flash or clef-2 weights on Modal GPUs
 bench/queries.json   the 40 requests
 bench/ask.py         one request with a printed trace
 bench/smoke.py       shape and latency check of both API endpoints, on synthetic text

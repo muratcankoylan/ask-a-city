@@ -31,7 +31,7 @@ models.* Taken apart:
 
 | Part of the claim | Tested here | What this run shows |
 |---|---|---|
-| Retrieval quality does not need a vector index | Yes, one corpus | The reading pipeline, with no index, scored 0.895. The same verification fed by a hybrid search scored 0.901. No measurable difference: -0.006, interval -0.049 to +0.037 |
+| Retrieval quality does not need a vector index | Yes, one corpus, one decision model | The reading pipeline, with no index, scored 0.895. The same verification fed by a hybrid search scored 0.901. No measurable difference: -0.006, interval -0.049 to +0.037. With the smaller clef-flash it did not hold: -0.087, interval -0.147 to -0.030 |
 | Removing the vector index is what improves quality | Yes, by ablation | No. With verification taken away, the table-of-contents route scored 0.774 against 0.787 for the reranked hybrid search. The gain is verification: +0.117 (interval +0.085 to +0.152) averaged over both ways of finding candidates |
 | It does not need a reranker | Partly | No separate reranking model is used, but scanning cards with a decision model is reranking by another name, and verification is a second, heavier pass of the same kind |
 | Progressive disclosure is enough | Partly | Reading the table of contents first matched reading every card, at a third of the cost. But the level that earns the gain is the last one, the dossier. The levels above it can be replaced by a hybrid search with no measured loss |
@@ -437,6 +437,56 @@ each request's pool, which raises the ideal ordering that nDCG is normalised by.
 
 `hybrid+verify` and scan only were run once.
 
+### A second decision model
+
+On 13 December 2026 four systems were run again with
+[clef-flash](https://huggingface.co/Cloudflare/clef-flash), Cloudflare's open decision model with 9
+billion parameters (Apache-2.0), loaded from its published weights and served from Modal by
+`deploy/modal_clef.py`. Nothing else changed: same corpus, requests, prompts, constants and judge.
+The run is in `results/benchmark-2026-12-13-clef-flash.json`. The whole-city mode was left out.
+
+Each run's nDCG is normalised by its own pool, and this run's pool is smaller (13.2 places a
+request against 19.05), which flatters it. `bench/compare.py` scores both runs against the union of
+their pools, 25.1 places a request, in `results/comparison-2026-12-13.json`:
+
+| System | Gemini Decision 1 | clef-flash | Difference (95% interval) | Better / level / worse |
+|---|---|---|---|---|
+| `hybrid+rerank` | 0.775 | 0.678 | -0.097 (-0.145 to -0.052) | 6 / 12 / 22 |
+| `hybrid+verify` | 0.888 | 0.842 | -0.046 (-0.087 to -0.005) | 8 / 12 / 20 |
+| `ours-scan-only` | 0.765 | 0.609 | -0.156 (-0.228 to -0.088) | 8 / 3 / 29 |
+| `ours-pruned` | 0.883 | 0.759 | -0.124 (-0.183 to -0.063) | 7 / 6 / 27 |
+
+Within the clef-flash run, on its own pool:
+
+- Verification is worth +0.163 nDCG@5 (interval +0.108 to +0.218), more than with the larger model.
+- The source of candidates now matters: -0.079 for the table of contents against the hybrid search
+  (interval -0.132 to -0.032). Contents first is 0.087 below `hybrid+verify` (interval -0.147 to
+  -0.030; better on 8 requests, level on 11, worse on 21).
+- `hybrid+verify` with clef-flash (0.842) is still above `hybrid+rerank` with Gemini Decision 1
+  (0.775) on the shared pool.
+
+The reading: choosing sections and scanning cards asks more of the decision model than checking a
+dossier does, and the smaller model is weaker at it. The claim that a vector index is optional held
+for one decision model and failed for a smaller one.
+
+Speed and cost of hosting it. Decision tokens per request were 8,300 for `hybrid+rerank`, 72,700
+for `hybrid+verify`, 108,900 for scan only and 175,500 for contents first (clef-flash's tokenizer;
+the prompts are the same). A single L40S, measured on four requests, read about 4,400 tokens a
+second, and an H100 about 6,900. At Modal's price of $1.99 an hour for an L40S that is about $0.126
+per million tokens on a GPU that is never idle: 0.9 cents a request for `hybrid+verify` and 2.2
+cents for contents first, both above what Gemini Decision 1 costs through its API. The full run
+used up to four L40S for 35 minutes, at most $4.60 of GPU time, and $0.89 of judging. Median time
+per request on those four GPUs was 9.7 seconds for `hybrid+verify` and 21.0 seconds for contents
+first, because a request's hundred or so calls queue for the same few GPUs. The cost column in the
+results file prices the tokens at Cloudflare's list price for the hosted model, $0.038 per million
+(0.28 and 0.67 cents a request). That service was not called, and neither was its speed measured.
+
+Limits of this comparison: one run; grades for the places only this run returned were added to the
+cache by the same judge on a later day; the serving code batches requests, and batch composition
+changes the numbers slightly, so two passes over the same four requests gave 0.90 and 0.96 for
+contents first; and no prompt or threshold was adjusted for the new model, though all were set with
+Gemini Decision 1.
+
 ## What the results support
 
 - Verifying candidates against review evidence with a decision model improved nDCG@5 by about 0.12
@@ -535,6 +585,15 @@ uv run python -m askcity.ingest              # needs the Yelp files; see the REA
 uv run python -m bench.run --per-class 3     # 12 requests
 uv run python -m bench.run                   # all 40
 uv run python -m bench.export                # writes results/benchmark-<date>.json and .csv
+```
+
+With another decision model (see `deploy/modal_clef.py` for serving clef-flash, and `.env.example`):
+
+```bash
+DECISION_MODEL=clef-flash HEDGE_AFTER_MS=0 REQUEST_TIMEOUT_MS=180000 \
+  uv run python -m bench.run --systems hybrid+rerank,hybrid+verify,ours-scan-only,ours-pruned
+uv run python -m bench.export                # writes results/benchmark-<date>-clef-flash.json
+uv run python -m bench.compare bench/runs/<gemini run>.json bench/runs/<clef run>.json
 ```
 
 This run spent $3.29 on retrieval calls ($0.02 for `hybrid+rerank`, $0.25 `hybrid+verify`, $0.42

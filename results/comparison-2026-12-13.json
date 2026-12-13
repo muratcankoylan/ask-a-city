@@ -1,0 +1,89 @@
+{
+ "runs": [
+  "bench-20261211-030817.json",
+  "bench-20261213-001444.json"
+ ],
+ "decision_models": [
+  "gemini-decision-1",
+  "clef-flash"
+ ],
+ "queries": 40,
+ "k": 5,
+ "pool_size_mean": 25.1,
+ "ndcg": {
+  "clef-flash:hybrid+rerank": 0.6783,
+  "clef-flash:hybrid+verify": 0.8422,
+  "clef-flash:ours-pruned": 0.7591,
+  "clef-flash:ours-scan-only": 0.609,
+  "gemini-decision-1:bm25": 0.5945,
+  "gemini-decision-1:dense": 0.6163,
+  "gemini-decision-1:hybrid": 0.623,
+  "gemini-decision-1:hybrid+rerank": 0.7755,
+  "gemini-decision-1:hybrid+verify": 0.8881,
+  "gemini-decision-1:ours-full": 0.8695,
+  "gemini-decision-1:ours-pruned": 0.8834,
+  "gemini-decision-1:ours-scan-only": 0.7651
+ },
+ "paired": [
+  {
+   "a": "clef-flash:hybrid+rerank",
+   "b": "gemini-decision-1:hybrid+rerank",
+   "mean_diff": -0.0972,
+   "ci95": [
+    -0.1446,
+    -0.0524
+   ],
+   "wins": 6,
+   "level": 12,
+   "losses": 22
+  },
+  {
+   "a": "clef-flash:hybrid+verify",
+   "b": "gemini-decision-1:hybrid+verify",
+   "mean_diff": -0.046,
+   "ci95": [
+    -0.0868,
+    -0.0052
+   ],
+   "wins": 8,
+   "level": 12,
+   "losses": 20
+  },
+  {
+   "a": "clef-flash:ours-scan-only",
+   "b": "gemini-decision-1:ours-scan-only",
+   "mean_diff": -0.156,
+   "ci95": [
+    -0.2275,
+    -0.088
+   ],
+   "wins": 8,
+   "level": 3,
+   "losses": 29
+  },
+  {
+   "a": "clef-flash:ours-pruned",
+   "b": "gemini-decision-1:ours-pruned",
+   "mean_diff": -0.1243,
+   "ci95": [
+    -0.1828,
+    -0.063
+   ],
+   "wins": 7,
+   "level": 6,
+   "losses": 27
+  },
+  {
+   "a": "clef-flash:hybrid+verify",
+   "b": "gemini-decision-1:hybrid+verify",
+   "mean_diff": -0.046,
+   "ci95": [
+    -0.0864,
+    -0.0058
+   ],
+   "wins": 8,
+   "level": 12,
+   "losses": 20
+  }
+ ]
+}

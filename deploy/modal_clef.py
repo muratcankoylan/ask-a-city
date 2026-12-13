@@ -1,38 +1,48 @@
-"""Serve Cloudflare's open decision model clef-2 on a rented Modal GPU.
+"""Serve one of Cloudflare's open decision models on a rented Modal GPU.
 
-The weights are 114 GB, so they need one GPU with more memory than that: an H200 (141 GB) or a B200.
-The server answers the same request the model card documents, POST /v1/systemone, and batches
+    CLEF_MODEL=clef-flash   9B parameters, 19 GB of weights, one L40S (48 GB)      [default]
+    CLEF_MODEL=clef-2       57B parameters, 114 GB of weights, one H200 (141 GB)
+
+The server answers the request the model cards document, POST /v1/systemone, and batches
 requests that arrive together into one forward pass.
 
-    uv run --with modal modal setup                              # once: sign in to Modal
+    uv run --with modal modal setup                                # once: sign in to Modal
     uv run --with modal modal run deploy/modal_clef.py::download   # once: copy the weights to a Modal volume
     uv run --with modal modal deploy deploy/modal_clef.py          # prints the URL for SYSTEMONE_URL
 
-SYSTEMONE_TOKEN in .env is the bearer token the server asks for; any long random string.
+The server asks for a bearer token, kept in the Modal secret "askcity-systemone" as SYSTEMONE_TOKEN
+(any long random string; put the same value in .env):
+    modal secret create askcity-systemone SYSTEMONE_TOKEN=...
 The GPU is billed by the second while a container is up and stops five minutes after the last request.
-`modal app stop askcity-clef` stops it at once.
+`modal app stop askcity-clef-flash` stops it at once.
 """
-from __future__ import annotations
-
 import os
 from pathlib import Path
 
 import modal
 
-REPO = "Cloudflare/clef-2"
-WEIGHTS = "/weights/clef-2"
-GPU = os.getenv("CLEF_GPU") or "H200"
-MAX_BATCH_TOKENS = int(os.getenv("CLEF_BATCH_TOKENS") or 60_000)  # padded tokens in one forward pass
+# transformers: each model card names the version it was saved with. clef-2's Qwen4 classes are only on main.
+MODELS = {
+    "clef-flash": {"gpu": "L40S", "transformers": "transformers==5.10.2", "load": {}, "batch_tokens": 60_000},
+    "clef-2": {
+        "gpu": "H200",
+        "transformers": "git+https://github.com/huggingface/transformers.git",
+        "load": {"offload_ngram_to_cpu": True},
+        "batch_tokens": 60_000,
+    },
+}
+MODEL = os.getenv("CLEF_MODEL") or "clef-flash"
+SPEC = MODELS[MODEL]
+REPO = f"Cloudflare/{MODEL}"
+WEIGHTS = f"/weights/{MODEL}"
+GPU = os.getenv("CLEF_GPU") or SPEC["gpu"]
+MAX_BATCH_TOKENS = int(os.getenv("CLEF_BATCH_TOKENS") or SPEC["batch_tokens"])  # padded tokens in one forward pass
+CONTAINERS = int(os.getenv("CLEF_CONTAINERS") or 1)  # GPUs to spread a burst of requests over
 MAX_BATCH = 48
 GATHER_MS = 8  # how long the batcher waits for more requests once it has one
 
-if modal.is_local():  # the token comes from .env at deploy time and is stored as a Modal secret
-    from dotenv import load_dotenv
-
-    load_dotenv(Path(__file__).resolve().parent.parent / ".env")
-
-app = modal.App("askcity-clef")
-volume = modal.Volume.from_name("clef-2-weights", create_if_missing=True)
+app = modal.App(f"askcity-{MODEL}")
+volume = modal.Volume.from_name("clef-weights", create_if_missing=True)
 image = (
     modal.Image.debian_slim(python_version="3.12")
     .apt_install("git")
@@ -45,10 +55,9 @@ image = (
         "pillow",
         "huggingface_hub[hf_transfer]",
         "fastapi",
-        # config.json names transformers 5.26.0.dev0: the Qwen4 classes are only on the main branch.
-        "git+https://github.com/huggingface/transformers.git",
+        SPEC["transformers"],
     )
-    .env({"HF_HUB_ENABLE_HF_TRANSFER": "1", "CLEF_GPU": GPU, "CLEF_BATCH_TOKENS": str(MAX_BATCH_TOKENS)})
+    .env({"HF_HUB_ENABLE_HF_TRANSFER": "1", "CLEF_MODEL": MODEL, "CLEF_GPU": GPU, "CLEF_CONTAINERS": str(CONTAINERS), "CLEF_BATCH_TOKENS": str(MAX_BATCH_TOKENS)})
 )
 
 
@@ -66,13 +75,13 @@ def download() -> None:
     image=image,
     gpu=GPU,
     volumes={"/weights": volume},
-    secrets=[modal.Secret.from_local_environ(["SYSTEMONE_TOKEN"])] if modal.is_local() else [],
-    max_containers=1,
+    secrets=[modal.Secret.from_name("askcity-systemone")],
+    max_containers=CONTAINERS,
     scaledown_window=300,
     timeout=3600,
-    memory=65536,
+    memory=32768 if MODEL == "clef-flash" else 65536,
 )
-@modal.concurrent(max_inputs=512)
+@modal.concurrent(max_inputs=512, target_inputs=512 if CONTAINERS == 1 else 32)
 class Server:
     @modal.enter()
     def load(self) -> None:
@@ -86,7 +95,7 @@ class Server:
         import joint_schema_model as jsm
 
         self.jsm, self.torch = jsm, torch
-        self.model, self.processor = jsm.load_release_model(WEIGHTS, device="cuda", offload_ngram_to_cpu=True)
+        self.model, self.processor = jsm.load_release_model(WEIGHTS, device="cuda", **SPEC["load"])
         self.device = next(self.model.head.parameters()).device
         self.queue = None
         self.served = {"requests": 0, "tokens": 0, "batches": 0, "gpu_seconds": 0.0}
