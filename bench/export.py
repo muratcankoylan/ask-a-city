@@ -111,6 +111,8 @@ def main() -> None:
     if all(s in systems for pair in ABLATION for s in pair):
         doc["ablation"] = {name: contrast(rows, w, rng) for name, w in EFFECTS.items()}
     OUT.mkdir(exist_ok=True)
+    if raw["decision_model"] != "gemini-decision-1":  # one file per decision model, so runs do not overwrite each other
+        date = f"{date}-{raw['decision_model']}"
     (OUT / f"benchmark-{date}.json").write_text(json.dumps(doc, indent=1) + "\n")
     with (OUT / f"benchmark-{date}.csv").open("w", newline="") as f:
         w = csv.writer(f)

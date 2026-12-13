@@ -65,15 +65,21 @@ async def ask(q: str = Query(min_length=2, max_length=400), mode: str = "pruned"
 async def bench() -> JSONResponse:
     """Headline numbers for the front page: mean nDCG, median latency, mean cost. Read from the newest raw run in
     bench/runs/, or, in a checkout that has never run the benchmark, from the published summary in results/."""
-    files = sorted((ROOT / "bench" / "runs").glob("bench-*.json"))
-    if not files:
-        published = sorted((ROOT / "results").glob("benchmark-*.json"))
+    model = settings().decision_model  # a run with another decision model is not this server's benchmark
+
+    def mine(pattern_dir: Path, pattern: str) -> list[dict]:
+        docs = (json.loads(f.read_text()) for f in sorted(pattern_dir.glob(pattern)))
+        return [d for d in docs if d.get("decision_model") == model]
+
+    runs = mine(ROOT / "bench" / "runs", "bench-*.json")
+    if not runs:
+        published = mine(ROOT / "results", "benchmark-*.json")
         if not published:
             return JSONResponse({"n": 0, "systems": []})
-        d = json.loads(published[-1].read_text())
+        d = published[-1]
         systems = [{"id": name, "ndcg": round(v["ndcg"], 3), "ms": v["ms_p50"], "cents": round(v["cents_mean"], 3)} for name, v in d["overall"].items()]
         return JSONResponse({"n": d["queries"], "k": d["k"], "judge": d["judge"], "systems": systems})
-    d = json.loads(files[-1].read_text())
+    d = runs[-1]
     systems = []
     for name in d["systems"]:
         rows = [r["systems"][name] for r in d["rows"] if name in r["systems"]]

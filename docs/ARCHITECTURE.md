@@ -512,7 +512,11 @@ Set in `.env`; see [`.env.example`](../.env.example).
 | Variable | Default | Effect |
 |---|---|---|
 | `GEMINI_API_KEY` | empty | required for real runs; use a paid tier |
-| `DECISION_MODEL` | `gemini-decision-1` | the decision model |
+| `DECISION_MODEL` | `gemini-decision-1` | the decision model: `gemini-decision-1` (Google), or `clef-2`, `clef`, `clef-flash` |
+| `SYSTEMONE_URL`, `SYSTEMONE_TOKEN` | empty | a clef model you host (`deploy/modal_clef.py`); when the URL is set, clef requests go there |
+| `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | empty | clef models on Cloudflare Workers AI, used when `SYSTEMONE_URL` is empty; not yet run against the live service |
+| `DECISION_RPM` | 0, or 280 on Cloudflare | decision requests a minute |
+| `DECISION_PRICE` | list price | USD per million decision tokens, to cost a self-hosted run |
 | `GEN_MODEL` | `gemini-4-hydrogen` | writes the answer; grades the benchmark |
 | `GEN_THINKING_LEVEL` | `low` | thinking level for the writer |
 | `ASKCITY_METRO` | `New Orleans` | which metro the ingest keeps |
